@@ -1,0 +1,23 @@
+{
+  "name": "gymapp",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "pnpm --filter @gym/backend dev",
+    "typecheck": "pnpm -r typecheck",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "db:generate": "pnpm --filter @gym/backend db:generate",
+    "db:migrate": "pnpm --filter @gym/backend db:migrate",
+    "db:seed": "pnpm --filter @gym/backend db:seed",
+    "db:seed:reset": "pnpm --filter @gym/backend db:seed:reset",
+    "db:studio": "pnpm --filter @gym/backend db:studio"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.16.0",
+    "prettier": "^3.10.2",
+    "typescript": "^7.0.2",
+    "typescript-eslint": "^8.74.0"
+  }
+}
