@@ -1,0 +1,95 @@
+import nodemailer, { type Transporter } from "nodemailer";
+import { env } from "../env";
+import { logger } from "./logger";
+
+let transporterPromise: Promise<Transporter> | null = null;
+
+async function createTransporter(): Promise<Transporter> {
+  if (env.SMTP_HOST && env.SMTP_USER && env.SMTP_PASS) {
+    const port = env.SMTP_PORT ?? 587;
+    return nodemailer.createTransport({
+      host: env.SMTP_HOST,
+      port,
+      secure: port === 465,
+      auth: { user: env.SMTP_USER, pass: env.SMTP_PASS },
+    });
+  }
+
+  // Development fallback: a free throwaway Ethereal inbox. Nothing real is ever sent.
+  const account = await nodemailer.createTestAccount();
+  logger.info(`No SMTP configured. Using an Ethereal test inbox (${account.user})`);
+  return nodemailer.createTransport({
+    host: account.smtp.host,
+    port: account.smtp.port,
+    secure: account.smtp.secure,
+    auth: { user: account.user, pass: account.pass },
+  });
+}
+
+function getTransporter() {
+  transporterPromise ??= createTransporter();
+  return transporterPromise;
+}
+
+type Mail = { to: string; subject: string; text: string; html: string };
+
+/** Never throws: a failed email must not break sign-up or password reset. */
+export async function sendEmail(mail: Mail): Promise<void> {
+  try {
+    const transporter = await getTransporter();
+    const info = await transporter.sendMail({ from: env.EMAIL_FROM, ...mail });
+    const preview = nodemailer.getTestMessageUrl(info);
+    if (preview) logger.info(`Email preview (open in browser): ${preview}`);
+    else logger.info(`Email sent to ${mail.to}: ${mail.subject}`);
+  } catch (err) {
+    transporterPromise = null; // allow a retry next time
+    logger.error(`Failed to send email to ${mail.to}`, err);
+  }
+}
+
+function escapeHtml(value: string) {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function layout(heading: string, intro: string, buttonLabel: string, url: string) {
+  const safeUrl = escapeHtml(url);
+  return `<div style="font-family:Arial,sans-serif;max-width:480px;margin:0 auto;padding:24px;color:#111">
+  <h2 style="margin:0 0 12px">${escapeHtml(heading)}</h2>
+  <p style="line-height:1.5">${escapeHtml(intro)}</p>
+  <p style="margin:24px 0"><a href="${safeUrl}" style="background:#111;color:#fff;padding:12px 20px;border-radius:6px;text-decoration:none">${escapeHtml(buttonLabel)}</a></p>
+  <p style="font-size:12px;color:#555;line-height:1.5">If the button does not work, copy this link into your browser:<br>${safeUrl}</p>
+  <p style="font-size:12px;color:#555">If you did not request this, you can ignore this email.</p>
+</div>`;
+}
+
+export function sendVerificationEmail(to: string, name: string, url: string) {
+  return sendEmail({
+    to,
+    subject: "Verify your email address",
+    text: `Hi ${name},\n\nVerify your email by opening this link:\n${url}\n\nIf you did not sign up, ignore this email.`,
+    html: layout(
+      "Verify your email",
+      `Hi ${name}, confirm your email address to activate your account.`,
+      "Verify email",
+      url,
+    ),
+  });
+}
+
+export function sendPasswordResetEmail(to: string, name: string, url: string) {
+  return sendEmail({
+    to,
+    subject: "Reset your password",
+    text: `Hi ${name},\n\nReset your password by opening this link:\n${url}\n\nIf you did not ask for this, ignore this email.`,
+    html: layout(
+      "Reset your password",
+      `Hi ${name}, we received a request to reset your password.`,
+      "Reset password",
+      url,
+    ),
+  });
+}

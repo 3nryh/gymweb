@@ -3,9 +3,8 @@
 Single-gym membership and class-booking web app.
 
 - `backend/`: Hono + Drizzle + PostgreSQL (Neon)
-- `frontend/`: React + Vite + Tailwind (added on Day 3)
+- `frontend/`: React + Vite + Tailwind
 
-## Setup (Day 1)
 
 1. Install Node 20+ and pnpm.
 2. Create a Neon project with branches `main`, `dev` and `test`.

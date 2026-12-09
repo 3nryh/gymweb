@@ -1,8 +1,17 @@
 import { Hono } from "hono";
 import { sql } from "drizzle-orm";
 import { db } from "./db/client";
+import { auth } from "./lib/auth";
 import { errorHandler, notFoundHandler } from "./middleware/error";
+import { rateLimit } from "./middleware/rateLimit";
 import { requestLogger } from "./middleware/requestLogger";
+import { adminRoutes } from "./modules/admin/routes";
+import { meRoutes } from "./modules/me/routes";
+
+// Strict limits on the endpoints attackers hammer (per IP, in memory).
+const authLimiter = rateLimit({ keyPrefix: "auth", windowMs: 15 * 60 * 1000, max: 10 });
+const signUpLimiter = rateLimit({ keyPrefix: "signup", windowMs: 60 * 60 * 1000, max: 10 });
+const apiLimiter = rateLimit({ keyPrefix: "api", windowMs: 60 * 1000, max: 120 });
 
 const app = new Hono()
   .use(requestLogger)
@@ -14,7 +23,24 @@ const app = new Hono()
       console.error("Health check: database unreachable", err);
       return c.json({ status: "degraded", db: "down", time: new Date().toISOString() }, 503);
     }
-  });
+  })
+
+  // Rate limits must be registered BEFORE the Better Auth handler below.
+  .use("/api/auth/sign-in/*", authLimiter)
+  .use("/api/auth/request-password-reset", authLimiter)
+  .use("/api/auth/forget-password", authLimiter)
+  .use("/api/auth/reset-password", authLimiter)
+  .use("/api/auth/reset-password/*", authLimiter)
+  .use("/api/auth/send-verification-email", authLimiter)
+  .use("/api/auth/sign-up/*", signUpLimiter)
+
+  // Better Auth owns everything under /api/auth (sign-up, sign-in, sign-out, reset, verify...)
+  .all("/api/auth/*", (c) => auth.handler(c.req.raw))
+
+  // Our own API
+  .use("/v1/*", apiLimiter)
+  .route("/v1/me", meRoutes)
+  .route("/v1/admin", adminRoutes);
 
 app.onError(errorHandler);
 app.notFound(notFoundHandler);
