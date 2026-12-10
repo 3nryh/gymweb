@@ -42,9 +42,10 @@ const app = new Hono()
   .route("/v1/me", meRoutes)
   .route("/v1/admin", adminRoutes);
 
-app.onError(errorHandler);
-app.notFound(notFoundHandler);
+app.onError(errorHandler as any);
+app.notFound(notFoundHandler as any);
 
 // The frontend imports this type (type-only) to get a fully typed API client.
 export type AppType = typeof app;
 export default app;
+

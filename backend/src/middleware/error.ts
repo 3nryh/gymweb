@@ -1,11 +1,11 @@
-import type { ErrorHandler, NotFoundHandler } from "hono";
+import type { Context, ErrorHandler, NotFoundHandler } from "hono";
 import { HTTPException } from "hono/http-exception";
 import type { ContentfulStatusCode } from "hono/utils/http-status";
 import { ZodError } from "zod";
 import { AppError } from "../lib/errors";
 import { logger } from "../lib/logger";
 
-export const errorHandler: ErrorHandler = (err, c) => {
+export const errorHandler = (err: any, c: Context) => {
   if (err instanceof AppError) {
     return c.json(
       { error: { code: err.code, message: err.message, details: err.details } },
@@ -34,8 +34,10 @@ export const errorHandler: ErrorHandler = (err, c) => {
   return c.json({ error: { code: "INTERNAL_ERROR", message: "Something went wrong" } }, 500);
 };
 
-export const notFoundHandler: NotFoundHandler = (c) =>
+export const notFoundHandler = (c: Context) =>
   c.json(
     { error: { code: "NOT_FOUND", message: `Route ${c.req.method} ${c.req.path} not found` } },
     404,
   );
+
+
