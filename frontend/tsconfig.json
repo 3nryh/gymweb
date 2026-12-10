@@ -1,0 +1,14 @@
+{
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "jsx": "react-jsx",
+    "noEmit": true,
+    // "node" is needed because the type-only import of the backend app pulls in backend source files
+    "types": ["vite/client", "node"],
+    "paths": {
+      "@backend/app": ["../backend/src/app.ts"]
+    }
+  },
+  "include": ["src", "vite.config.ts"]
+}

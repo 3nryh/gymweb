@@ -2,8 +2,10 @@
   "name": "gymapp",
   "private": true,
   "version": "0.1.0",
+  "packageManager": "pnpm@10.0.0",
   "scripts": {
     "dev": "pnpm --filter @gym/backend dev",
+    "dev:frontend": "pnpm --filter @gym/frontend dev",
     "typecheck": "pnpm -r typecheck",
     "lint": "eslint .",
     "format": "prettier --write .",

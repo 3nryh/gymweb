@@ -1,6 +1,8 @@
 import { Hono } from "hono";
+import { cors } from "hono/cors";
 import { sql } from "drizzle-orm";
 import { db } from "./db/client";
+import { env } from "./env";
 import { auth } from "./lib/auth";
 import { errorHandler, notFoundHandler } from "./middleware/error";
 import { rateLimit } from "./middleware/rateLimit";
@@ -15,6 +17,21 @@ const apiLimiter = rateLimit({ keyPrefix: "api", windowMs: 60 * 1000, max: 120 }
 
 const app = new Hono()
   .use(requestLogger)
+
+  // CORS: only our own frontend may call the API from a browser.
+  // "set-auth-token" must be exposed so the frontend can read the bearer token after sign-in.
+  .use(
+    "*",
+    cors({
+      origin: env.FRONTEND_URL,
+      allowHeaders: ["Content-Type", "Authorization"],
+      allowMethods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+      exposeHeaders: ["set-auth-token"],
+      credentials: true,
+      maxAge: 600,
+    }),
+  )
+
   .get("/health", async (c) => {
     try {
       await db.execute(sql`select 1`);
@@ -42,10 +59,9 @@ const app = new Hono()
   .route("/v1/me", meRoutes)
   .route("/v1/admin", adminRoutes);
 
-app.onError(errorHandler as any);
-app.notFound(notFoundHandler as any);
+app.onError(errorHandler);
+app.notFound(notFoundHandler);
 
 // The frontend imports this type (type-only) to get a fully typed API client.
 export type AppType = typeof app;
 export default app;
-

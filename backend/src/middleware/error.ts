@@ -5,7 +5,9 @@ import { ZodError } from "zod";
 import { AppError } from "../lib/errors";
 import { logger } from "../lib/logger";
 
-export const errorHandler = (err: any, c: Context) => {
+export const errorHandler: ErrorHandler = (c) => {
+  const err = c.error;
+
   if (err instanceof AppError) {
     return c.json(
       { error: { code: err.code, message: err.message, details: err.details } },
