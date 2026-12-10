@@ -31,12 +31,7 @@ type ErrorBody = { error?: { code?: string; message?: string; details?: unknown 
 
 /** Turns a failed response into an ApiError using our { error: { code, message } } format. */
 export async function toApiError(res: Response): Promise<ApiError> {
-  let body: ErrorBody | null = null;
-  try {
-    body = (await res.json()) as ErrorBody;
-  } catch {
-    body = null;
-  }
+  const body = (await res.json().catch(() => null)) as ErrorBody | null;
   return new ApiError(
     res.status,
     body?.error?.code ?? "ERROR",
