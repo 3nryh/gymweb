@@ -31,6 +31,47 @@ const schema = z
         message: "PAYSTACK_SECRET_KEY is required when PAYMENT_PROVIDER=paystack",
       });
     }
+
+    const smtpValues = {
+      SMTP_HOST: val.SMTP_HOST,
+      SMTP_USER: val.SMTP_USER,
+      SMTP_PASS: val.SMTP_PASS,
+    };
+    const smtpSetCount = Object.values(smtpValues).filter(Boolean).length;
+    if (smtpSetCount > 0 && smtpSetCount < 3) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["SMTP_HOST"],
+        message: "SMTP_HOST, SMTP_USER and SMTP_PASS must be set together",
+      });
+    }
+
+    if (val.NODE_ENV === "production") {
+      for (const [path, value] of Object.entries(smtpValues)) {
+        if (!value) {
+          ctx.addIssue({
+            code: "custom",
+            path: [path],
+            message: `${path} is required in production so verification emails can be delivered`,
+          });
+        }
+      }
+
+      const fromEmail = val.EMAIL_FROM.match(/<([^>]+)>/)?.[1] ?? val.EMAIL_FROM;
+      const domain = fromEmail.split("@")[1] ?? "";
+      if (
+        !domain ||
+        domain === "localhost" ||
+        domain.endsWith(".local") ||
+        domain.startsWith("example.")
+      ) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["EMAIL_FROM"],
+          message: "EMAIL_FROM must use a real deliverable domain in production",
+        });
+      }
+    }
   });
 
 // Treat empty strings in .env (e.g. "SMTP_PORT=") as "not set".

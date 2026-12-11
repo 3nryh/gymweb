@@ -15,6 +15,10 @@ async function createTransporter(): Promise<Transporter> {
     });
   }
 
+  if (env.NODE_ENV === "production") {
+    throw new Error("SMTP_HOST, SMTP_USER and SMTP_PASS must be set in production");
+  }
+
   // Development fallback: a free throwaway Ethereal inbox. Nothing real is ever sent.
   const account = await nodemailer.createTestAccount();
   logger.info(`No SMTP configured. Using an Ethereal test inbox (${account.user})`);
@@ -31,6 +35,24 @@ function getTransporter() {
   return transporterPromise;
 }
 
+/** Logs at startup whether real email delivery is configured and reachable. */
+export async function verifyEmailTransport(): Promise<void> {
+  try {
+    const transporter = await getTransporter();
+    await transporter.verify();
+    if (env.SMTP_HOST && env.SMTP_USER && env.SMTP_PASS) {
+      logger.info(
+        `Email transport ready (smtp://${env.SMTP_HOST}:${env.SMTP_PORT ?? 587}, from ${env.EMAIL_FROM})`,
+      );
+    } else {
+      logger.warn("SMTP not configured; verification emails will only appear as Ethereal previews");
+    }
+  } catch (err) {
+    transporterPromise = null;
+    logger.error("Email transport verification failed", err);
+  }
+}
+
 type Mail = { to: string; subject: string; text: string; html: string };
 
 /** Never throws: a failed email must not break sign-up or password reset. */
@@ -43,7 +65,7 @@ export async function sendEmail(mail: Mail): Promise<void> {
     else logger.info(`Email sent to ${mail.to}: ${mail.subject}`);
   } catch (err) {
     transporterPromise = null; // allow a retry next time
-    logger.error(`Failed to send email to ${mail.to}`, err);
+    logger.error(`Failed to send email "${mail.subject}" to ${mail.to}`, err);
   }
 }
 
