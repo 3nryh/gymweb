@@ -34,6 +34,7 @@ export const auth = betterAuth({
     requireEmailVerification: true,
     sendResetPassword: async ({ user, url, token }) => {
       if (isDev) logger.debug(`[dev only] password reset url: ${url} (token: ${token})`);
+      logger.info(`Sending password reset email to ${user.email}`);
       void sendPasswordResetEmail(user.email, user.name, url);
     },
   },
@@ -44,6 +45,7 @@ export const auth = betterAuth({
     autoSignInAfterVerification: true,
     sendVerificationEmail: async ({ user, url }) => {
       if (isDev) logger.debug(`[dev only] verification url: ${url}`);
+      logger.info(`Sending verification email to ${user.email}`);
       void sendVerificationEmail(user.email, user.name, url);
     },
   },
