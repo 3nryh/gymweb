@@ -38,6 +38,16 @@ function getTransporter() {
 /** Logs at startup whether real email delivery is configured and reachable. */
 export async function verifyEmailTransport(): Promise<void> {
   try {
+    if (env.MAILJET_API_KEY && env.MAILJET_SECRET_KEY) {
+      logger.info(`Email transport ready (https://api.mailjet.com, from ${env.EMAIL_FROM})`);
+      return;
+    }
+
+    if (env.RESEND_API_KEY) {
+      logger.info(`Email transport ready (https://api.resend.com, from ${env.EMAIL_FROM})`);
+      return;
+    }
+
     if (env.SENDGRID_API_KEY) {
       logger.info(`Email transport ready (https://api.sendgrid.com, from ${env.EMAIL_FROM})`);
       return;
@@ -86,6 +96,55 @@ function senderFrom(): { name?: string; email: string } {
 }
 
 // HTTPS API path: Render free services cannot open outbound SMTP connections.
+async function sendViaMailjetApi(mail: Mail): Promise<void> {
+  const auth = Buffer.from(`${env.MAILJET_API_KEY}:${env.MAILJET_SECRET_KEY}`).toString("base64");
+  const res = await fetch("https://api.mailjet.com/v3.1/send", {
+    method: "POST",
+    headers: {
+      Authorization: `Basic ${auth}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      Messages: [
+        {
+          From: senderFrom(),
+          To: [{ Email: mail.to }],
+          Subject: mail.subject,
+          TextPart: mail.text,
+          HTMLPart: mail.html,
+        },
+      ],
+    }),
+    signal: AbortSignal.timeout(20_000),
+  });
+  if (!res.ok) {
+    const body = await res.text().catch(() => "");
+    throw new Error(`Mailjet API rejected email (${res.status}): ${body}`);
+  }
+}
+
+async function sendViaResendApi(mail: Mail): Promise<void> {
+  const res = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${env.RESEND_API_KEY as string}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      from: `${env.EMAIL_FROM}`,
+      to: [mail.to],
+      subject: mail.subject,
+      text: mail.text,
+      html: mail.html,
+    }),
+    signal: AbortSignal.timeout(20_000),
+  });
+  if (!res.ok) {
+    const body = await res.text().catch(() => "");
+    throw new Error(`Resend API rejected email (${res.status}): ${body}`);
+  }
+}
+
 async function sendViaSendGridApi(mail: Mail): Promise<void> {
   const res = await fetch("https://api.sendgrid.com/v3/mail/send", {
     method: "POST",
@@ -136,6 +195,20 @@ async function sendViaBrevoApi(mail: Mail): Promise<void> {
 /** Never throws: a failed email must not break sign-up or password reset. */
 export async function sendEmail(mail: Mail): Promise<void> {
   try {
+    if (env.MAILJET_API_KEY && env.MAILJET_SECRET_KEY) {
+      logger.info(`Sending email via Mailjet API to ${mail.to}`);
+      await sendViaMailjetApi(mail);
+      logger.info(`Email sent to ${mail.to}: ${mail.subject}`);
+      return;
+    }
+
+    if (env.RESEND_API_KEY) {
+      logger.info(`Sending email via Resend API to ${mail.to}`);
+      await sendViaResendApi(mail);
+      logger.info(`Email sent to ${mail.to}: ${mail.subject}`);
+      return;
+    }
+
     if (env.SENDGRID_API_KEY) {
       logger.info(`Sending email via SendGrid API to ${mail.to}`);
       await sendViaSendGridApi(mail);

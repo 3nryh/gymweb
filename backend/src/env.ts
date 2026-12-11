@@ -20,6 +20,9 @@ const schema = z
     SMTP_PASS: z.string().optional(),
     BREVO_API_KEY: z.string().optional(),
     SENDGRID_API_KEY: z.string().optional(),
+    MAILJET_API_KEY: z.string().optional(),
+    MAILJET_SECRET_KEY: z.string().optional(),
+    RESEND_API_KEY: z.string().optional(),
     EMAIL_FROM: z.string().default("Gym App <no-reply@gymapp.local>"),
 
     PAYMENT_PROVIDER: z.enum(["mock", "paystack"]).default("mock"),
@@ -34,13 +37,25 @@ const schema = z
       });
     }
 
+    const hasHttpsApiKey = Boolean(
+      val.BREVO_API_KEY || val.SENDGRID_API_KEY || val.MAILJET_API_KEY || val.RESEND_API_KEY,
+    );
+
+    if ((val.MAILJET_API_KEY && !val.MAILJET_SECRET_KEY) || (!val.MAILJET_API_KEY && val.MAILJET_SECRET_KEY)) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["MAILJET_API_KEY"],
+        message: "MAILJET_API_KEY and MAILJET_SECRET_KEY must be set together",
+      });
+    }
+
     const smtpValues = {
       SMTP_HOST: val.SMTP_HOST,
       SMTP_USER: val.SMTP_USER,
       SMTP_PASS: val.SMTP_PASS,
     };
     const smtpSetCount = Object.values(smtpValues).filter(Boolean).length;
-    if (!val.BREVO_API_KEY && !val.SENDGRID_API_KEY && smtpSetCount > 0 && smtpSetCount < 3) {
+    if (!hasHttpsApiKey && smtpSetCount > 0 && smtpSetCount < 3) {
       ctx.addIssue({
         code: "custom",
         path: ["SMTP_HOST"],
@@ -48,7 +63,7 @@ const schema = z
       });
     }
 
-    if (val.NODE_ENV === "production" && !val.BREVO_API_KEY && !val.SENDGRID_API_KEY) {
+    if (val.NODE_ENV === "production" && !hasHttpsApiKey) {
       for (const [path, value] of Object.entries(smtpValues)) {
         if (!value) {
           ctx.addIssue({
