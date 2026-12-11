@@ -2,13 +2,18 @@ import { and, desc, eq, inArray, lt } from "drizzle-orm";
 import { db } from "../../db/client";
 import { membershipPlans, subscriptions } from "../../db/schema";
 import { ConflictError, NotFoundError } from "../../lib/errors";
+import { DAY_MS } from "../../lib/time";
 import { createCheckout } from "../payments/service";
 
 type Buyer = { id: string; email: string };
 
+/** A member can pay for the next period once their plan is within this many days of ending. */
+export const RENEWAL_WINDOW_DAYS = 7;
+
 /**
  * The member's live subscription (active or past_due), or null.
  * Expiry is applied lazily here ("check on read"): anything past its end date becomes "expired".
+ * The scheduled job also expires memberships and sends the notification.
  */
 export async function getCurrentSubscription(userId: string) {
   const now = new Date();
@@ -48,7 +53,13 @@ export async function getCurrentSubscription(userId: string) {
     .orderBy(desc(subscriptions.createdAt))
     .limit(1);
 
-  return row ?? null;
+  if (!row) return null;
+
+  const msLeft = row.currentPeriodEnd ? row.currentPeriodEnd.getTime() - now.getTime() : 0;
+  const daysLeft = Math.max(0, Math.ceil(msLeft / DAY_MS));
+  const canRenew = row.status === "past_due" || daysLeft <= RENEWAL_WINDOW_DAYS;
+
+  return { ...row, daysLeft, canRenew };
 }
 
 /** Subscribe, or switch plan. Creates a pending subscription + payment and returns the checkout URL. */
@@ -62,7 +73,7 @@ async function startCheckout(buyer: Buyer, planId: string) {
 
   const current = await getCurrentSubscription(buyer.id);
   if (current && current.plan.id === plan.id) {
-    throw new ConflictError("You are already on this plan");
+    throw new ConflictError("You are already on this plan. Use Renew to pay for the next period.");
   }
 
   // Reuse an unpaid subscription for the same plan (e.g. the user clicked twice)
@@ -116,6 +127,43 @@ export async function changePlan(buyer: Buyer, subscriptionId: string, planId: s
   if (sub.planId === planId) throw new ConflictError("You are already on this plan");
 
   return startCheckout(buyer, planId);
+}
+
+/**
+ * Pay for the next period of the SAME plan. The payment is attached to the existing subscription,
+ * and when it succeeds the end date moves forward from the current end date.
+ */
+export async function renewSubscription(buyer: Buyer, subscriptionId: string) {
+  const [row] = await db
+    .select({ sub: subscriptions, plan: membershipPlans })
+    .from(subscriptions)
+    .innerJoin(membershipPlans, eq(subscriptions.planId, membershipPlans.id))
+    .where(and(eq(subscriptions.id, subscriptionId), eq(subscriptions.userId, buyer.id)))
+    .limit(1);
+
+  if (!row) throw new NotFoundError("Subscription not found");
+  if (!["active", "past_due"].includes(row.sub.status)) {
+    throw new ConflictError("Only a live membership can be renewed. Please choose a plan instead.");
+  }
+  if (!row.plan.active) throw new ConflictError("This plan is no longer available");
+
+  if (row.sub.status === "active" && row.sub.currentPeriodEnd) {
+    const daysLeft = Math.ceil((row.sub.currentPeriodEnd.getTime() - Date.now()) / DAY_MS);
+    if (daysLeft > RENEWAL_WINDOW_DAYS) {
+      throw new ConflictError(
+        `You can renew once your plan is within ${RENEWAL_WINDOW_DAYS} days of ending.`,
+      );
+    }
+  }
+
+  return createCheckout({
+    userId: buyer.id,
+    email: buyer.email,
+    subscriptionId: row.sub.id,
+    amountMinor: row.plan.priceMinor,
+    currency: row.plan.currency,
+    planName: row.plan.name,
+  });
 }
 
 async function loadOwned(userId: string, subscriptionId: string) {

@@ -18,8 +18,6 @@ const schema = z
     SMTP_PORT: z.coerce.number().int().positive().optional(),
     SMTP_USER: z.string().optional(),
     SMTP_PASS: z.string().optional(),
-    BREVO_API_KEY: z.string().optional(),
-    SENDGRID_API_KEY: z.string().optional(),
     MAILJET_API_KEY: z.string().optional(),
     MAILJET_SECRET_KEY: z.string().optional(),
     RESEND_API_KEY: z.string().optional(),
@@ -27,6 +25,9 @@ const schema = z
 
     PAYMENT_PROVIDER: z.enum(["mock", "paystack"]).default("mock"),
     PAYSTACK_SECRET_KEY: z.string().optional(),
+
+    // Protects POST /internal/jobs/run. Without it the endpoint is switched off.
+    JOBS_SECRET: z.string().min(16, "JOBS_SECRET must be at least 16 characters").optional(),
   })
   .superRefine((val, ctx) => {
     if (val.PAYMENT_PROVIDER === "paystack" && !val.PAYSTACK_SECRET_KEY) {
@@ -38,7 +39,7 @@ const schema = z
     }
 
     const hasHttpsApiKey = Boolean(
-      val.BREVO_API_KEY || val.SENDGRID_API_KEY || val.MAILJET_API_KEY || val.RESEND_API_KEY,
+      val.MAILJET_API_KEY || val.RESEND_API_KEY,
     );
 
     if ((val.MAILJET_API_KEY && !val.MAILJET_SECRET_KEY) || (!val.MAILJET_API_KEY && val.MAILJET_SECRET_KEY)) {

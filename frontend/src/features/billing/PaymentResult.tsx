@@ -4,7 +4,7 @@ import { Button, buttonStyles } from "../../components/ui/Button";
 import { Card } from "../../components/ui/Card";
 import { EmptyState } from "../../components/ui/EmptyState";
 import { Spinner } from "../../components/ui/Spinner";
-import { useRetryPayment, verifyPayment } from "../../hooks/usePayments";
+import { paymentsKey, useRetryPayment, verifyPayment } from "../../hooks/usePayments";
 import { subscriptionKey } from "../../hooks/useSubscription";
 import { errorMessage } from "../../lib/api";
 import { formatMoney } from "../../lib/format";
@@ -30,6 +30,7 @@ export function PaymentResult() {
     queryFn: async () => {
       const payment = await verifyPayment(reference!);
       await queryClient.invalidateQueries({ queryKey: subscriptionKey });
+      await queryClient.invalidateQueries({ queryKey: paymentsKey });
       return payment;
     },
   });

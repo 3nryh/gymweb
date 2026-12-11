@@ -7,6 +7,8 @@ import { auth } from "./lib/auth";
 import { errorHandler, notFoundHandler } from "./middleware/error";
 import { rateLimit } from "./middleware/rateLimit";
 import { requestLogger } from "./middleware/requestLogger";
+import { runAllJobs } from "./jobs/runner";
+import { safeEqual } from "./lib/safeEqual";
 import { adminRoutes } from "./modules/admin/routes";
 import { meRoutes } from "./modules/me/routes";
 import { paymentsRoutes } from "./modules/payments/routes";
@@ -57,6 +59,19 @@ const app = new Hono()
 
   // Better Auth owns everything under /api/auth (sign-up, sign-in, sign-out, reset, verify...)
   .all("/api/auth/*", (c) => auth.handler(c.req.raw))
+
+  // Called by the scheduled GitHub workflow (and by hand when testing). Protected by a shared secret.
+  .post("/internal/jobs/run", async (c) => {
+    if (!env.JOBS_SECRET) {
+      return c.json({ error: { code: "JOBS_DISABLED", message: "Jobs are not configured" } }, 503);
+    }
+    const provided = c.req.header("x-jobs-secret") ?? "";
+    if (!safeEqual(provided, env.JOBS_SECRET)) {
+      return c.json({ error: { code: "UNAUTHORIZED", message: "Invalid jobs secret" } }, 401);
+    }
+    const summary = await runAllJobs();
+    return c.json(summary, summary.failedJobs.length > 0 ? 500 : 200);
+  })
 
   // Payment provider callbacks (signature-checked inside, no login)
   .route("/webhooks", webhookRoutes)

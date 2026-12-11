@@ -1,11 +1,25 @@
-import { useMutation, useQuery } from "@tanstack/react-query";
+import { keepPreviousData, useMutation, useQuery } from "@tanstack/react-query";
 import type { InferResponseType } from "hono/client";
-import { api, unwrap } from "../lib/api";
+import { api, unwrap, unwrapPage } from "../lib/api";
 
 export type Payment = InferResponseType<
   (typeof api.v1.payments.reference)[":reference"]["$get"],
   200
 >["data"];
+
+export const paymentsKey = ["payments"] as const;
+
+/** A page of the member's payments, newest first. */
+export function usePayments(page = 1, pageSize = 10) {
+  return useQuery({
+    queryKey: [...paymentsKey, page, pageSize],
+    placeholderData: keepPreviousData,
+    queryFn: async () =>
+      unwrapPage<Payment>(
+        await api.v1.payments.$get({ query: { page: String(page), pageSize: String(pageSize) } }),
+      ),
+  });
+}
 
 export function usePayment(reference: string | undefined) {
   return useQuery({

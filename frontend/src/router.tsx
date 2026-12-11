@@ -15,6 +15,7 @@ import { PaymentResult } from "./features/billing/PaymentResult";
 import { homeFor, meQuery, type Me } from "./lib/session";
 import { queryClient } from "./lib/queryClient";
 import { Overview } from "./routes/admin/Overview";
+import { Billing } from "./routes/member/Billing";
 import { Dashboard } from "./routes/member/Dashboard";
 import { MemberPlans } from "./routes/member/Plans";
 import { ForgotPassword } from "./routes/public/ForgotPassword";
@@ -133,6 +134,12 @@ const memberPlansRoute = createRoute({
   component: MemberPlans,
 });
 
+const billingRoute = createRoute({
+  getParentRoute: () => memberRoute,
+  path: "/billing",
+  component: Billing,
+});
+
 const mockCheckoutRoute = createRoute({
   getParentRoute: () => memberRoute,
   path: "/checkout/mock",
@@ -172,7 +179,13 @@ const routeTree = rootRoute.addChildren([
     resetPasswordRoute,
     verifyEmailRoute,
   ]),
-  memberRoute.addChildren([dashboardRoute, memberPlansRoute, mockCheckoutRoute, paymentResultRoute]),
+  memberRoute.addChildren([
+    dashboardRoute,
+    memberPlansRoute,
+    billingRoute,
+    mockCheckoutRoute,
+    paymentResultRoute,
+  ]),
   adminRoute.addChildren([adminOverviewRoute]),
 ]);
 

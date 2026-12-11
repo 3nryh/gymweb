@@ -1,4 +1,5 @@
 import { Hono } from "hono";
+import { paginationQuerySchema, parsePagination } from "../../lib/pagination";
 import { validate } from "../../lib/validate";
 import { requireAuth, type AuthEnv } from "../../middleware/auth";
 import {
@@ -18,8 +19,10 @@ import {
 export const paymentsRoutes = new Hono<AuthEnv>()
   .use(requireAuth)
 
-  .get("/", async (c) => {
-    return c.json({ data: await listPayments(c.get("user").id) });
+  .get("/", validate("query", paginationQuerySchema), async (c) => {
+    const pagination = parsePagination(c.req.valid("query"), { pageSize: 10, maxPageSize: 50 });
+    const { rows, meta } = await listPayments(c.get("user").id, pagination);
+    return c.json({ data: rows, meta });
   })
 
   .get("/reference/:reference", validate("param", referenceParamSchema), async (c) => {

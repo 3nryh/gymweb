@@ -6,6 +6,7 @@ export type Subscription = NonNullable<
   InferResponseType<typeof api.v1.subscriptions.current.$get, 200>["data"]
 >;
 export type Checkout = InferResponseType<typeof api.v1.subscriptions.$post, 200>["data"];
+export type CheckoutLink = { paymentId: string; reference: string; checkoutUrl: string };
 
 export const subscriptionKey = ["subscription", "current"] as const;
 
@@ -35,6 +36,16 @@ export function useChangePlan() {
           param: { id: input.subscriptionId },
           json: { planId: input.planId },
         }),
+      ),
+  });
+}
+
+/** Pay for the next period of the same plan. Returns a checkout URL. */
+export function useRenewSubscription() {
+  return useMutation({
+    mutationFn: async (subscriptionId: string) =>
+      unwrap<CheckoutLink>(
+        await api.v1.subscriptions[":id"].renew.$post({ param: { id: subscriptionId } }),
       ),
   });
 }

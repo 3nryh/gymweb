@@ -31,13 +31,21 @@ type ErrorBody = { error?: { code?: string; message?: string; details?: unknown 
 
 /** Turns a failed response into an ApiError using our { error: { code, message } } format. */
 export async function toApiError(res: Response): Promise<ApiError> {
-  const body = (await res.json().catch(() => null)) as ErrorBody | null;
-  return new ApiError(
-    res.status,
-    body?.error?.code ?? "ERROR",
-    body?.error?.message ?? (res.statusText || "Request failed"),
-    body?.error?.details,
-  );
+  try {
+    const body = (await res.json()) as ErrorBody;
+    return new ApiError(
+      res.status,
+      body?.error?.code ?? "ERROR",
+      body?.error?.message ?? (res.statusText || "Request failed"),
+      body?.error?.details,
+    );
+  } catch {
+    return new ApiError(
+      res.status,
+      "ERROR",
+      res.statusText || "Request failed",
+    );
+  }
 }
 
 /** Reads { data } from a successful response, or throws an ApiError for a failed one. */
@@ -52,4 +60,12 @@ export function errorMessage(err: unknown): string {
   if (err instanceof ApiError) return err.message;
   if (err instanceof Error && err.message) return err.message;
   return "Something went wrong. Please try again.";
+}
+
+export type PageMeta = { page: number; pageSize: number; total: number; totalPages: number };
+
+/** For list endpoints that return { data: [...], meta: {...} }. */
+export async function unwrapPage<T>(res: Response): Promise<{ data: T[]; meta: PageMeta }> {
+  if (!res.ok) throw await toApiError(res);
+  return (await res.json()) as { data: T[]; meta: PageMeta };
 }

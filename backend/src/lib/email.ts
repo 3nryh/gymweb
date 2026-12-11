@@ -15,10 +15,6 @@ async function createTransporter(): Promise<Transporter> {
     });
   }
 
-  if (env.NODE_ENV === "production") {
-    throw new Error("SMTP_HOST, SMTP_USER and SMTP_PASS must be set in production");
-  }
-
   // Development fallback: a free throwaway Ethereal inbox. Nothing real is ever sent.
   const account = await nodemailer.createTestAccount();
   logger.info(`No SMTP configured. Using an Ethereal test inbox (${account.user})`);
@@ -45,24 +41,6 @@ export async function verifyEmailTransport(): Promise<void> {
 
     if (env.RESEND_API_KEY) {
       logger.info(`Email transport ready (https://api.resend.com, from ${env.EMAIL_FROM})`);
-      return;
-    }
-
-    if (env.SENDGRID_API_KEY) {
-      logger.info(`Email transport ready (https://api.sendgrid.com, from ${env.EMAIL_FROM})`);
-      return;
-    }
-
-    if (env.BREVO_API_KEY) {
-      const res = await fetch("https://api.brevo.com/v3/account", {
-        headers: { "api-key": env.BREVO_API_KEY, accept: "application/json" },
-        signal: AbortSignal.timeout(20_000),
-      });
-      if (!res.ok) {
-        const body = await res.text().catch(() => "");
-        throw new Error(`Brevo API check failed (${res.status}): ${body}`);
-      }
-      logger.info(`Email transport ready (https://api.brevo.com, from ${env.EMAIL_FROM})`);
       return;
     }
 
@@ -95,7 +73,7 @@ function senderFrom(): { name?: string; email: string } {
   return { email: env.EMAIL_FROM.trim() };
 }
 
-// HTTPS API path: Render free services cannot open outbound SMTP connections.
+// HTTPS API paths: Render free services cannot open outbound SMTP connections.
 async function sendViaMailjetApi(mail: Mail): Promise<void> {
   const auth = Buffer.from(`${env.MAILJET_API_KEY}:${env.MAILJET_SECRET_KEY}`).toString("base64");
   const res = await fetch("https://api.mailjet.com/v3.1/send", {
@@ -145,54 +123,7 @@ async function sendViaResendApi(mail: Mail): Promise<void> {
   }
 }
 
-async function sendViaSendGridApi(mail: Mail): Promise<void> {
-  const res = await fetch("https://api.sendgrid.com/v3/mail/send", {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${env.SENDGRID_API_KEY as string}`,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
-      personalizations: [{ to: [{ email: mail.to }] }],
-      from: senderFrom(),
-      subject: mail.subject,
-      content: [
-        { type: "text/plain", value: mail.text },
-        { type: "text/html", value: mail.html },
-      ],
-    }),
-    signal: AbortSignal.timeout(20_000),
-  });
-  if (!res.ok) {
-    const body = await res.text().catch(() => "");
-    throw new Error(`SendGrid API rejected email (${res.status}): ${body}`);
-  }
-}
-
-async function sendViaBrevoApi(mail: Mail): Promise<void> {
-  const res = await fetch("https://api.brevo.com/v3/smtp/email", {
-    method: "POST",
-    headers: {
-      "api-key": env.BREVO_API_KEY as string,
-      "Content-Type": "application/json",
-      accept: "application/json",
-    },
-    body: JSON.stringify({
-      sender: senderFrom(),
-      to: [{ email: mail.to }],
-      subject: mail.subject,
-      textContent: mail.text,
-      htmlContent: mail.html,
-    }),
-    signal: AbortSignal.timeout(20_000),
-  });
-  if (!res.ok) {
-    const body = await res.text().catch(() => "");
-    throw new Error(`Brevo API rejected email (${res.status}): ${body}`);
-  }
-}
-
-/** Never throws: a failed email must not break sign-up or password reset. */
+/** Never throws: a failed email must not break sign-up, payments or the scheduled jobs. */
 export async function sendEmail(mail: Mail): Promise<void> {
   try {
     if (env.MAILJET_API_KEY && env.MAILJET_SECRET_KEY) {
@@ -209,20 +140,6 @@ export async function sendEmail(mail: Mail): Promise<void> {
       return;
     }
 
-    if (env.SENDGRID_API_KEY) {
-      logger.info(`Sending email via SendGrid API to ${mail.to}`);
-      await sendViaSendGridApi(mail);
-      logger.info(`Email sent to ${mail.to}: ${mail.subject}`);
-      return;
-    }
-
-    if (env.BREVO_API_KEY) {
-      logger.info(`Sending email via Brevo API to ${mail.to}`);
-      await sendViaBrevoApi(mail);
-      logger.info(`Email sent to ${mail.to}: ${mail.subject}`);
-      return;
-    }
-
     const transporter = await getTransporter();
     if (env.SMTP_HOST && env.SMTP_USER && env.SMTP_PASS) {
       logger.info(
@@ -235,7 +152,7 @@ export async function sendEmail(mail: Mail): Promise<void> {
     else logger.info(`Email sent to ${mail.to}: ${mail.subject}`);
   } catch (err) {
     transporterPromise = null; // allow a retry next time
-    logger.error(`Failed to send email "${mail.subject}" to ${mail.to}`, err);
+    logger.error(`Failed to send email to ${mail.to}`, err);
   }
 }
 
@@ -247,14 +164,18 @@ function escapeHtml(value: string) {
     .replace(/"/g, "&quot;");
 }
 
-function layout(heading: string, intro: string, buttonLabel: string, url: string) {
-  const safeUrl = escapeHtml(url);
+type Cta = { label: string; url: string };
+
+function layout(heading: string, intro: string, cta?: Cta, footnote?: string) {
+  const button = cta
+    ? `<p style="margin:24px 0"><a href="${escapeHtml(cta.url)}" style="background:#111;color:#fff;padding:12px 20px;border-radius:6px;text-decoration:none">${escapeHtml(cta.label)}</a></p>
+  <p style="font-size:12px;color:#555;line-height:1.5">If the button does not work, copy this link into your browser:<br>${escapeHtml(cta.url)}</p>`
+    : "";
   return `<div style="font-family:Arial,sans-serif;max-width:480px;margin:0 auto;padding:24px;color:#111">
   <h2 style="margin:0 0 12px">${escapeHtml(heading)}</h2>
   <p style="line-height:1.5">${escapeHtml(intro)}</p>
-  <p style="margin:24px 0"><a href="${safeUrl}" style="background:#111;color:#fff;padding:12px 20px;border-radius:6px;text-decoration:none">${escapeHtml(buttonLabel)}</a></p>
-  <p style="font-size:12px;color:#555;line-height:1.5">If the button does not work, copy this link into your browser:<br>${safeUrl}</p>
-  <p style="font-size:12px;color:#555">If you did not request this, you can ignore this email.</p>
+  ${button}
+  ${footnote ? `<p style="font-size:12px;color:#555">${escapeHtml(footnote)}</p>` : ""}
 </div>`;
 }
 
@@ -266,8 +187,8 @@ export function sendVerificationEmail(to: string, name: string, url: string) {
     html: layout(
       "Verify your email",
       `Hi ${name}, confirm your email address to activate your account.`,
-      "Verify email",
-      url,
+      { label: "Verify email", url },
+      "If you did not request this, you can ignore this email.",
     ),
   });
 }
@@ -280,8 +201,25 @@ export function sendPasswordResetEmail(to: string, name: string, url: string) {
     html: layout(
       "Reset your password",
       `Hi ${name}, we received a request to reset your password.`,
-      "Reset password",
-      url,
+      { label: "Reset password", url },
+      "If you did not request this, you can ignore this email.",
     ),
+  });
+}
+
+/** Generic message used for receipts and reminders. */
+export function sendNotificationEmail(input: {
+  to: string;
+  name: string;
+  subject: string;
+  heading: string;
+  message: string;
+  cta?: Cta;
+}) {
+  return sendEmail({
+    to: input.to,
+    subject: input.subject,
+    text: `Hi ${input.name},\n\n${input.message}${input.cta ? `\n\n${input.cta.label}: ${input.cta.url}` : ""}`,
+    html: layout(input.heading, `Hi ${input.name}, ${input.message}`, input.cta),
   });
 }

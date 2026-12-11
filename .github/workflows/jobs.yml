@@ -1,0 +1,24 @@
+name: Scheduled jobs
+
+# Calls the API once an hour to expire memberships and send reminders.
+# Needs two repository secrets (Settings > Secrets and variables > Actions):
+#   API_URL      e.g. https://your-service.onrender.com  (no trailing slash)
+#   JOBS_SECRET  the same value as JOBS_SECRET on the backend
+on:
+  schedule:
+    - cron: "0 * * * *"
+  workflow_dispatch:
+
+jobs:
+  run-jobs:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Call the jobs endpoint
+        env:
+          API_URL: ${{ secrets.API_URL }}
+          JOBS_SECRET: ${{ secrets.JOBS_SECRET }}
+        run: |
+          curl --fail-with-body --silent --show-error \
+            --max-time 120 --retry 3 --retry-delay 20 --retry-all-errors \
+            -X POST "$API_URL/internal/jobs/run" \
+            -H "x-jobs-secret: $JOBS_SECRET"

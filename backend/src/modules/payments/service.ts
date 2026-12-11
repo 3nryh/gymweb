@@ -1,12 +1,16 @@
-import { and, desc, eq, inArray, ne } from "drizzle-orm";
+import { and, count, desc, eq, inArray, ne } from "drizzle-orm";
 import { db } from "../../db/client";
-import { membershipPlans, payments, subscriptions } from "../../db/schema";
+import { membershipPlans, payments, subscriptions, user as userTable } from "../../db/schema";
 import { env } from "../../env";
+import { sendNotificationEmail } from "../../lib/email";
 import { ConflictError, ForbiddenError, NotFoundError } from "../../lib/errors";
 import { logger } from "../../lib/logger";
+import { formatMoney } from "../../lib/money";
+import { pageMeta, type Pagination } from "../../lib/pagination";
 import { getPaymentProvider, getProviderByName, newReference } from "../../lib/payments";
 import type { ProviderResult } from "../../lib/payments/provider";
 import { addDays } from "../../lib/time";
+import { createNotification } from "../notifications/service";
 
 type PaymentRow = typeof payments.$inferSelect;
 
@@ -33,8 +37,19 @@ function paymentViewQuery() {
     .innerJoin(membershipPlans, eq(subscriptions.planId, membershipPlans.id));
 }
 
-export async function listPayments(userId: string) {
-  return paymentViewQuery().where(eq(payments.userId, userId)).orderBy(desc(payments.createdAt));
+export async function listPayments(userId: string, p: Pagination) {
+  const [totalRow] = await db
+    .select({ value: count() })
+    .from(payments)
+    .where(eq(payments.userId, userId));
+
+  const rows = await paymentViewQuery()
+    .where(eq(payments.userId, userId))
+    .orderBy(desc(payments.createdAt))
+    .limit(p.pageSize)
+    .offset(p.offset);
+
+  return { rows, meta: pageMeta(totalRow?.value ?? 0, p) };
 }
 
 export async function getPaymentByReference(userId: string, reference: string) {
@@ -97,13 +112,13 @@ export async function createCheckout(args: {
 }
 
 /** A failed payment can be retried: this creates a NEW payment (new reference) for the same subscription. */
-export async function retryPayment(user: { id: string; email: string }, paymentId: string) {
+export async function retryPayment(buyer: { id: string; email: string }, paymentId: string) {
   const [row] = await db
     .select({ payment: payments, sub: subscriptions, plan: membershipPlans })
     .from(payments)
     .innerJoin(subscriptions, eq(payments.subscriptionId, subscriptions.id))
     .innerJoin(membershipPlans, eq(subscriptions.planId, membershipPlans.id))
-    .where(and(eq(payments.id, paymentId), eq(payments.userId, user.id)))
+    .where(and(eq(payments.id, paymentId), eq(payments.userId, buyer.id)))
     .limit(1);
 
   if (!row) throw new NotFoundError("Payment not found");
@@ -114,8 +129,8 @@ export async function retryPayment(user: { id: string; email: string }, paymentI
   if (!row.plan.active) throw new ConflictError("This plan is no longer available");
 
   return createCheckout({
-    userId: user.id,
-    email: user.email,
+    userId: buyer.id,
+    email: buyer.email,
     subscriptionId: row.sub.id,
     amountMinor: row.plan.priceMinor,
     currency: row.plan.currency,
@@ -127,6 +142,54 @@ export async function retryPayment(user: { id: string; email: string }, paymentI
 // Applying a payment result (the one place that activates subscriptions)
 // ---------------------------------------------------------------------------
 
+/** In-app notification + email receipt (or failure notice). Never throws. */
+async function notifyPaymentOutcome(payment: PaymentRow): Promise<void> {
+  try {
+    const [row] = await db
+      .select({
+        email: userTable.email,
+        name: userTable.name,
+        planName: membershipPlans.name,
+      })
+      .from(payments)
+      .innerJoin(subscriptions, eq(payments.subscriptionId, subscriptions.id))
+      .innerJoin(membershipPlans, eq(subscriptions.planId, membershipPlans.id))
+      .innerJoin(userTable, eq(payments.userId, userTable.id))
+      .where(eq(payments.id, payment.id))
+      .limit(1);
+    if (!row) return;
+
+    const money = formatMoney(payment.amountMinor, payment.currency);
+    const ok = payment.status === "succeeded";
+
+    const title = ok ? "Payment received" : "Payment failed";
+    const body = ok
+      ? `We received ${money} for your ${row.planName} plan. Thank you!`
+      : `Your ${money} payment for the ${row.planName} plan did not go through. You can try again from your billing page.`;
+
+    const created = await createNotification({
+      userId: payment.userId,
+      type: ok ? "payment_succeeded" : "payment_failed",
+      title,
+      body,
+      dedupeKey: `payment:${payment.id}`,
+    });
+
+    if (created) {
+      await sendNotificationEmail({
+        to: row.email,
+        name: row.name,
+        subject: title,
+        heading: title,
+        message: body.charAt(0).toLowerCase() + body.slice(1),
+        cta: { label: "Open billing", url: `${env.FRONTEND_URL}/app/billing` },
+      });
+    }
+  } catch (err) {
+    logger.error("Could not send payment notification", err);
+  }
+}
+
 /**
  * Safe to call any number of times, from the webhook, the return page or the mock buttons.
  * - The payment row is locked, so two calls at once run one after the other.
@@ -137,26 +200,29 @@ export async function applyPaymentResult(
   reference: string,
   result: ProviderResult,
 ): Promise<PaymentRow | null> {
-  return db.transaction(async (tx) => {
-    const [payment] = await tx
+  let changed = false;
+
+  const payment = await db.transaction(async (tx) => {
+    const [existing] = await tx
       .select()
       .from(payments)
       .where(eq(payments.providerReference, reference))
       .for("update");
 
-    if (!payment) return null;
-    if (payment.status !== "pending") return payment; // already handled
-    if (result.status === "pending") return payment; // nothing final to record
+    if (!existing) return null;
+    if (existing.status !== "pending") return existing; // already handled
+    if (result.status === "pending") return existing; // nothing final to record
 
     let outcome: "succeeded" | "failed" = result.status;
 
     if (outcome === "succeeded") {
-      const underpaid = result.amountMinor !== undefined && result.amountMinor < payment.amountMinor;
-      const wrongCurrency = result.currency !== undefined && result.currency !== payment.currency;
+      const underpaid =
+        result.amountMinor !== undefined && result.amountMinor < existing.amountMinor;
+      const wrongCurrency = result.currency !== undefined && result.currency !== existing.currency;
       if (underpaid || wrongCurrency) {
         logger.error("Payment amount or currency mismatch, marking as failed", {
           reference,
-          expected: { amountMinor: payment.amountMinor, currency: payment.currency },
+          expected: { amountMinor: existing.amountMinor, currency: existing.currency },
           received: { amountMinor: result.amountMinor, currency: result.currency },
         });
         outcome = "failed";
@@ -167,15 +233,16 @@ export async function applyPaymentResult(
     const [updated] = await tx
       .update(payments)
       .set({ status: outcome, updatedAt: now })
-      .where(eq(payments.id, payment.id))
+      .where(eq(payments.id, existing.id))
       .returning();
+    changed = true;
 
     const [sub] = await tx
       .select()
       .from(subscriptions)
-      .where(eq(subscriptions.id, payment.subscriptionId))
+      .where(eq(subscriptions.id, existing.subscriptionId))
       .for("update");
-    if (!sub) return updated ?? payment;
+    if (!sub) return updated ?? existing;
 
     if (outcome === "succeeded") {
       const [plan] = await tx
@@ -220,8 +287,13 @@ export async function applyPaymentResult(
         .where(eq(subscriptions.id, sub.id));
     }
 
-    return updated ?? payment;
+    return updated ?? existing;
   });
+
+  // After the database work is committed: tell the member (does not block or fail the payment)
+  if (payment && changed) void notifyPaymentOutcome(payment);
+
+  return payment;
 }
 
 // ---------------------------------------------------------------------------

@@ -6,6 +6,7 @@ import {
   cancelSubscription,
   changePlan,
   getCurrentSubscription,
+  renewSubscription,
   resumeSubscription,
   subscribe,
 } from "./service";
@@ -34,6 +35,12 @@ export const subscriptionsRoutes = new Hono<AuthEnv>()
       return c.json({ data: await changePlan({ id: user.id, email: user.email }, id, planId) });
     },
   )
+
+  .post("/:id/renew", validate("param", idParamSchema), async (c) => {
+    const { id } = c.req.valid("param");
+    const user = c.get("user");
+    return c.json({ data: await renewSubscription({ id: user.id, email: user.email }, id) });
+  })
 
   .post("/:id/cancel", validate("param", idParamSchema), async (c) => {
     const { id } = c.req.valid("param");
