@@ -1,12 +1,12 @@
 import { Link } from "@tanstack/react-router";
 import { Badge } from "../../components/ui/Badge";
 import { Card } from "../../components/ui/Card";
-import { EmptyState } from "../../components/ui/EmptyState";
 import { Spinner } from "../../components/ui/Spinner";
+import { MembershipCard } from "../../features/billing/MembershipCard";
 import { useMe } from "../../hooks/useMe";
 import { formatDate } from "../../lib/format";
 
-// Shell only. The real dashboard (plan, renewal date, payments) arrives on Day 5.
+// Membership card is live (Day 4). Payment history and the full billing page arrive on Day 5.
 export function Dashboard() {
   const { data: me, isLoading } = useMe();
 
@@ -53,13 +53,7 @@ export function Dashboard() {
           </dl>
         </Card>
 
-        <Card title="Membership">
-          <EmptyState
-            icon="💳"
-            title="No active plan yet"
-            description="Plans and payments are coming next. Your membership will show up here."
-          />
-        </Card>
+        <MembershipCard />
       </div>
 
       <p className="text-sm text-slate-500">

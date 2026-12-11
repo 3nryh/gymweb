@@ -15,6 +15,9 @@ export function PublicLayout() {
             🏋️ {APP_NAME}
           </Link>
           <nav className="flex items-center gap-2">
+            <Link to="/plans" className={buttonStyles("ghost", "sm")}>
+              Plans
+            </Link>
             {me ? (
               <Link to={homeFor(me)} className={buttonStyles("primary", "sm")}>
                 Open dashboard

@@ -9,6 +9,10 @@ import { rateLimit } from "./middleware/rateLimit";
 import { requestLogger } from "./middleware/requestLogger";
 import { adminRoutes } from "./modules/admin/routes";
 import { meRoutes } from "./modules/me/routes";
+import { paymentsRoutes } from "./modules/payments/routes";
+import { webhookRoutes } from "./modules/payments/webhook";
+import { plansRoutes } from "./modules/plans/routes";
+import { subscriptionsRoutes } from "./modules/subscriptions/routes";
 
 // Strict limits on the endpoints attackers hammer (per IP, in memory).
 const authLimiter = rateLimit({ keyPrefix: "auth", windowMs: 15 * 60 * 1000, max: 10 });
@@ -54,9 +58,15 @@ const app = new Hono()
   // Better Auth owns everything under /api/auth (sign-up, sign-in, sign-out, reset, verify...)
   .all("/api/auth/*", (c) => auth.handler(c.req.raw))
 
+  // Payment provider callbacks (signature-checked inside, no login)
+  .route("/webhooks", webhookRoutes)
+
   // Our own API
   .use("/v1/*", apiLimiter)
   .route("/v1/me", meRoutes)
+  .route("/v1/plans", plansRoutes)
+  .route("/v1/subscriptions", subscriptionsRoutes)
+  .route("/v1/payments", paymentsRoutes)
   .route("/v1/admin", adminRoutes);
 
 app.onError(errorHandler);

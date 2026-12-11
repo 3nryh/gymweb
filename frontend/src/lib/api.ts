@@ -39,3 +39,17 @@ export async function toApiError(res: Response): Promise<ApiError> {
     body?.error?.details,
   );
 }
+
+/** Reads { data } from a successful response, or throws an ApiError for a failed one. */
+export async function unwrap<T>(res: Response): Promise<T> {
+  if (!res.ok) throw await toApiError(res);
+  const body = (await res.json()) as { data: T };
+  return body.data;
+}
+
+/** A message safe to show to the user for any thrown value. */
+export function errorMessage(err: unknown): string {
+  if (err instanceof ApiError) return err.message;
+  if (err instanceof Error && err.message) return err.message;
+  return "Something went wrong. Please try again.";
+}

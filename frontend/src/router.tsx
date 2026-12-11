@@ -10,14 +10,18 @@ import { AdminLayout } from "./components/layout/AdminLayout";
 import { MemberLayout } from "./components/layout/MemberLayout";
 import { PublicLayout } from "./components/layout/PublicLayout";
 import { Toaster } from "./components/ui/Toast";
+import { MockCheckout } from "./features/billing/MockCheckout";
+import { PaymentResult } from "./features/billing/PaymentResult";
 import { homeFor, meQuery, type Me } from "./lib/session";
 import { queryClient } from "./lib/queryClient";
 import { Overview } from "./routes/admin/Overview";
 import { Dashboard } from "./routes/member/Dashboard";
+import { MemberPlans } from "./routes/member/Plans";
 import { ForgotPassword } from "./routes/public/ForgotPassword";
 import { Landing } from "./routes/public/Landing";
 import { Login } from "./routes/public/Login";
 import { NotFound } from "./routes/public/NotFound";
+import { PublicPlans } from "./routes/public/Plans";
 import { Register } from "./routes/public/Register";
 import { ResetPassword } from "./routes/public/ResetPassword";
 import { VerifyEmail } from "./routes/public/VerifyEmail";
@@ -64,6 +68,12 @@ const landingRoute = createRoute({
   getParentRoute: () => publicLayout,
   path: "/",
   component: Landing,
+});
+
+const publicPlansRoute = createRoute({
+  getParentRoute: () => publicLayout,
+  path: "/plans",
+  component: PublicPlans,
 });
 
 const loginRoute = createRoute({
@@ -117,6 +127,24 @@ const dashboardRoute = createRoute({
   component: Dashboard,
 });
 
+const memberPlansRoute = createRoute({
+  getParentRoute: () => memberRoute,
+  path: "/plans",
+  component: MemberPlans,
+});
+
+const mockCheckoutRoute = createRoute({
+  getParentRoute: () => memberRoute,
+  path: "/checkout/mock",
+  component: MockCheckout,
+});
+
+const paymentResultRoute = createRoute({
+  getParentRoute: () => memberRoute,
+  path: "/payment/result",
+  component: PaymentResult,
+});
+
 // Admin area: /admin (admins only)
 const adminRoute = createRoute({
   getParentRoute: () => rootRoute,
@@ -137,13 +165,14 @@ const adminOverviewRoute = createRoute({
 const routeTree = rootRoute.addChildren([
   publicLayout.addChildren([
     landingRoute,
+    publicPlansRoute,
     loginRoute,
     registerRoute,
     forgotPasswordRoute,
     resetPasswordRoute,
     verifyEmailRoute,
   ]),
-  memberRoute.addChildren([dashboardRoute]),
+  memberRoute.addChildren([dashboardRoute, memberPlansRoute, mockCheckoutRoute, paymentResultRoute]),
   adminRoute.addChildren([adminOverviewRoute]),
 ]);
 
