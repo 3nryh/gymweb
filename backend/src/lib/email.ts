@@ -38,6 +38,19 @@ function getTransporter() {
 /** Logs at startup whether real email delivery is configured and reachable. */
 export async function verifyEmailTransport(): Promise<void> {
   try {
+    if (env.BREVO_API_KEY) {
+      const res = await fetch("https://api.brevo.com/v3/account", {
+        headers: { "api-key": env.BREVO_API_KEY, accept: "application/json" },
+        signal: AbortSignal.timeout(20_000),
+      });
+      if (!res.ok) {
+        const body = await res.text().catch(() => "");
+        throw new Error(`Brevo API check failed (${res.status}): ${body}`);
+      }
+      logger.info(`Email transport ready (https://api.brevo.com, from ${env.EMAIL_FROM})`);
+      return;
+    }
+
     const transporter = await getTransporter();
     await transporter.verify();
     if (env.SMTP_HOST && env.SMTP_USER && env.SMTP_PASS) {
@@ -55,9 +68,48 @@ export async function verifyEmailTransport(): Promise<void> {
 
 type Mail = { to: string; subject: string; text: string; html: string };
 
+function senderFrom(): { name?: string; email: string } {
+  const match = env.EMAIL_FROM.match(/^\s*(.*?)\s*<([^>]+)>\s*$/);
+  if (match) {
+    const name = match[1].replace(/^"|"$/g, "").trim();
+    return { ...(name ? { name } : {}), email: match[2].trim() };
+  }
+  return { email: env.EMAIL_FROM.trim() };
+}
+
+// HTTPS API path: Render free services cannot open outbound SMTP connections.
+async function sendViaBrevoApi(mail: Mail): Promise<void> {
+  const res = await fetch("https://api.brevo.com/v3/smtp/email", {
+    method: "POST",
+    headers: {
+      "api-key": env.BREVO_API_KEY as string,
+      "Content-Type": "application/json",
+      accept: "application/json",
+    },
+    body: JSON.stringify({
+      sender: senderFrom(),
+      to: [{ email: mail.to }],
+      subject: mail.subject,
+      textContent: mail.text,
+      htmlContent: mail.html,
+    }),
+    signal: AbortSignal.timeout(20_000),
+  });
+  if (!res.ok) {
+    const body = await res.text().catch(() => "");
+    throw new Error(`Brevo API rejected email (${res.status}): ${body}`);
+  }
+}
+
 /** Never throws: a failed email must not break sign-up or password reset. */
 export async function sendEmail(mail: Mail): Promise<void> {
   try {
+    if (env.BREVO_API_KEY) {
+      await sendViaBrevoApi(mail);
+      logger.info(`Email sent to ${mail.to}: ${mail.subject}`);
+      return;
+    }
+
     const transporter = await getTransporter();
     const info = await transporter.sendMail({ from: env.EMAIL_FROM, ...mail });
     const preview = nodemailer.getTestMessageUrl(info);

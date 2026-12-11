@@ -18,6 +18,7 @@ const schema = z
     SMTP_PORT: z.coerce.number().int().positive().optional(),
     SMTP_USER: z.string().optional(),
     SMTP_PASS: z.string().optional(),
+    BREVO_API_KEY: z.string().optional(),
     EMAIL_FROM: z.string().default("Gym App <no-reply@gymapp.local>"),
 
     PAYMENT_PROVIDER: z.enum(["mock", "paystack"]).default("mock"),
@@ -38,7 +39,7 @@ const schema = z
       SMTP_PASS: val.SMTP_PASS,
     };
     const smtpSetCount = Object.values(smtpValues).filter(Boolean).length;
-    if (smtpSetCount > 0 && smtpSetCount < 3) {
+    if (!val.BREVO_API_KEY && smtpSetCount > 0 && smtpSetCount < 3) {
       ctx.addIssue({
         code: "custom",
         path: ["SMTP_HOST"],
@@ -46,7 +47,7 @@ const schema = z
       });
     }
 
-    if (val.NODE_ENV === "production") {
+    if (val.NODE_ENV === "production" && !val.BREVO_API_KEY) {
       for (const [path, value] of Object.entries(smtpValues)) {
         if (!value) {
           ctx.addIssue({
