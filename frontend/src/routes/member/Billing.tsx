@@ -9,7 +9,7 @@ export function Billing() {
         <p className="text-slate-600">Your plan, renewals and payment history.</p>
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-3">
+      <div className="grid gap-6 sm:grid-cols-1 lg:grid-cols-3">
         <div className="lg:col-span-1">
           <MembershipCard />
         </div>

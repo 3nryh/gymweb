@@ -16,6 +16,7 @@ import { subscriptionKey } from "../../hooks/useSubscription";
 import { errorMessage } from "../../lib/api";
 import { formatDate, formatMoney } from "../../lib/format";
 import { toast } from "../../store/ui";
+import { useMediaQuery } from "../../hooks/useMediaQuery";
 
 const tones: Record<string, BadgeTone> = {
   succeeded: "success",
@@ -41,6 +42,8 @@ export function PaymentHistory({ pageSize = 10, compact = false }: Props) {
   const retry = useRetryPayment();
   const queryClient = useQueryClient();
   const [checking, setChecking] = useState<string | null>(null);
+  const isMobile = useMediaQuery("(max-width: 767px)");
+  const showCompact = compact || isMobile;
 
   async function onRetry(paymentId: string) {
     try {
@@ -95,20 +98,35 @@ export function PaymentHistory({ pageSize = 10, compact = false }: Props) {
     );
   }
 
-  if (compact) {
+  if (showCompact) {
     return (
       <ul className="divide-y divide-slate-100">
         {rows.map((p) => (
-          <li key={p.id} className="flex items-center justify-between gap-3 py-2.5 text-sm">
-            <div>
-              <p className="font-medium text-slate-900">{p.planName}</p>
+          <li key={p.id} className="flex flex-col gap-2 py-3 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex-1 min-w-0">
+              <p className="font-medium text-slate-900 truncate">{p.planName}</p>
               <p className="text-xs text-slate-500">{formatDate(p.createdAt)}</p>
             </div>
-            <div className="flex items-center gap-3">
-              <span className="font-medium text-slate-900">
+            <div className="flex items-center gap-3 flex-wrap">
+              <span className="font-medium text-slate-900 whitespace-nowrap">
                 {formatMoney(p.amountMinor, p.currency)}
               </span>
               <Badge tone={tones[p.status] ?? "neutral"}>{labels[p.status] ?? p.status}</Badge>
+              {p.status === "failed" && ["pending", "past_due", "active"].includes(p.subscriptionStatus) && (
+                <Button size="sm" variant="secondary" loading={retry.isPending} onClick={() => onRetry(p.id)}>
+                  Pay again
+                </Button>
+              )}
+              {p.status === "pending" && p.provider !== "mock" && (
+                <Button
+                  size="sm"
+                  variant="ghost"
+                  loading={checking === p.reference}
+                  onClick={() => onCheck(p.reference)}
+                >
+                  Check status
+                </Button>
+              )}
             </div>
           </li>
         ))}
@@ -121,46 +139,48 @@ export function PaymentHistory({ pageSize = 10, compact = false }: Props) {
 
   return (
     <div className="space-y-3">
-      <Table>
-        <THead>
-          <Tr>
-            <Th>Date</Th>
-            <Th>Plan</Th>
-            <Th>Amount</Th>
-            <Th>Status</Th>
-            <Th />
-          </Tr>
-        </THead>
-        <TBody>
-          {rows.map((p) => (
-            <Tr key={p.id}>
-              <Td className="whitespace-nowrap">{formatDate(p.createdAt)}</Td>
-              <Td>{p.planName}</Td>
-              <Td className="whitespace-nowrap font-medium">{formatMoney(p.amountMinor, p.currency)}</Td>
-              <Td>
-                <Badge tone={tones[p.status] ?? "neutral"}>{labels[p.status] ?? p.status}</Badge>
-              </Td>
-              <Td className="text-right">
-                {canRetry(p) && (
-                  <Button size="sm" variant="secondary" loading={retry.isPending} onClick={() => onRetry(p.id)}>
-                    Pay again
-                  </Button>
-                )}
-                {p.status === "pending" && p.provider !== "mock" && (
-                  <Button
-                    size="sm"
-                    variant="ghost"
-                    loading={checking === p.reference}
-                    onClick={() => onCheck(p.reference)}
-                  >
-                    Check status
-                  </Button>
-                )}
-              </Td>
+      <div className="hidden sm:block">
+        <Table>
+          <THead>
+            <Tr>
+              <Th>Date</Th>
+              <Th>Plan</Th>
+              <Th>Amount</Th>
+              <Th>Status</Th>
+              <Th />
             </Tr>
-          ))}
-        </TBody>
-      </Table>
+          </THead>
+          <TBody>
+            {rows.map((p) => (
+              <Tr key={p.id}>
+                <Td className="whitespace-nowrap">{formatDate(p.createdAt)}</Td>
+                <Td>{p.planName}</Td>
+                <Td className="whitespace-nowrap font-medium">{formatMoney(p.amountMinor, p.currency)}</Td>
+                <Td>
+                  <Badge tone={tones[p.status] ?? "neutral"}>{labels[p.status] ?? p.status}</Badge>
+                </Td>
+                <Td className="text-right">
+                  {canRetry(p) && (
+                    <Button size="sm" variant="secondary" loading={retry.isPending} onClick={() => onRetry(p.id)}>
+                      Pay again
+                    </Button>
+                  )}
+                  {p.status === "pending" && p.provider !== "mock" && (
+                    <Button
+                      size="sm"
+                      variant="ghost"
+                      loading={checking === p.reference}
+                      onClick={() => onCheck(p.reference)}
+                    >
+                      Check status
+                    </Button>
+                  )}
+                </Td>
+              </Tr>
+            ))}
+          </TBody>
+        </Table>
+      </div>
 
       {meta.totalPages > 1 && (
         <div className="flex items-center justify-between text-sm text-slate-600">
