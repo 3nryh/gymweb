@@ -52,6 +52,9 @@ export async function verifyEmailTransport(): Promise<void> {
     }
 
     const transporter = await getTransporter();
+    if (env.SMTP_HOST && env.SMTP_USER && env.SMTP_PASS) {
+      logger.info(`Checking SMTP transport ${env.SMTP_HOST}:${env.SMTP_PORT ?? 587}`);
+    }
     await transporter.verify();
     if (env.SMTP_HOST && env.SMTP_USER && env.SMTP_PASS) {
       logger.info(
@@ -105,12 +108,18 @@ async function sendViaBrevoApi(mail: Mail): Promise<void> {
 export async function sendEmail(mail: Mail): Promise<void> {
   try {
     if (env.BREVO_API_KEY) {
+      logger.info(`Sending email via Brevo API to ${mail.to}`);
       await sendViaBrevoApi(mail);
       logger.info(`Email sent to ${mail.to}: ${mail.subject}`);
       return;
     }
 
     const transporter = await getTransporter();
+    if (env.SMTP_HOST && env.SMTP_USER && env.SMTP_PASS) {
+      logger.info(
+        `Sending email via SMTP ${env.SMTP_HOST}:${env.SMTP_PORT ?? 587} to ${mail.to}`,
+      );
+    }
     const info = await transporter.sendMail({ from: env.EMAIL_FROM, ...mail });
     const preview = nodemailer.getTestMessageUrl(info);
     if (preview) logger.info(`Email preview (open in browser): ${preview}`);
