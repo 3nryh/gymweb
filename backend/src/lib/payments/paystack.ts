@@ -15,6 +15,23 @@ function secretKey(): string {
   return env.PAYSTACK_SECRET_KEY;
 }
 
+// Paystack rejects reserved demo domains such as member@gym.test. In dev/test only,
+// hand Paystack a deliverable-looking address so seeded accounts can reach checkout.
+function checkoutEmail(email: string): string {
+  const isTestMode = env.NODE_ENV !== "production" || env.PAYSTACK_SECRET_KEY?.startsWith("sk_test_");
+  if (!isTestMode) return email;
+  const [local, domain] = email.split("@");
+  if (!local || !domain) return email;
+  const reserved =
+    domain.endsWith(".test") ||
+    domain.endsWith(".local") ||
+    domain === "example.com" ||
+    domain === "example.org" ||
+    domain === "example.net" ||
+    domain === "localhost";
+  return reserved ? `${local}@gmail.com` : email;
+}
+
 async function paystackFetch(
   path: string,
   init: { method: "GET" | "POST"; body?: unknown },
@@ -48,8 +65,8 @@ export const paystackProvider: PaymentProvider = {
   async initialize({ reference, email, amountMinor, currency, callbackUrl, metadata }) {
     const { status, body } = await paystackFetch("/transaction/initialize", {
       method: "POST",
-      body: {
-        email,
+      body:       {
+        email: checkoutEmail(email),
         amount: amountMinor, // Paystack expects the smallest unit (kobo), same as our storage
         currency,
         reference,
