@@ -2,7 +2,7 @@ import { eq } from "drizzle-orm";
 import { auth } from "../lib/auth";
 import { env } from "../env";
 import { logger } from "../lib/logger";
-import { db, pool } from "./client";
+import { db } from "./client";
 import { user } from "./schema";
 
 /**
@@ -65,7 +65,4 @@ main()
   .catch((err) => {
     logger.error("Seeding users failed", err);
     process.exitCode = 1;
-  })
-  .finally(async () => {
-    await pool.end();
   });

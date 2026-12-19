@@ -1,0 +1,13 @@
+{
+  "$schema": "https://schemas.wrangler.dev/config.json",
+  "name": "gymweb-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-19",
+  "compatibility_flags": ["nodejs_compat"],
+  "vars": {
+    "NODE_ENV": "development"
+  },
+  "observability": {
+    "enabled": true
+  }
+}

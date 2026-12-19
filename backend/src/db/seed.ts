@@ -1,5 +1,5 @@
 import { count } from "drizzle-orm";
-import { db, pool } from "./client";
+import { db } from "./client";
 import {
   bookings,
   classes,
@@ -279,7 +279,4 @@ main()
   .catch((err) => {
     logger.error("Seed failed", err);
     process.exitCode = 1;
-  })
-  .finally(async () => {
-    await pool.end();
   });

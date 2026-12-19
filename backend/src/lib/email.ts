@@ -1,35 +1,5 @@
-import nodemailer, { type Transporter } from "nodemailer";
 import { env } from "../env";
 import { logger } from "./logger";
-
-let transporterPromise: Promise<Transporter> | null = null;
-
-async function createTransporter(): Promise<Transporter> {
-  if (env.SMTP_HOST && env.SMTP_USER && env.SMTP_PASS) {
-    const port = env.SMTP_PORT ?? 587;
-    return nodemailer.createTransport({
-      host: env.SMTP_HOST,
-      port,
-      secure: port === 465,
-      auth: { user: env.SMTP_USER, pass: env.SMTP_PASS },
-    });
-  }
-
-  // Development fallback: a free throwaway Ethereal inbox. Nothing real is ever sent.
-  const account = await nodemailer.createTestAccount();
-  logger.info(`No SMTP configured. Using an Ethereal test inbox (${account.user})`);
-  return nodemailer.createTransport({
-    host: account.smtp.host,
-    port: account.smtp.port,
-    secure: account.smtp.secure,
-    auth: { user: account.user, pass: account.pass },
-  });
-}
-
-function getTransporter() {
-  transporterPromise ??= createTransporter();
-  return transporterPromise;
-}
 
 /** Logs at startup whether real email delivery is configured and reachable. */
 export async function verifyEmailTransport(): Promise<void> {
@@ -44,20 +14,8 @@ export async function verifyEmailTransport(): Promise<void> {
       return;
     }
 
-    const transporter = await getTransporter();
-    if (env.SMTP_HOST && env.SMTP_USER && env.SMTP_PASS) {
-      logger.info(`Checking SMTP transport ${env.SMTP_HOST}:${env.SMTP_PORT ?? 587}`);
-    }
-    await transporter.verify();
-    if (env.SMTP_HOST && env.SMTP_USER && env.SMTP_PASS) {
-      logger.info(
-        `Email transport ready (smtp://${env.SMTP_HOST}:${env.SMTP_PORT ?? 587}, from ${env.EMAIL_FROM})`,
-      );
-    } else {
-      logger.warn("SMTP not configured; verification emails will only appear as Ethereal previews");
-    }
+    logger.warn("No email provider configured; verification emails will not be delivered");
   } catch (err) {
-    transporterPromise = null;
     logger.error("Email transport verification failed", err);
   }
 }
@@ -73,7 +31,7 @@ function senderFrom(): { name?: string; email: string } {
   return { email: env.EMAIL_FROM.trim() };
 }
 
-// HTTPS API paths: Render free services cannot open outbound SMTP connections.
+// HTTPS API paths: Workers cannot open outbound SMTP connections.
 async function sendViaMailjetApi(mail: Mail): Promise<void> {
   const auth = Buffer.from(`${env.MAILJET_API_KEY}:${env.MAILJET_SECRET_KEY}`).toString("base64");
   const res = await fetch("https://api.mailjet.com/v3.1/send", {
@@ -140,18 +98,8 @@ export async function sendEmail(mail: Mail): Promise<void> {
       return;
     }
 
-    const transporter = await getTransporter();
-    if (env.SMTP_HOST && env.SMTP_USER && env.SMTP_PASS) {
-      logger.info(
-        `Sending email via SMTP ${env.SMTP_HOST}:${env.SMTP_PORT ?? 587} to ${mail.to}`,
-      );
-    }
-    const info = await transporter.sendMail({ from: env.EMAIL_FROM, ...mail });
-    const preview = nodemailer.getTestMessageUrl(info);
-    if (preview) logger.info(`Email preview (open in browser): ${preview}`);
-    else logger.info(`Email sent to ${mail.to}: ${mail.subject}`);
+    logger.warn(`No email provider configured; skipping email to ${mail.to}`);
   } catch (err) {
-    transporterPromise = null; // allow a retry next time
     logger.error(`Failed to send email to ${mail.to}`, err);
   }
 }

@@ -18,7 +18,7 @@ const hits = new Map<string, Entry>();
 setInterval(() => {
   const now = Date.now();
   for (const [key, entry] of hits) if (entry.resetAt <= now) hits.delete(key);
-}, 60_000).unref();
+}, 60_000);
 
 function clientIp(c: Context): string {
   const forwarded = c.req.header("x-forwarded-for");
