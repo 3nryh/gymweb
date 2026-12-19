@@ -13,7 +13,8 @@
     "db:migrate": "pnpm --filter @gym/backend db:migrate",
     "db:seed": "pnpm --filter @gym/backend db:seed",
     "db:seed:reset": "pnpm --filter @gym/backend db:seed:reset",
-    "db:studio": "pnpm --filter @gym/backend db:studio"
+    "db:studio": "pnpm --filter @gym/backend db:studio",
+    "test": "pnpm --filter @gym/backend test"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

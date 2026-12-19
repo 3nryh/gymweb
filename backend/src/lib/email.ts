@@ -1,25 +1,6 @@
 import { env } from "../env";
 import { logger } from "./logger";
 
-/** Logs at startup whether real email delivery is configured and reachable. */
-export async function verifyEmailTransport(): Promise<void> {
-  try {
-    if (env.MAILJET_API_KEY && env.MAILJET_SECRET_KEY) {
-      logger.info(`Email transport ready (https://api.mailjet.com, from ${env.EMAIL_FROM})`);
-      return;
-    }
-
-    if (env.RESEND_API_KEY) {
-      logger.info(`Email transport ready (https://api.resend.com, from ${env.EMAIL_FROM})`);
-      return;
-    }
-
-    logger.warn("No email provider configured; verification emails will not be delivered");
-  } catch (err) {
-    logger.error("Email transport verification failed", err);
-  }
-}
-
 type Mail = { to: string; subject: string; text: string; html: string };
 
 function senderFrom(): { name?: string; email: string } {
@@ -33,6 +14,9 @@ function senderFrom(): { name?: string; email: string } {
 
 // HTTPS API paths: Workers cannot open outbound SMTP connections.
 async function sendViaMailjetApi(mail: Mail): Promise<void> {
+  if (!env.MAILJET_API_KEY || !env.MAILJET_SECRET_KEY) {
+    throw new Error("Mailjet credentials not configured");
+  }
   const auth = Buffer.from(`${env.MAILJET_API_KEY}:${env.MAILJET_SECRET_KEY}`).toString("base64");
   const res = await fetch("https://api.mailjet.com/v3.1/send", {
     method: "POST",
@@ -59,46 +43,13 @@ async function sendViaMailjetApi(mail: Mail): Promise<void> {
   }
 }
 
-async function sendViaResendApi(mail: Mail): Promise<void> {
-  const res = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${env.RESEND_API_KEY as string}`,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
-      from: `${env.EMAIL_FROM}`,
-      to: [mail.to],
-      subject: mail.subject,
-      text: mail.text,
-      html: mail.html,
-    }),
-    signal: AbortSignal.timeout(20_000),
-  });
-  if (!res.ok) {
-    const body = await res.text().catch(() => "");
-    throw new Error(`Resend API rejected email (${res.status}): ${body}`);
-  }
-}
-
 /** Never throws: a failed email must not break sign-up, payments or the scheduled jobs. */
 export async function sendEmail(mail: Mail): Promise<void> {
+  if (env.NODE_ENV === "test") return; // automated tests never send email
   try {
-    if (env.MAILJET_API_KEY && env.MAILJET_SECRET_KEY) {
-      logger.info(`Sending email via Mailjet API to ${mail.to}`);
-      await sendViaMailjetApi(mail);
-      logger.info(`Email sent to ${mail.to}: ${mail.subject}`);
-      return;
-    }
-
-    if (env.RESEND_API_KEY) {
-      logger.info(`Sending email via Resend API to ${mail.to}`);
-      await sendViaResendApi(mail);
-      logger.info(`Email sent to ${mail.to}: ${mail.subject}`);
-      return;
-    }
-
-    logger.warn(`No email provider configured; skipping email to ${mail.to}`);
+    logger.info(`Sending email via Mailjet API to ${mail.to}`);
+    await sendViaMailjetApi(mail);
+    logger.info(`Email sent to ${mail.to}: ${mail.subject}`);
   } catch (err) {
     logger.error(`Failed to send email to ${mail.to}`, err);
   }

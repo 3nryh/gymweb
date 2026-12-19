@@ -16,7 +16,10 @@ import { homeFor, meQuery, type Me } from "./lib/session";
 import { queryClient } from "./lib/queryClient";
 import { Overview } from "./routes/admin/Overview";
 import { Billing } from "./routes/member/Billing";
+import { ClassDetail } from "./routes/member/ClassDetail";
+import { Classes } from "./routes/member/Classes";
 import { Dashboard } from "./routes/member/Dashboard";
+import { MyBookings } from "./routes/member/MyBookings";
 import { MemberPlans } from "./routes/member/Plans";
 import { ForgotPassword } from "./routes/public/ForgotPassword";
 import { Landing } from "./routes/public/Landing";
@@ -134,6 +137,24 @@ const memberPlansRoute = createRoute({
   component: MemberPlans,
 });
 
+const classesRoute = createRoute({
+  getParentRoute: () => memberRoute,
+  path: "/classes",
+  component: Classes,
+});
+
+const classDetailRoute = createRoute({
+  getParentRoute: () => memberRoute,
+  path: "/classes/$classId",
+  component: ClassDetail,
+});
+
+const myBookingsRoute = createRoute({
+  getParentRoute: () => memberRoute,
+  path: "/bookings",
+  component: MyBookings,
+});
+
 const billingRoute = createRoute({
   getParentRoute: () => memberRoute,
   path: "/billing",
@@ -181,6 +202,9 @@ const routeTree = rootRoute.addChildren([
   ]),
   memberRoute.addChildren([
     dashboardRoute,
+    classesRoute,
+    classDetailRoute,
+    myBookingsRoute,
     memberPlansRoute,
     billingRoute,
     mockCheckoutRoute,

@@ -7,10 +7,12 @@ export function MemberLayout() {
 
   const nav: NavItem[] = [
     { to: "/app", label: "Dashboard", exact: true },
+    { to: "/app/classes", label: "Classes" },
+    { to: "/app/bookings", label: "My bookings" },
     { to: "/app/plans", label: "Plans" },
     { to: "/app/billing", label: "Billing" },
   ];
-  // More links are added as features arrive: Classes and Bookings (Day 6), Workouts (Day 8), ...
+  // More links are added as features arrive: Workouts and Notifications (Day 8), ...
   if (me?.role === "admin") nav.push({ to: "/admin", label: "Admin area" });
 
   return (

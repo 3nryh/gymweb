@@ -1,18 +1,21 @@
 import { Link } from "@tanstack/react-router";
 import { Badge } from "../../components/ui/Badge";
+import { buttonStyles } from "../../components/ui/Button";
 import { Card } from "../../components/ui/Card";
+import { EmptyState } from "../../components/ui/EmptyState";
 import { Spinner } from "../../components/ui/Spinner";
 import { MembershipCard } from "../../features/billing/MembershipCard";
 import { PaymentHistory } from "../../features/billing/PaymentHistory";
+import { useMyBookings } from "../../hooks/useBookings";
 import { useMe } from "../../hooks/useMe";
 import { useSubscription } from "../../hooks/useSubscription";
-import { formatDate } from "../../lib/format";
+import { formatDate, formatWeekdayDateTime } from "../../lib/format";
 
 function Stat({ label, value, hint }: { label: string; value: string; hint?: string }) {
   return (
     <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
       <p className="text-xs font-medium uppercase tracking-wide text-slate-500">{label}</p>
-      <p className="mt-1 text-2xl font-bold tracking-tight text-slate-900">{value}</p>
+      <p className="mt-1 text-xl font-bold tracking-tight text-slate-900">{value}</p>
       {hint && <p className="mt-0.5 text-xs text-slate-500">{hint}</p>}
     </div>
   );
@@ -21,6 +24,7 @@ function Stat({ label, value, hint }: { label: string; value: string; hint?: str
 export function Dashboard() {
   const { data: me, isLoading } = useMe();
   const { data: sub } = useSubscription();
+  const bookings = useMyBookings();
 
   if (isLoading || !me) {
     return (
@@ -29,6 +33,9 @@ export function Dashboard() {
       </div>
     );
   }
+
+  const upcoming = bookings.data?.upcoming ?? [];
+  const next = upcoming[0];
 
   return (
     <div className="space-y-6">
@@ -46,23 +53,64 @@ export function Dashboard() {
           value={sub ? String(sub.daysLeft) : "-"}
           hint={sub?.currentPeriodEnd ? `Until ${formatDate(sub.currentPeriodEnd)}` : undefined}
         />
-        <Stat label="Member since" value={formatDate(me.createdAt)} />
+        <Stat
+          label="Next class"
+          value={next ? next.className : "None booked"}
+          hint={next ? formatWeekdayDateTime(next.startsAt) : "Find one in Classes"}
+        />
       </div>
 
       <div className="grid gap-4 lg:grid-cols-2">
         <MembershipCard />
 
         <Card
-          title="Recent payments"
+          title="Upcoming classes"
           actions={
-            <Link to="/app/billing" className="text-sm font-medium text-brand-700 hover:underline">
+            <Link to="/app/bookings" className="text-sm font-medium text-brand-700 hover:underline">
               View all
             </Link>
           }
         >
-          <PaymentHistory pageSize={3} compact />
+          {bookings.isLoading ? (
+            <div className="flex justify-center py-6 text-slate-500">
+              <Spinner />
+            </div>
+          ) : upcoming.length === 0 ? (
+            <EmptyState
+              icon="🏋️"
+              title="No classes booked"
+              action={
+                <Link to="/app/classes" className={buttonStyles("primary", "sm")}>
+                  Browse classes
+                </Link>
+              }
+            />
+          ) : (
+            <ul className="divide-y divide-slate-100">
+              {upcoming.slice(0, 3).map((b) => (
+                <li key={b.id} className="flex items-center justify-between gap-3 py-2.5 text-sm">
+                  <div>
+                    <p className="font-medium text-slate-900">{b.className}</p>
+                    <p className="text-xs text-slate-500">{formatWeekdayDateTime(b.startsAt)}</p>
+                  </div>
+                  <Badge tone="success">Booked</Badge>
+                </li>
+              ))}
+            </ul>
+          )}
         </Card>
       </div>
+
+      <Card
+        title="Recent payments"
+        actions={
+          <Link to="/app/billing" className="text-sm font-medium text-brand-700 hover:underline">
+            View all
+          </Link>
+        }
+      >
+        <PaymentHistory pageSize={3} compact />
+      </Card>
 
       <Card title="Your account">
         <dl className="space-y-2 text-sm">
@@ -73,6 +121,10 @@ export function Dashboard() {
           <div className="flex justify-between gap-4">
             <dt className="text-slate-500">Email</dt>
             <dd className="font-medium text-slate-900">{me.email}</dd>
+          </div>
+          <div className="flex justify-between gap-4">
+            <dt className="text-slate-500">Member since</dt>
+            <dd className="font-medium text-slate-900">{formatDate(me.createdAt)}</dd>
           </div>
           <div className="flex justify-between gap-4">
             <dt className="text-slate-500">Email status</dt>

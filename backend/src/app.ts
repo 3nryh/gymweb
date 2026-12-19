@@ -10,11 +10,14 @@ import { requestLogger } from "./middleware/requestLogger";
 import { runAllJobs } from "./jobs/runner";
 import { safeEqual } from "./lib/safeEqual";
 import { adminRoutes } from "./modules/admin/routes";
+import { bookingsRoutes } from "./modules/bookings/routes";
+import { classesRoutes, sessionsRoutes } from "./modules/classes/routes";
 import { meRoutes } from "./modules/me/routes";
 import { paymentsRoutes } from "./modules/payments/routes";
 import { webhookRoutes } from "./modules/payments/webhook";
 import { plansRoutes } from "./modules/plans/routes";
 import { subscriptionsRoutes } from "./modules/subscriptions/routes";
+import { trainersRoutes } from "./modules/trainers/routes";
 
 // Strict limits on the endpoints attackers hammer (per IP, in memory).
 const authLimiter = rateLimit({ keyPrefix: "auth", windowMs: 15 * 60 * 1000, max: 10 });
@@ -24,7 +27,7 @@ const apiLimiter = rateLimit({ keyPrefix: "api", windowMs: 60 * 1000, max: 120 }
 const app = new Hono()
   .use(requestLogger)
 
-  // CORS: allow our frontend origin, echo it back so preflight works.
+  // CORS: only our own frontend may call the API from a browser.
   // "set-auth-token" must be exposed so the frontend can read the bearer token after sign-in.
   .use(
     "*",
@@ -82,6 +85,10 @@ const app = new Hono()
   .route("/v1/plans", plansRoutes)
   .route("/v1/subscriptions", subscriptionsRoutes)
   .route("/v1/payments", paymentsRoutes)
+  .route("/v1/trainers", trainersRoutes)
+  .route("/v1/classes", classesRoutes)
+  .route("/v1/sessions", sessionsRoutes)
+  .route("/v1/bookings", bookingsRoutes)
   .route("/v1/admin", adminRoutes);
 
 app.onError(errorHandler);

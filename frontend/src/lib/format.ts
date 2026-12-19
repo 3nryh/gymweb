@@ -17,3 +17,20 @@ export function formatDateTime(value: string | Date): string {
     minute: "2-digit",
   }).format(new Date(value));
 }
+
+export function formatTime(value: string | Date): string {
+  return new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit" }).format(
+    new Date(value),
+  );
+}
+
+/** e.g. "Mon, 14 Dec, 18:00" */
+export function formatWeekdayDateTime(value: string | Date): string {
+  return new Intl.DateTimeFormat("en-GB", {
+    weekday: "short",
+    day: "numeric",
+    month: "short",
+    hour: "2-digit",
+    minute: "2-digit",
+  }).format(new Date(value));
+}

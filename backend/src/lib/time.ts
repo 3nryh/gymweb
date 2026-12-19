@@ -30,3 +30,17 @@ export function formatGymDateTime(date: Date): string {
     minute: "2-digit",
   }).format(date);
 }
+
+// Africa/Lagos is UTC+1 all year (no daylight saving), so a fixed offset is exact.
+const GYM_UTC_OFFSET_MS = 60 * 60 * 1000;
+
+/** Start (inclusive) and end (exclusive) of the gym's calendar month that contains the date. */
+export function gymMonthRange(date: Date): { start: Date; end: Date } {
+  const local = new Date(date.getTime() + GYM_UTC_OFFSET_MS);
+  const year = local.getUTCFullYear();
+  const month = local.getUTCMonth();
+  return {
+    start: new Date(Date.UTC(year, month, 1) - GYM_UTC_OFFSET_MS),
+    end: new Date(Date.UTC(year, month + 1, 1) - GYM_UTC_OFFSET_MS),
+  };
+}
