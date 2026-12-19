@@ -29,7 +29,7 @@ const app = new Hono()
   .use(
     "*",
     cors({
-      origin: (origin: string) => origin || env.FRONTEND_URL,
+      origin: env.FRONTEND_URL,
       allowHeaders: ["Content-Type", "Authorization"],
       allowMethods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
       exposeHeaders: ["set-auth-token"],
