@@ -5,9 +5,16 @@
   "compatibility_date": "2026-12-19",
   "compatibility_flags": ["nodejs_compat"],
   "vars": {
-    "NODE_ENV": "development"
+    "NODE_ENV": "production",
+    "BETTER_AUTH_URL": "https://gymweb-api.henrysmart7878.workers.dev",
+    "FRONTEND_URL": "https://gymweb.henrysmart7878.workers.dev",
+    "EMAIL_FROM": "HBstudio <henrysmart7878@gmail.com>",
+    "PAYMENT_PROVIDER": "paystack"
   },
   "observability": {
-    "enabled": true
+    "enabled": true,
+    "logs": {
+      "enabled": true
+    }
   }
 }
