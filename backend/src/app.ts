@@ -1,4 +1,5 @@
 import { Hono } from "hono";
+import { cors } from "hono/cors";
 import { sql } from "drizzle-orm";
 import { db } from "./db/client";
 import { env } from "./env";
@@ -23,22 +24,19 @@ const apiLimiter = rateLimit({ keyPrefix: "api", windowMs: 60 * 1000, max: 120 }
 const app = new Hono()
   .use(requestLogger)
 
-  // CORS: handle preflight and set headers on every response.
-  .use("*", async (c, next) => {
-    const origin = c.req.header("origin") || env.FRONTEND_URL
-    c.header("Access-Control-Allow-Origin", origin)
-    c.header("Access-Control-Allow-Methods", "GET, POST, PUT, PATCH, DELETE, OPTIONS")
-    c.header("Access-Control-Allow-Headers", "Content-Type, Authorization")
-    c.header("Access-Control-Expose-Headers", "set-auth-token")
-    c.header("Access-Control-Allow-Credentials", "true")
-    c.header("Access-Control-Max-Age", "600")
-
-    if (c.req.method === "OPTIONS") {
-      return c.newResponse(null, 204)
-    }
-
-    await next()
-  })
+  // CORS: allow our frontend origin, echo it back so preflight works.
+  // "set-auth-token" must be exposed so the frontend can read the bearer token after sign-in.
+  .use(
+    "*",
+    cors({
+      origin: (origin: string) => origin || env.FRONTEND_URL,
+      allowHeaders: ["Content-Type", "Authorization"],
+      allowMethods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+      exposeHeaders: ["set-auth-token"],
+      credentials: true,
+      maxAge: 600,
+    }),
+  )
 
   .get("/health", async (c) => {
     try {
