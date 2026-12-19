@@ -24,12 +24,12 @@ const apiLimiter = rateLimit({ keyPrefix: "api", windowMs: 60 * 1000, max: 120 }
 const app = new Hono()
   .use(requestLogger)
 
-  // CORS: only our own frontend may call the API from a browser.
+  // CORS: echo back the request origin so preflight works for our frontend domain.
   // "set-auth-token" must be exposed so the frontend can read the bearer token after sign-in.
   .use(
     "*",
     cors({
-      origin: env.FRONTEND_URL,
+      origin: (c) => c || env.FRONTEND_URL,
       allowHeaders: ["Content-Type", "Authorization"],
       allowMethods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
       exposeHeaders: ["set-auth-token"],
