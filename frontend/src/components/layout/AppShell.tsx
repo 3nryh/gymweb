@@ -65,7 +65,7 @@ export function AppShell({ title, nav, children }: Props) {
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="flex items-center gap-3 border-b border-slate-200 bg-white px-4 py-3 dark:border-slate-700 dark:bg-slate-900">
+        <header className="flex items-center gap-2 border-b border-slate-200 bg-white px-3 py-2 sm:gap-3 sm:px-4 sm:py-3 dark:border-slate-700 dark:bg-slate-900">
           <button
             type="button"
             onClick={toggleSidebar}
@@ -74,16 +74,18 @@ export function AppShell({ title, nav, children }: Props) {
           >
             ☰
           </button>
-          <h1 className="flex-1 text-lg font-semibold text-slate-900 dark:text-slate-100">{title}</h1>
+          <h1 className="min-w-0 flex-1 truncate text-base font-semibold text-slate-900 sm:text-lg dark:text-slate-100">
+            {title}
+          </h1>
           <ThemeToggle />
           {me && (
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2 sm:gap-3">
               <div className="hidden text-right sm:block">
                 <p className="text-sm font-medium text-slate-900 dark:text-slate-100">{me.name}</p>
                 <p className="text-xs text-slate-500 dark:text-slate-400">{me.email}</p>
               </div>
-              <Badge tone={me.role === "admin" ? "info" : "neutral"}>{me.role}</Badge>
-              <Button variant="secondary" size="sm" onClick={onLogout}>
+              <span className="hidden sm:inline-flex"><Badge tone={me.role === "admin" ? "info" : "neutral"}>{me.role}</Badge></span>
+              <Button variant="secondary" size="sm" onClick={onLogout} className="hidden sm:inline-flex">
                 Sign out
               </Button>
             </div>
