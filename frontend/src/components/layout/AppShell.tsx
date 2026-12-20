@@ -7,6 +7,7 @@ import { logout } from "../../lib/session";
 import { useUi } from "../../store/ui";
 import { Badge } from "../ui/Badge";
 import { Button } from "../ui/Button";
+import { ThemeToggle } from "../ui/ThemeToggle";
 
 export type NavItem = { to: string; label: string; exact?: boolean };
 
@@ -64,21 +65,22 @@ export function AppShell({ title, nav, children }: Props) {
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="flex items-center gap-3 border-b border-slate-200 bg-white px-4 py-3">
+        <header className="flex items-center gap-3 border-b border-slate-200 bg-white px-4 py-3 dark:border-slate-700 dark:bg-slate-900">
           <button
             type="button"
             onClick={toggleSidebar}
-            className="rounded-lg p-2 text-slate-700 hover:bg-slate-100 md:hidden"
+            className="rounded-lg p-2 text-slate-700 hover:bg-slate-100 md:hidden dark:text-slate-300 dark:hover:bg-slate-800"
             aria-label="Open menu"
           >
             ☰
           </button>
-          <h1 className="flex-1 text-lg font-semibold text-slate-900">{title}</h1>
+          <h1 className="flex-1 text-lg font-semibold text-slate-900 dark:text-slate-100">{title}</h1>
+          <ThemeToggle />
           {me && (
             <div className="flex items-center gap-3">
               <div className="hidden text-right sm:block">
-                <p className="text-sm font-medium text-slate-900">{me.name}</p>
-                <p className="text-xs text-slate-500">{me.email}</p>
+                <p className="text-sm font-medium text-slate-900 dark:text-slate-100">{me.name}</p>
+                <p className="text-xs text-slate-500 dark:text-slate-400">{me.email}</p>
               </div>
               <Badge tone={me.role === "admin" ? "info" : "neutral"}>{me.role}</Badge>
               <Button variant="secondary" size="sm" onClick={onLogout}>
