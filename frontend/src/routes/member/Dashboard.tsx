@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any -- API data types are loosely typed from TanStack Query; explicit any for map callbacks */
 import { Link } from "@tanstack/react-router";
 import { Badge } from "../../components/ui/Badge";
 import { buttonStyles } from "../../components/ui/Button";
@@ -87,7 +88,7 @@ export function Dashboard() {
             />
           ) : (
             <ul className="divide-y divide-slate-100">
-              {upcoming.slice(0, 3).map((b) => (
+              {upcoming.slice(0, 3).map((b: any) => (
                 <li key={b.id} className="flex items-center justify-between gap-3 py-2.5 text-sm">
                   <div>
                     <p className="font-medium text-slate-900">{b.className}</p>

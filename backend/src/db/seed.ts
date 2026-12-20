@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any -- db is `any` in client.ts, so map callbacks need explicit any; unsafe casts used for seed data optional fields */
 import { count } from "drizzle-orm";
 import { db } from "./client";
 import {

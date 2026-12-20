@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any -- API data types are loosely typed from TanStack Query; explicit any for map callbacks */
 import { Link, useParams } from "@tanstack/react-router";
 import { Badge } from "../../components/ui/Badge";
 import { Button, buttonStyles } from "../../components/ui/Button";
@@ -53,7 +54,7 @@ export function ClassDetail() {
         </div>
         {c.description && <p className="mt-2 max-w-2xl text-slate-600">{c.description}</p>}
         <div className="mt-3 flex flex-wrap gap-1.5">
-          {c.muscleGroups.map((m) => (
+          {c.muscleGroups.map((m: any) => (
             <span key={m} className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs text-slate-700">
               {muscleLabel(m)}
             </span>
@@ -68,7 +69,7 @@ export function ClassDetail() {
             <EmptyState icon="🗓️" title="No upcoming sessions" description="Check back soon." />
           ) : (
             <ul className="space-y-3">
-              {c.sessions.map((s) => (
+              {c.sessions.map((s: any) => (
                 <li
                   key={s.id}
                   className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between"
@@ -95,7 +96,7 @@ export function ClassDetail() {
               <p className="text-lg font-semibold text-slate-900">{c.trainerName}</p>
               {c.trainerBio && <p className="text-slate-600">{c.trainerBio}</p>}
               <div className="flex flex-wrap gap-1.5 pt-1">
-                {(c.trainerSpecialties ?? []).map((sp) => (
+                {(c.trainerSpecialties ?? []).map((sp: any) => (
                   <Badge key={sp}>{sp}</Badge>
                 ))}
               </div>

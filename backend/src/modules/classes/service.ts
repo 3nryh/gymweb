@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any -- db is `any` in client.ts, so map callbacks need explicit any */
 import { and, arrayContains, asc, count, eq, gt, gte, inArray, lt, min, type SQL } from "drizzle-orm";
 import { db } from "../../db/client";
 import { bookings, classes, classSessions, trainers, waitlistEntries } from "../../db/schema";

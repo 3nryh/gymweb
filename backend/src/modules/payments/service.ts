@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any -- db is `any` in client.ts, so transaction callback needs explicit any */
 import { and, count, desc, eq, inArray, ne } from "drizzle-orm";
 import { db } from "../../db/client";
 import { membershipPlans, payments, subscriptions, user as userTable } from "../../db/schema";

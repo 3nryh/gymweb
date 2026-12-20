@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any -- API data types are loosely typed from TanStack Query; explicit any for map callbacks */
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { Badge } from "../../components/ui/Badge";
@@ -67,7 +68,7 @@ export function MyBookings() {
           />
         ) : (
           <ul className="space-y-3">
-            {upcoming.map((b) => (
+            {upcoming.map((b: any) => (
               <li
                 key={b.id}
                 className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between"
@@ -150,7 +151,7 @@ export function MyBookings() {
           <p className="text-sm text-slate-500">Nothing here yet.</p>
         ) : (
           <ul className="divide-y divide-slate-100">
-            {past.map((b) => (
+            {past.map((b: any) => (
               <li key={b.id} className="flex items-center justify-between gap-3 py-2.5 text-sm">
                 <div>
                   <p className="font-medium text-slate-900">{b.className}</p>

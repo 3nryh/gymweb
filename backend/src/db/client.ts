@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any -- db is conditionally pg Pool (tests) or neon-http (Workers); a union type breaks transaction callbacks */
 import { neon } from "@neondatabase/serverless";
 import { drizzle } from "drizzle-orm/neon-http";
 import { Pool } from "pg";

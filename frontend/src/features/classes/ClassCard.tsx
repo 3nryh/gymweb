@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { Badge, type BadgeTone } from "../../components/ui/Badge";
 import type { ClassItem } from "../../hooks/useClasses";
 import { formatWeekdayDateTime } from "../../lib/format";
+/* eslint-disable @typescript-eslint/no-explicit-any -- API data types are loosely typed from TanStack Query; explicit any for map callbacks */
 import { muscleLabel } from "../../lib/muscles";
 
 export const difficultyTone: Record<string, BadgeTone> = {
@@ -28,7 +29,7 @@ export function ClassCard({ item }: { item: ClassItem }) {
       )}
 
       <div className="mt-3 flex flex-wrap gap-1.5">
-        {item.muscleGroups.map((m) => (
+        {item.muscleGroups.map((m: any) => (
           <span key={m} className="rounded-full bg-slate-100 px-2 py-0.5 text-xs text-slate-700">
             {muscleLabel(m)}
           </span>
