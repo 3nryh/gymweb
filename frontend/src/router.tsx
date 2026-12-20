@@ -15,6 +15,7 @@ import { PaymentResult } from "./features/billing/PaymentResult";
 import { homeFor, meQuery, type Me } from "./lib/session";
 import { queryClient } from "./lib/queryClient";
 import { AdminClasses } from "./routes/admin/Classes";
+import { FrontDesk } from "./routes/admin/FrontDesk";
 import { AdminMessages } from "./routes/admin/Messages";
 import { Members } from "./routes/admin/Members";
 import { Overview } from "./routes/admin/Overview";
@@ -22,11 +23,16 @@ import { AdminPayments } from "./routes/admin/Payments";
 import { AdminSessions } from "./routes/admin/Sessions";
 import { AdminSubscriptions } from "./routes/admin/Subscriptions";
 import { Billing } from "./routes/member/Billing";
+import { CheckIn } from "./routes/member/CheckIn";
 import { ClassDetail } from "./routes/member/ClassDetail";
 import { Classes } from "./routes/member/Classes";
 import { Dashboard } from "./routes/member/Dashboard";
 import { MyBookings } from "./routes/member/MyBookings";
+import { Notifications } from "./routes/member/Notifications";
 import { MemberPlans } from "./routes/member/Plans";
+import { Profile } from "./routes/member/Profile";
+import { Progress } from "./routes/member/Progress";
+import { Workouts } from "./routes/member/Workouts";
 import { Contact } from "./routes/public/Contact";
 import { ForgotPassword } from "./routes/public/ForgotPassword";
 import { Landing } from "./routes/public/Landing";
@@ -168,6 +174,36 @@ const myBookingsRoute = createRoute({
   component: MyBookings,
 });
 
+const notificationsRoute = createRoute({
+  getParentRoute: () => memberRoute,
+  path: "/notifications",
+  component: Notifications,
+});
+
+const checkInRoute = createRoute({
+  getParentRoute: () => memberRoute,
+  path: "/check-in",
+  component: CheckIn,
+});
+
+const workoutsRoute = createRoute({
+  getParentRoute: () => memberRoute,
+  path: "/workouts",
+  component: Workouts,
+});
+
+const progressRoute = createRoute({
+  getParentRoute: () => memberRoute,
+  path: "/progress",
+  component: Progress,
+});
+
+const profileRoute = createRoute({
+  getParentRoute: () => memberRoute,
+  path: "/profile",
+  component: Profile,
+});
+
 const billingRoute = createRoute({
   getParentRoute: () => memberRoute,
   path: "/billing",
@@ -239,6 +275,12 @@ const adminMessagesRoute = createRoute({
   component: AdminMessages,
 });
 
+const adminFrontDeskRoute = createRoute({
+  getParentRoute: () => adminRoute,
+  path: "/front-desk",
+  component: FrontDesk,
+});
+
 const routeTree = rootRoute.addChildren([
   publicLayout.addChildren([
     landingRoute,
@@ -255,6 +297,11 @@ const routeTree = rootRoute.addChildren([
     classesRoute,
     classDetailRoute,
     myBookingsRoute,
+    checkInRoute,
+    workoutsRoute,
+    progressRoute,
+    notificationsRoute,
+    profileRoute,
     memberPlansRoute,
     billingRoute,
     mockCheckoutRoute,
@@ -268,6 +315,7 @@ const routeTree = rootRoute.addChildren([
     adminSubscriptionsRoute,
     adminPaymentsRoute,
     adminMessagesRoute,
+    adminFrontDeskRoute,
   ]),
 ]);
 

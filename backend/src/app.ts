@@ -12,13 +12,16 @@ import { safeEqual } from "./lib/safeEqual";
 import { adminRoutes } from "./modules/admin/routes";
 import { bookingsRoutes } from "./modules/bookings/routes";
 import { classesRoutes, sessionsRoutes } from "./modules/classes/routes";
+import { checkinsRoutes } from "./modules/checkins/routes";
 import { contactRoutes } from "./modules/contact/routes";
 import { meRoutes } from "./modules/me/routes";
+import { notificationsRoutes } from "./modules/notifications/routes";
 import { paymentsRoutes } from "./modules/payments/routes";
 import { webhookRoutes } from "./modules/payments/webhook";
 import { plansRoutes } from "./modules/plans/routes";
 import { subscriptionsRoutes } from "./modules/subscriptions/routes";
 import { trainersRoutes } from "./modules/trainers/routes";
+import { exercisesRoutes, workoutsRoutes } from "./modules/workouts/routes";
 
 // Strict limits on the endpoints attackers hammer (per IP, in memory).
 const authLimiter = rateLimit({ keyPrefix: "auth", windowMs: 15 * 60 * 1000, max: 10 });
@@ -93,6 +96,10 @@ const app = new Hono()
   .route("/v1/classes", classesRoutes)
   .route("/v1/sessions", sessionsRoutes)
   .route("/v1/bookings", bookingsRoutes)
+  .route("/v1/notifications", notificationsRoutes)
+  .route("/v1/checkins", checkinsRoutes)
+  .route("/v1/exercises", exercisesRoutes)
+  .route("/v1/workouts", workoutsRoutes)
   .route("/v1/admin", adminRoutes);
 
 app.onError(errorHandler);

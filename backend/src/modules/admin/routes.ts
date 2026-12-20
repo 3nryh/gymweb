@@ -3,6 +3,7 @@ import { requireAuth, type AuthEnv } from "../../middleware/auth";
 import { requireRole } from "../../middleware/roles";
 import { adminAuditRoutes } from "./audit";
 import { adminClassesRoutes } from "./classes";
+import { adminFrontDeskRoutes } from "./frontdesk";
 import { adminMembersRoutes } from "./members";
 import { adminMessagesRoutes } from "./messages";
 import { adminPaymentsRoutes } from "./payments";
@@ -26,4 +27,5 @@ export const adminRoutes = new Hono<AuthEnv>()
   .route("/sessions", adminSessionsRoutes)
   .route("/trainers", adminTrainersRoutes)
   .route("/plans", adminPlansRoutes)
+  .route("/front-desk", adminFrontDeskRoutes)
   .route("/audit", adminAuditRoutes);

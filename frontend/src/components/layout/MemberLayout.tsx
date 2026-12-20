@@ -9,10 +9,14 @@ export function MemberLayout() {
     { to: "/app", label: "Dashboard", exact: true },
     { to: "/app/classes", label: "Classes" },
     { to: "/app/bookings", label: "My bookings" },
+    { to: "/app/check-in", label: "Check-in" },
+    { to: "/app/workouts", label: "Workouts" },
+    { to: "/app/progress", label: "Progress" },
+    { to: "/app/notifications", label: "Notifications" },
     { to: "/app/plans", label: "Plans" },
     { to: "/app/billing", label: "Billing" },
+    { to: "/app/profile", label: "Profile" },
   ];
-  // More links are added as features arrive: Workouts and Notifications (Day 8), ...
   if (me?.role === "admin") nav.push({ to: "/admin", label: "Admin area" });
 
   return (

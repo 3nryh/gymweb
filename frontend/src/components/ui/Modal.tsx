@@ -32,12 +32,12 @@ export function Modal({ open, onClose, title, children, footer, size = "md" }: P
       <div className="absolute inset-0 bg-slate-900/50" onClick={onClose} />
       <div
         className={cn(
-          "relative max-h-[90vh] w-full overflow-y-auto rounded-xl bg-white p-6 shadow-xl",
+          "relative max-h-[90vh] w-full overflow-y-auto rounded-xl bg-white p-6 shadow-xl dark:border-slate-600 dark:bg-slate-800",
           size === "lg" ? "max-w-2xl" : "max-w-md",
         )}
       >
-        <h2 className="text-lg font-semibold text-slate-900">{title}</h2>
-        <div className="mt-3 text-sm text-slate-600">{children}</div>
+        <h2 className="text-lg font-semibold text-slate-900 dark:text-white">{title}</h2>
+        <div className="mt-3 text-sm text-slate-600 dark:text-slate-400">{children}</div>
         {footer && <div className="mt-6 flex justify-end gap-2">{footer}</div>}
       </div>
     </div>

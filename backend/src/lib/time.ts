@@ -49,3 +49,11 @@ export function gymMonthRange(date: Date): { start: Date; end: Date } {
 export function gymDayKey(date: Date): string {
   return date.toLocaleDateString("en-CA", { timeZone: GYM_TIME_ZONE });
 }
+
+/** Start (inclusive) and end (exclusive) of the gym's calendar day that contains the moment. */
+export function gymDayRange(date: Date): { start: Date; end: Date } {
+  const local = new Date(date.getTime() + GYM_UTC_OFFSET_MS);
+  const start =
+    Date.UTC(local.getUTCFullYear(), local.getUTCMonth(), local.getUTCDate()) - GYM_UTC_OFFSET_MS;
+  return { start: new Date(start), end: new Date(start + DAY_MS) };
+}

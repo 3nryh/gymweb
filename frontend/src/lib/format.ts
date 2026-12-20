@@ -34,3 +34,16 @@ export function formatWeekdayDateTime(value: string | Date): string {
     minute: "2-digit",
   }).format(new Date(value));
 }
+
+/** 60 -> "60 kg", 62.5 -> "62.5 kg" */
+export function formatKg(kg: number): string {
+  return `${Number.isInteger(kg) ? kg : kg.toFixed(1)} kg`;
+}
+
+/** "2026-12-14" -> "14 Dec". Works on plain dates, so no time zone surprises. */
+export function formatDayKey(key: string): string {
+  const [y, m, d] = key.split("-").map(Number);
+  return new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", timeZone: "UTC" }).format(
+    new Date(Date.UTC(y!, m! - 1, d!)),
+  );
+}

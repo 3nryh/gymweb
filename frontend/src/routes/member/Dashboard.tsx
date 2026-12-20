@@ -6,6 +6,7 @@ import { Card } from "../../components/ui/Card";
 import { EmptyState } from "../../components/ui/EmptyState";
 import { Spinner } from "../../components/ui/Spinner";
 import { MembershipCard } from "../../features/billing/MembershipCard";
+import { CheckInCard } from "../../features/checkins/CheckInCard";
 import { PaymentHistory } from "../../features/billing/PaymentHistory";
 import { useMyBookings } from "../../hooks/useBookings";
 import { useMe } from "../../hooks/useMe";
@@ -102,16 +103,19 @@ export function Dashboard() {
         </Card>
       </div>
 
-      <Card
-        title="Recent payments"
-        actions={
-          <Link to="/app/billing" className="text-sm font-medium text-brand-700 hover:underline">
-            View all
-          </Link>
-        }
-      >
-        <PaymentHistory pageSize={3} compact />
-      </Card>
+      <div className="grid gap-4 lg:grid-cols-2">
+        <CheckInCard />
+        <Card
+          title="Recent payments"
+          actions={
+            <Link to="/app/billing" className="text-sm font-medium text-brand-700 hover:underline">
+              View all
+            </Link>
+          }
+        >
+          <PaymentHistory pageSize={3} compact />
+        </Card>
+      </div>
 
       <Card title="Your account">
         <dl className="space-y-2 text-sm">
