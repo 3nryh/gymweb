@@ -1,36 +1,110 @@
-import { useQuery } from "@tanstack/react-query";
-import { Badge } from "../../components/ui/Badge";
 import { Card } from "../../components/ui/Card";
+import { EmptyState } from "../../components/ui/EmptyState";
 import { Spinner } from "../../components/ui/Spinner";
-import { api, toApiError } from "../../lib/api";
+import { Button } from "../../components/ui/Button";
+import { Table, TBody, Td, Th, THead, Tr } from "../../components/ui/Table";
+import { AttendanceChart } from "../../components/charts/AttendanceChart";
+import { RevenueChart } from "../../components/charts/RevenueChart";
+import { StatCard } from "../../features/admin/StatCard";
+import { auditDetail, auditLabel } from "../../features/admin/labels";
+import { useAdminAudit, useAdminStats } from "../../hooks/useAdmin";
+import { formatDateTime, formatMoney } from "../../lib/format";
 
-// Placeholder. The real admin overview (stats, charts) is built on Day 7.
-// For now it calls an admin-only endpoint to prove the role guard works end to end.
 export function Overview() {
-  const ping = useQuery({
-    queryKey: ["admin", "ping"],
-    queryFn: async () => {
-      const res: Response = await api.v1.admin.ping.$get();
-      if (!res.ok) throw await toApiError(res);
-      return (await res.json()) as { data: { ok: boolean; admin: string } };
-    },
-  });
+  const stats = useAdminStats();
+  const audit = useAdminAudit(1, 8);
+
+  if (stats.isLoading) {
+    return (
+      <div className="flex justify-center py-16 text-slate-500">
+        <Spinner />
+      </div>
+    );
+  }
+
+  if (stats.isError || !stats.data) {
+    return (
+      <EmptyState
+        icon="⚠️"
+        title="Could not load the overview"
+        action={<Button onClick={() => stats.refetch()}>Try again</Button>}
+      />
+    );
+  }
+
+  const { totals, revenueByDay, attendanceByDay } = stats.data;
 
   return (
     <div className="space-y-6">
-      <h2 className="text-2xl font-bold tracking-tight text-slate-900">Admin overview</h2>
-      <Card title="Admin API check" description="Calls GET /v1/admin/ping, which only admins can reach.">
-        {ping.isLoading ? (
-          <Spinner />
-        ) : ping.isError ? (
-          <Badge tone="danger">Failed: {ping.error.message}</Badge>
-        ) : (
-          <div className="flex items-center gap-2 text-sm text-slate-700">
-            <Badge tone="success">OK</Badge>
-            Signed in as {ping.data?.data.admin}
+      <div>
+        <h2 className="text-2xl font-bold tracking-tight text-slate-900">Overview</h2>
+        <p className="text-slate-600">How the gym is doing.</p>
+      </div>
+
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        <StatCard label="Members" value={String(totals.members)} />
+        <StatCard label="Active memberships" value={String(totals.activeMemberships)} />
+        <StatCard
+          label="Revenue, last 30 days"
+          value={formatMoney(totals.revenue30dMinor)}
+          hint="Successful payments only"
+        />
+        <StatCard label="Upcoming bookings" value={String(totals.upcomingBookings)} />
+        <StatCard
+          label="Class fill rate"
+          value={`${Math.round(totals.fillRate * 100)}%`}
+          hint="Spots taken, last 30 days"
+        />
+        <StatCard
+          label="New messages"
+          value={String(totals.newMessages)}
+          hint={totals.newMessages > 0 ? "Waiting for a reply" : "All caught up"}
+        />
+      </div>
+
+      <div className="grid gap-4 lg:grid-cols-2">
+        <Card title="Revenue" description="Per day, last 30 days">
+          <RevenueChart data={revenueByDay} />
+        </Card>
+        <Card title="Attendance" description="Bookings for classes held in the last 14 days">
+          <AttendanceChart data={attendanceByDay} />
+        </Card>
+      </div>
+
+      <section className="space-y-3">
+        <h3 className="text-base font-semibold text-slate-900">Recent admin activity</h3>
+        {audit.isLoading ? (
+          <div className="flex justify-center py-6 text-slate-500">
+            <Spinner />
           </div>
+        ) : !audit.data || audit.data.data.length === 0 ? (
+          <EmptyState icon="📝" title="No activity yet" description="Admin actions are recorded here." />
+        ) : (
+          <Table>
+            <THead>
+              <Tr>
+                <Th>When</Th>
+                <Th>Who</Th>
+                <Th>What</Th>
+              </Tr>
+            </THead>
+            <TBody>
+              {audit.data.data.map((row) => (
+                <Tr key={row.id}>
+                  <Td className="whitespace-nowrap">{formatDateTime(row.createdAt)}</Td>
+                  <Td>{row.actorName ?? "Deleted user"}</Td>
+                  <Td>
+                    {auditLabel(row.action)}
+                    {auditDetail(row.meta) && (
+                      <span className="text-slate-500"> · {auditDetail(row.meta)}</span>
+                    )}
+                  </Td>
+                </Tr>
+              ))}
+            </TBody>
+          </Table>
         )}
-      </Card>
+      </section>
     </div>
   );
 }

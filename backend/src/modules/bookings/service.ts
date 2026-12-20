@@ -310,6 +310,39 @@ export async function cancelBooking(userId: string, bookingId: string) {
   return { canceled: true as const, promotedSomeone: promoted.next !== null };
 }
 
+/**
+ * Gives open spots to waiting members, first in line first. Used when an admin raises a
+ * session's capacity. Returns how many members were promoted.
+ */
+export async function fillOpenSpots(sessionId: string): Promise<number> {
+  const now = new Date();
+  const promotedUserIds: string[] = [];
+
+  await db.transaction(async (tx: any) => {
+    const [session] = await tx
+      .select({
+        id: classSessions.id,
+        startsAt: classSessions.startsAt,
+        capacity: classSessions.capacity,
+        status: classSessions.status,
+      })
+      .from(classSessions)
+      .where(eq(classSessions.id, sessionId))
+      .for("update");
+
+    if (!session || session.status !== "scheduled" || session.startsAt <= now) return;
+
+    for (let i = 0; i < 200; i++) {
+      const next = await promoteFromWaitlist(tx, session, now);
+      if (!next) break;
+      promotedUserIds.push(next.userId);
+    }
+  });
+
+  for (const userId of promotedUserIds) void notifyPromoted(userId, sessionId);
+  return promotedUserIds.length;
+}
+
 export async function leaveWaitlist(userId: string, sessionId: string) {
   const removed = await db
     .delete(waitlistEntries)

@@ -44,3 +44,8 @@ export function gymMonthRange(date: Date): { start: Date; end: Date } {
     end: new Date(Date.UTC(year, month + 1, 1) - GYM_UTC_OFFSET_MS),
   };
 }
+
+/** "2026-12-14": the calendar day of this moment at the gym. */
+export function gymDayKey(date: Date): string {
+  return date.toLocaleDateString("en-CA", { timeZone: GYM_TIME_ZONE });
+}

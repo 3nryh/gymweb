@@ -14,13 +14,20 @@ import { MockCheckout } from "./features/billing/MockCheckout";
 import { PaymentResult } from "./features/billing/PaymentResult";
 import { homeFor, meQuery, type Me } from "./lib/session";
 import { queryClient } from "./lib/queryClient";
+import { AdminClasses } from "./routes/admin/Classes";
+import { AdminMessages } from "./routes/admin/Messages";
+import { Members } from "./routes/admin/Members";
 import { Overview } from "./routes/admin/Overview";
+import { AdminPayments } from "./routes/admin/Payments";
+import { AdminSessions } from "./routes/admin/Sessions";
+import { AdminSubscriptions } from "./routes/admin/Subscriptions";
 import { Billing } from "./routes/member/Billing";
 import { ClassDetail } from "./routes/member/ClassDetail";
 import { Classes } from "./routes/member/Classes";
 import { Dashboard } from "./routes/member/Dashboard";
 import { MyBookings } from "./routes/member/MyBookings";
 import { MemberPlans } from "./routes/member/Plans";
+import { Contact } from "./routes/public/Contact";
 import { ForgotPassword } from "./routes/public/ForgotPassword";
 import { Landing } from "./routes/public/Landing";
 import { Login } from "./routes/public/Login";
@@ -78,6 +85,12 @@ const publicPlansRoute = createRoute({
   getParentRoute: () => publicLayout,
   path: "/plans",
   component: PublicPlans,
+});
+
+const contactRoute = createRoute({
+  getParentRoute: () => publicLayout,
+  path: "/contact",
+  component: Contact,
 });
 
 const loginRoute = createRoute({
@@ -190,10 +203,47 @@ const adminOverviewRoute = createRoute({
   component: Overview,
 });
 
+const adminMembersRoute = createRoute({
+  getParentRoute: () => adminRoute,
+  path: "/members",
+  component: Members,
+});
+
+const adminClassesRoute = createRoute({
+  getParentRoute: () => adminRoute,
+  path: "/classes",
+  component: AdminClasses,
+});
+
+const adminSessionsRoute = createRoute({
+  getParentRoute: () => adminRoute,
+  path: "/sessions",
+  component: AdminSessions,
+});
+
+const adminSubscriptionsRoute = createRoute({
+  getParentRoute: () => adminRoute,
+  path: "/subscriptions",
+  component: AdminSubscriptions,
+});
+
+const adminPaymentsRoute = createRoute({
+  getParentRoute: () => adminRoute,
+  path: "/payments",
+  component: AdminPayments,
+});
+
+const adminMessagesRoute = createRoute({
+  getParentRoute: () => adminRoute,
+  path: "/messages",
+  component: AdminMessages,
+});
+
 const routeTree = rootRoute.addChildren([
   publicLayout.addChildren([
     landingRoute,
     publicPlansRoute,
+    contactRoute,
     loginRoute,
     registerRoute,
     forgotPasswordRoute,
@@ -210,7 +260,15 @@ const routeTree = rootRoute.addChildren([
     mockCheckoutRoute,
     paymentResultRoute,
   ]),
-  adminRoute.addChildren([adminOverviewRoute]),
+  adminRoute.addChildren([
+    adminOverviewRoute,
+    adminMembersRoute,
+    adminClassesRoute,
+    adminSessionsRoute,
+    adminSubscriptionsRoute,
+    adminPaymentsRoute,
+    adminMessagesRoute,
+  ]),
 ]);
 
 export const router = createRouter({

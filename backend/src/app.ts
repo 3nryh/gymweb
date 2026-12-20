@@ -12,6 +12,7 @@ import { safeEqual } from "./lib/safeEqual";
 import { adminRoutes } from "./modules/admin/routes";
 import { bookingsRoutes } from "./modules/bookings/routes";
 import { classesRoutes, sessionsRoutes } from "./modules/classes/routes";
+import { contactRoutes } from "./modules/contact/routes";
 import { meRoutes } from "./modules/me/routes";
 import { paymentsRoutes } from "./modules/payments/routes";
 import { webhookRoutes } from "./modules/payments/webhook";
@@ -23,6 +24,7 @@ import { trainersRoutes } from "./modules/trainers/routes";
 const authLimiter = rateLimit({ keyPrefix: "auth", windowMs: 15 * 60 * 1000, max: 10 });
 const signUpLimiter = rateLimit({ keyPrefix: "signup", windowMs: 60 * 60 * 1000, max: 10 });
 const apiLimiter = rateLimit({ keyPrefix: "api", windowMs: 60 * 1000, max: 120 });
+const contactLimiter = rateLimit({ keyPrefix: "contact", windowMs: 60 * 60 * 1000, max: 5 });
 
 const app = new Hono()
   .use(requestLogger)
@@ -81,6 +83,8 @@ const app = new Hono()
 
   // Our own API
   .use("/v1/*", apiLimiter)
+  .use("/v1/contact", contactLimiter)
+  .route("/v1/contact", contactRoutes)
   .route("/v1/me", meRoutes)
   .route("/v1/plans", plansRoutes)
   .route("/v1/subscriptions", subscriptionsRoutes)

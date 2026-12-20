@@ -18,6 +18,9 @@ export function PublicLayout() {
             <Link to="/plans" className={buttonStyles("ghost", "sm")}>
               Plans
             </Link>
+            <Link to="/contact" className={buttonStyles("ghost", "sm")}>
+              Contact
+            </Link>
             {me ? (
               <Link to={homeFor(me)} className={buttonStyles("primary", "sm")}>
                 Open dashboard

@@ -3,9 +3,14 @@ import { AppShell, type NavItem } from "./AppShell";
 
 const nav: NavItem[] = [
   { to: "/admin", label: "Overview", exact: true },
+  { to: "/admin/members", label: "Members" },
+  { to: "/admin/classes", label: "Classes" },
+  { to: "/admin/sessions", label: "Sessions" },
+  { to: "/admin/subscriptions", label: "Subscriptions" },
+  { to: "/admin/payments", label: "Payments" },
+  { to: "/admin/messages", label: "Messages" },
   { to: "/app", label: "Member view" },
 ];
-// Members, Classes, Sessions, Payments... are added on Day 7.
 
 export function AdminLayout() {
   return (

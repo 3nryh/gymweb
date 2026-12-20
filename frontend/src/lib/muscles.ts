@@ -19,3 +19,5 @@ export const MUSCLE_GROUPS = [
 export function muscleLabel(id: string): string {
   return MUSCLE_GROUPS.find((m) => m.id === id)?.label ?? id.replace(/_/g, " ");
 }
+
+export type MuscleId = (typeof MUSCLE_GROUPS)[number]["id"];

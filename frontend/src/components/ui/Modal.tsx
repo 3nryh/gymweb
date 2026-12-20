@@ -1,4 +1,5 @@
 import { useEffect, type ReactNode } from "react";
+import { cn } from "../../lib/cn";
 
 type Props = {
   open: boolean;
@@ -6,9 +7,10 @@ type Props = {
   title: string;
   children: ReactNode;
   footer?: ReactNode;
+  size?: "md" | "lg";
 };
 
-export function Modal({ open, onClose, title, children, footer }: Props) {
+export function Modal({ open, onClose, title, children, footer, size = "md" }: Props) {
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
@@ -28,7 +30,12 @@ export function Modal({ open, onClose, title, children, footer }: Props) {
       aria-label={title}
     >
       <div className="absolute inset-0 bg-slate-900/50" onClick={onClose} />
-      <div className="relative w-full max-w-md rounded-xl bg-white p-6 shadow-xl">
+      <div
+        className={cn(
+          "relative max-h-[90vh] w-full overflow-y-auto rounded-xl bg-white p-6 shadow-xl",
+          size === "lg" ? "max-w-2xl" : "max-w-md",
+        )}
+      >
         <h2 className="text-lg font-semibold text-slate-900">{title}</h2>
         <div className="mt-3 text-sm text-slate-600">{children}</div>
         {footer && <div className="mt-6 flex justify-end gap-2">{footer}</div>}
