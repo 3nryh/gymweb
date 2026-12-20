@@ -10,6 +10,32 @@ export function PublicLayout() {
   const { data: me } = useMe();
   const [menuOpen, setMenuOpen] = useState(false);
 
+  const desktopLinks = (
+    <>
+      <Link to="/plans" className={buttonStyles("ghost", "sm")}>
+        Plans
+      </Link>
+      <Link to="/contact" className={buttonStyles("ghost", "sm")}>
+        Contact
+      </Link>
+      <ThemeToggle />
+      {me ? (
+        <Link to={homeFor(me)} className={buttonStyles("primary", "sm")}>
+          Open dashboard
+        </Link>
+      ) : (
+        <>
+          <Link to="/login" className={buttonStyles("ghost", "sm")}>
+            Sign in
+          </Link>
+          <Link to="/register" className={buttonStyles("primary", "sm")}>
+            Join now
+          </Link>
+        </>
+      )}
+    </>
+  );
+
   return (
     <div className="flex min-h-screen flex-col">
       <header className="border-b border-slate-200 bg-white dark:border-slate-600 dark:bg-slate-700">
@@ -27,11 +53,10 @@ export function PublicLayout() {
                   <Link to="/contact" className={buttonStyles("ghost", "sm")}>
                     Contact
                   </Link>
-                  <ThemeToggle />
                   {me ? (
-                  <Link to={homeFor(me)} className={buttonStyles("primary", "sm")}>
-                    Open dashboard
-                  </Link>
+                    <Link to={homeFor(me)} className={buttonStyles("primary", "sm")}>
+                      Open dashboard
+                    </Link>
                   ) : (
                     <div className="grid gap-2">
                       <Link to="/login" className={buttonStyles("ghost", "sm")}>
@@ -45,28 +70,7 @@ export function PublicLayout() {
                 </div>
               </div>
             ) : (
-              <div className="hidden sm:flex flex-col sm:flex-row items-center gap-2 sm:gap-3 w-full sm:w-auto">
-                <Link to="/plans" className={buttonStyles("ghost", "sm")}>
-                  Plans
-                </Link>
-                <Link to="/contact" className={buttonStyles("ghost", "sm")}>
-                  Contact
-                </Link>
-                {me ? (
-                  <Link to={homeFor(me)} className={buttonStyles("primary", "sm")}>
-                    Open dashboard
-                  </Link>
-                ) : (
-                  <>
-                    <Link to="/login" className={buttonStyles("ghost", "sm")}>
-                      Sign in
-                    </Link>
-                    <Link to="/register" className={buttonStyles("primary", "sm")}>
-                      Join now
-                    </Link>
-                  </>
-                )}
-              </div>
+              desktopLinks
             )}
             <button
               type="button"
