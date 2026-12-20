@@ -9,6 +9,7 @@ import { useUi } from "../../store/ui";
 import { Badge } from "../ui/Badge";
 import { Button } from "../ui/Button";
 import { ThemeToggle } from "../ui/ThemeToggle";
+import { UserAvatar } from "../ui/UserAvatar";
 
 export type NavItem = { to: string; label: string; exact?: boolean };
 
@@ -67,11 +68,11 @@ export function AppShell({ title, nav, children }: Props) {
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="flex items-center gap-3 border-b border-slate-200 bg-white px-4 py-3 dark:border-slate-600 dark:bg-slate-700">
+        <header className="sticky top-0 z-40 flex items-center gap-3 border-b border-slate-200 bg-white/80 backdrop-blur-sm px-4 py-3 dark:border-slate-700 dark:bg-slate-900/80">
           <button
             type="button"
             onClick={toggleSidebar}
-            className="rounded-lg p-2 text-slate-700 hover:bg-slate-100 md:hidden dark:text-slate-300 dark:hover:bg-slate-600"
+            className="rounded-lg p-2 text-slate-700 hover:bg-slate-100 md:hidden dark:text-slate-300 dark:hover:bg-slate-800"
             aria-label="Open menu"
           >
             ☰
@@ -79,27 +80,32 @@ export function AppShell({ title, nav, children }: Props) {
           <h1 className="min-w-0 flex-1 truncate text-lg font-semibold text-slate-900 dark:text-white">{title}</h1>
           <ThemeToggle />
           {me && (
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2">
               <Link
                 to="/app/notifications"
-                className="relative rounded-lg p-2 text-lg text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-600"
+                className="relative p-2 rounded-lg text-lg text-slate-600 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800 transition-colors"
                 aria-label={unread > 0 ? `${unread} unread notifications` : "Notifications"}
               >
                 <span aria-hidden="true">🔔</span>
                 {unread > 0 && (
-                  <span className="absolute -right-0.5 -top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-brand-600 px-1 text-xs font-bold text-white">
+                  <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-brand-600 px-0.5 text-[10px] font-bold text-white">
                     {unread > 9 ? "9+" : unread}
                   </span>
                 )}
               </Link>
-              <div className="hidden text-right sm:block">
-                <p className="text-sm font-medium text-slate-900 dark:text-white">{me.name}</p>
-                <p className="text-xs text-slate-500 dark:text-slate-300">{me.email}</p>
+              <div className="flex items-center gap-3">
+                <div className="hidden sm:flex flex-col items-end text-right">
+                  <p className="text-sm font-medium text-slate-900 dark:text-white">{me.name}</p>
+                  <p className="text-xs text-slate-500 dark:text-slate-400">{me.email}</p>
+                  <Badge tone={me.role === "admin" ? "info" : "neutral"}>
+                    {me.role}
+                  </Badge>
+                </div>
+                <UserAvatar name={me.name} email={me.email} className="h-8 w-8" />
+                <Button variant="secondary" size="sm" onClick={onLogout} className="hidden sm:inline-flex">
+                  Sign out
+                </Button>
               </div>
-              <Badge tone={me.role === "admin" ? "info" : "neutral"}>{me.role}</Badge>
-              <Button variant="secondary" size="sm" onClick={onLogout}>
-                Sign out
-              </Button>
             </div>
           )}
         </header>
