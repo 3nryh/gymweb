@@ -10,11 +10,11 @@ export function PublicLayout() {
   return (
     <div className="flex min-h-screen flex-col">
       <header className="border-b border-slate-200 bg-white">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-3 sm:px-4 py-3">
           <Link to="/" className="text-lg font-bold tracking-tight text-slate-900">
             🏋️ {APP_NAME}
           </Link>
-          <nav className="flex items-center gap-2">
+          <nav className="flex flex-col sm:flex-row items-center gap-2 sm:gap-3 w-full sm:w-auto">
             <Link to="/plans" className={buttonStyles("ghost", "sm")}>
               Plans
             </Link>
