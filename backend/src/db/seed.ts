@@ -73,7 +73,19 @@ const trainerSeed = [
 ];
 
 // Weekdays: 0=Sun, 1=Mon ... 6=Sat. Hours are UTC (Nigeria is UTC+1, so 6 UTC = 7:00 local).
-const classSeed = [
+type ClassSeed = {
+  name: string;
+  description: string;
+  trainer: string;
+  capacity: number;
+  muscleGroups: string[];
+  difficulty: "beginner" | "intermediate" | "advanced";
+  days: number[];
+  hourUtc: number;
+  minutes: number;
+};
+
+const classSeed: ClassSeed[] = [
   {
     name: "HIIT Blast",
     description: "45 minutes of intervals that work the whole body. Bring water and a towel.",
@@ -220,7 +232,7 @@ async function main() {
 
   // Trainers
   const insertedTrainers = await db.insert(trainers).values(trainerSeed).returning();
-  const trainerIdByName = new Map(insertedTrainers.map((t) => [t.name, t.id]));
+  const trainerIdByName = new Map(insertedTrainers.map((t: any) => [t.name, t.id]));
   logger.info(`Inserted ${insertedTrainers.length} trainers`);
 
   // Classes
@@ -237,7 +249,7 @@ async function main() {
       })),
     )
     .returning();
-  const classIdByName = new Map(insertedClasses.map((c) => [c.name, c.id]));
+  const classIdByName = new Map(insertedClasses.map((c: any) => [c.name, c.id]));
   logger.info(`Inserted ${insertedClasses.length} classes`);
 
   // Sessions for the next 14 days
@@ -255,7 +267,7 @@ async function main() {
       if (!classId) continue;
       const startsAt = new Date(dayStart + c.hourUtc * 60 * 60 * 1000);
       const endsAt = new Date(startsAt.getTime() + c.minutes * 60 * 1000);
-      sessionRows.push({ classId, startsAt, endsAt, capacity: c.capacity });
+      sessionRows.push({ classId, startsAt, endsAt, capacity: Number(c.capacity) } as any);
     }
   }
 

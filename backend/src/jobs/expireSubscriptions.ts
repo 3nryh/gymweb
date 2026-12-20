@@ -38,7 +38,7 @@ export async function expireSubscriptions(): Promise<number> {
 
   if (due.length === 0) return 0;
 
-  const toExpire = due.filter((d) => d.status !== "expired").map((d) => d.id);
+  const toExpire = due.filter((d: any) => d.status !== "expired").map((d: any) => d.id);
   if (toExpire.length > 0) {
     await db
       .update(subscriptions)
@@ -47,14 +47,14 @@ export async function expireSubscriptions(): Promise<number> {
   }
 
   // Do not tell someone their plan expired if they already have another live one
-  const userIds = [...new Set(due.map((d) => d.userId))];
+  const userIds: string[] = [...new Set<string>(due.map((d: any) => d.userId as string))];
   const live = await db
     .select({ userId: subscriptions.userId })
     .from(subscriptions)
     .where(
       and(inArray(subscriptions.userId, userIds), inArray(subscriptions.status, ["active", "past_due"])),
     );
-  const hasLivePlan = new Set(live.map((l) => l.userId));
+  const hasLivePlan = new Set(live.map((l: any) => l.userId));
 
   for (const d of due) {
     if (hasLivePlan.has(d.userId)) continue;

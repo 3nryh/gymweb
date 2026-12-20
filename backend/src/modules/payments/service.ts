@@ -202,7 +202,7 @@ export async function applyPaymentResult(
 ): Promise<PaymentRow | null> {
   let changed = false;
 
-  const payment = await db.transaction(async (tx) => {
+  const payment = await db.transaction(async (tx: any) => {
     const [existing] = await tx
       .select()
       .from(payments)

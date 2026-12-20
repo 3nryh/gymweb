@@ -51,6 +51,9 @@ importers:
       '@types/node':
         specifier: ^26.6.11
         version: 26.6.11
+      '@types/pg':
+        specifier: ^8.23.1
+        version: 8.23.1
       dotenv:
         specifier: ^18.0.10
         version: 18.0.10
@@ -3564,7 +3567,6 @@ snapshots:
       '@types/node': 26.6.11
       pg-protocol: 1.16.1
       pg-types: 2.2.0
-    optional: true
 
   '@types/react-dom@19.3.0(@types/react@19.3.3)':
     dependencies:

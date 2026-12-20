@@ -21,7 +21,7 @@ import { createNotification } from "../notifications/service";
 export const CANCEL_CUTOFF_HOURS = 2;
 const HOUR_MS = 60 * 60 * 1000;
 
-type Tx = Parameters<Parameters<typeof db.transaction>[0]>[0];
+type Tx = any;
 
 type SessionInfo = { id: string; startsAt: Date; capacity: number };
 
@@ -147,7 +147,7 @@ export type BookResult =
 export async function bookSession(buyer: { id: string }, sessionId: string): Promise<BookResult> {
   const now = new Date();
 
-  const result = await db.transaction(async (tx): Promise<BookResult> => {
+  const result = await db.transaction(async (tx: any): Promise<BookResult> => {
     // 1. Serialise this member's own booking actions
     await tx.execute(sql`select pg_advisory_xact_lock(hashtext(${buyer.id}))`);
 
@@ -257,7 +257,7 @@ async function promoteFromWaitlist(
 export async function cancelBooking(userId: string, bookingId: string) {
   const now = new Date();
 
-  const promoted = await db.transaction(async (tx) => {
+  const promoted = await db.transaction(async (tx: any) => {
     // Find the booking (must be the member's own) so we know which session to lock
     const [row] = await tx
       .select({ sessionId: bookings.sessionId })
@@ -364,7 +364,7 @@ export async function listMyBookings(userId: string) {
     .orderBy(desc(classSessions.startsAt))
     .limit(20);
 
-  const upcoming = upcomingRows.map((r) => ({
+  const upcoming = upcomingRows.map((r: any) => ({
     ...r,
     canCancel:
       r.sessionStatus === "scheduled" &&
@@ -392,7 +392,7 @@ export async function listMyBookings(userId: string) {
     const queue = await db
       .select({ sessionId: waitlistEntries.sessionId, userId: waitlistEntries.userId })
       .from(waitlistEntries)
-      .where(inArray(waitlistEntries.sessionId, mine.map((m) => m.sessionId)))
+      .where(inArray(waitlistEntries.sessionId, mine.map((m: any) => m.sessionId)))
       .orderBy(asc(waitlistEntries.createdAt), asc(waitlistEntries.id));
 
     const counters = new Map<string, number>();
@@ -402,7 +402,7 @@ export async function listMyBookings(userId: string) {
       counters.set(q.sessionId, place);
       if (q.userId === userId) positions.set(q.sessionId, place);
     }
-    waitlist = mine.map((m) => ({ ...m, position: positions.get(m.sessionId) ?? 1 }));
+    waitlist = mine.map((m: any) => ({ ...m, position: positions.get(m.sessionId) ?? 1 }));
   }
 
   return { upcoming, waitlist, past: pastRows };

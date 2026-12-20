@@ -29,7 +29,7 @@ async function waitlistOrder(sessionId: string) {
     .from(waitlistEntries)
     .where(eq(waitlistEntries.sessionId, sessionId))
     .orderBy(asc(waitlistEntries.createdAt), asc(waitlistEntries.id));
-  return rows.map((r) => r.userId);
+  return rows.map((r: any) => r.userId);
 }
 
 afterAll(async () => {

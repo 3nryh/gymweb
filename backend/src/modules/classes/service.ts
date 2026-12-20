@@ -47,7 +47,7 @@ export async function listClasses(filters: ClassFilters) {
     .where(and(...classConditions(filters)))
     .orderBy(asc(classes.name));
 
-  const ids = rows.map((r) => r.id);
+  const ids = rows.map((r: any) => r.id);
   const nextByClass = new Map<string, Date>();
 
   if (ids.length > 0) {
@@ -63,10 +63,10 @@ export async function listClasses(filters: ClassFilters) {
       )
       .groupBy(classSessions.classId);
 
-    for (const n of next) if (n.nextAt) nextByClass.set(n.classId, new Date(n.nextAt));
+    for (const n of next as any[]) if (n.nextAt) nextByClass.set(n.classId, new Date(n.nextAt));
   }
 
-  return rows.map((r) => ({ ...r, nextSessionAt: nextByClass.get(r.id) ?? null }));
+  return rows.map((r: any) => ({ ...r, nextSessionAt: nextByClass.get(r.id) ?? null }));
 }
 
 export async function getClassDetail(userId: string, classId: string) {
@@ -134,7 +134,7 @@ export async function listSessions(userId: string, f: SessionFilters) {
     .orderBy(asc(classSessions.startsAt));
 
   if (rows.length === 0) return [];
-  const ids = rows.map((r) => r.id);
+  const ids = rows.map((r: any) => r.id);
 
   // How many spots are taken
   const taken = await db
@@ -142,7 +142,7 @@ export async function listSessions(userId: string, f: SessionFilters) {
     .from(bookings)
     .where(and(inArray(bookings.sessionId, ids), inArray(bookings.status, ["confirmed", "attended"])))
     .groupBy(bookings.sessionId);
-  const takenBySession = new Map(taken.map((t) => [t.sessionId, t.value]));
+  const takenBySession = new Map<string, number>(taken.map((t: any) => [t.sessionId, t.value]));
 
   // The member's own booking for each session
   const mine = await db
@@ -155,7 +155,7 @@ export async function listSessions(userId: string, f: SessionFilters) {
         inArray(bookings.status, ["confirmed", "attended"]),
       ),
     );
-  const myBookingBySession = new Map(mine.map((m) => [m.sessionId, m.id]));
+  const myBookingBySession = new Map(mine.map((m: any) => [m.sessionId, m.id]));
 
   // The waitlist (first come, first served): sizes and the member's position
   const waiting = await db
@@ -172,7 +172,7 @@ export async function listSessions(userId: string, f: SessionFilters) {
     if (w.userId === userId) myPosition.set(w.sessionId, position);
   }
 
-  return rows.map((r) => {
+  return rows.map((r: any) => {
     const bookedCount = takenBySession.get(r.id) ?? 0;
     const myBookingId = myBookingBySession.get(r.id) ?? null;
     const myWaitlistPosition = myPosition.get(r.id) ?? null;
