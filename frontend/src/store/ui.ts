@@ -5,7 +5,7 @@ import { persist } from "zustand/middleware";
 
 export type ToastKind = "success" | "error" | "info";
 export type Toast = { id: number; kind: ToastKind; message: string };
-export type ThemeMode = "light" | "dark" | "system";
+export type ThemeMode = "light" | "dark";
 
 type UiState = {
   sidebarOpen: boolean;
@@ -21,7 +21,7 @@ type UiState = {
 let nextToastId = 1;
 
 function applyTheme(mode: ThemeMode) {
-  const dark = mode === "dark" || (mode === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+  const dark = mode === "dark";
   document.documentElement.classList.toggle("dark", dark);
   document.documentElement.style.colorScheme = dark ? "dark" : "light";
 }
@@ -41,7 +41,7 @@ export const useUi = create<UiState>()(
       },
       dismissToast: (id) => set((s) => ({ toasts: s.toasts.filter((t) => t.id !== id) })),
 
-      theme: "system",
+      theme: "light",
       setTheme: (theme) => {
         set({ theme });
         applyTheme(theme);
