@@ -1,8 +1,10 @@
 import { useState } from "react";
-import { cn } from "../../lib/cn";
+import { Card } from "../../components/ui/Card";
+import { MuscleMap } from "../../components/visuals/MuscleMap";
 import { ExerciseLibrary } from "../../features/workouts/ExerciseLibrary";
 import { LogWorkoutForm } from "../../features/workouts/LogWorkoutForm";
 import { WorkoutHistory } from "../../features/workouts/WorkoutHistory";
+import { cn } from "../../lib/cn";
 import { toast } from "../../store/ui";
 
 type Tab = "history" | "library";
@@ -10,6 +12,7 @@ type Tab = "history" | "library";
 export function Workouts() {
   const [tab, setTab] = useState<Tab>("history");
   const [presetExerciseId, setPresetExerciseId] = useState<string | undefined>();
+  const [muscle, setMuscle] = useState("");
 
   const tabClass = (active: boolean) =>
     cn(
@@ -42,12 +45,19 @@ export function Workouts() {
           {tab === "history" ? (
             <WorkoutHistory />
           ) : (
-            <ExerciseLibrary
-              onPick={(exercise) => {
-                setPresetExerciseId(exercise.id);
-                toast.info(`${exercise.name} selected. Fill in your sets on the left.`);
-              }}
-            />
+            <div className="grid gap-5 md:grid-cols-[15rem_1fr]">
+              <Card title="Find by muscle" description="Tap the body to filter">
+                <MuscleMap selected={muscle || null} onSelect={(id) => setMuscle(id ?? "")} showChips={false} />
+              </Card>
+              <ExerciseLibrary
+                muscle={muscle}
+                onMuscleChange={setMuscle}
+                onPick={(exercise) => {
+                  setPresetExerciseId(exercise.id);
+                  toast.info(`${exercise.name} selected. Fill in your sets on the left.`);
+                }}
+              />
+            </div>
           )}
         </div>
       </div>

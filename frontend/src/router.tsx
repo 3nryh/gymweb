@@ -9,7 +9,10 @@ import {
 import { AdminLayout } from "./components/layout/AdminLayout";
 import { MemberLayout } from "./components/layout/MemberLayout";
 import { PublicLayout } from "./components/layout/PublicLayout";
+import { RouteError } from "./components/ui/ErrorState";
+import { PageSpinner } from "./components/ui/PageSpinner";
 import { Toaster } from "./components/ui/Toast";
+import { PRCelebration } from "./components/visuals/animations/PRCelebration";
 import { MockCheckout } from "./features/billing/MockCheckout";
 import { PaymentResult } from "./features/billing/PaymentResult";
 import { homeFor, meQuery, type Me } from "./lib/session";
@@ -69,6 +72,7 @@ const rootRoute = createRootRouteWithContext<RouterContext>()({
     <>
       <Outlet />
       <Toaster />
+      <PRCelebration />
     </>
   ),
   notFoundComponent: NotFound,
@@ -323,4 +327,8 @@ export const router = createRouter({
   routeTree,
   context: { queryClient },
   defaultPreload: "intent",
+  // Shown while a route is still working out who you are (first load) and if a page crashes
+  defaultPendingComponent: PageSpinner,
+  defaultPendingMs: 400,
+  defaultErrorComponent: RouteError,
 });

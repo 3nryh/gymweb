@@ -5,7 +5,7 @@ import { Input } from "../../components/ui/Input";
 import { Select } from "../../components/ui/Select";
 import { useExercises, useLogWorkout } from "../../hooks/useWorkouts";
 import { errorMessage } from "../../lib/api";
-import { toast } from "../../store/ui";
+import { celebrate, toast } from "../../store/ui";
 
 /** Today's date as "YYYY-MM-DD" in the browser's own time zone */
 const todayLocal = () => new Date().toLocaleDateString("en-CA");
@@ -56,7 +56,7 @@ export function LogWorkoutForm({ presetExerciseId }: Props) {
       });
 
       if (result.isPersonalRecord) {
-        toast.success(`New personal record on ${result.exerciseName}! 🎉`);
+        celebrate("🏆", "New personal record!", result.exerciseName);
       } else if (result.isFirstTime) {
         toast.success(`First ${result.exerciseName} logged. Your starting point is set.`);
       } else {

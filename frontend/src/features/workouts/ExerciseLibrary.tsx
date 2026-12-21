@@ -1,7 +1,7 @@
-/* eslint-disable @typescript-eslint/no-explicit-any -- API data types are loosely typed; explicit any for map callbacks */
 import { useState } from "react";
 import { Button } from "../../components/ui/Button";
 import { EmptyState } from "../../components/ui/EmptyState";
+import { ErrorState } from "../../components/ui/ErrorState";
 import { Input } from "../../components/ui/Input";
 import { Select } from "../../components/ui/Select";
 import { Spinner } from "../../components/ui/Spinner";
@@ -9,10 +9,14 @@ import { useDebounce } from "../../hooks/useDebounce";
 import { useExercises, type Exercise } from "../../hooks/useWorkouts";
 import { MUSCLE_GROUPS, muscleLabel } from "../../lib/muscles";
 
-type Props = { onPick: (exercise: Exercise) => void };
+type Props = {
+  onPick: (exercise: Exercise) => void;
+  /** The chosen muscle ("" for all). The page owns it so the body map can change it too. */
+  muscle: string;
+  onMuscleChange: (muscle: string) => void;
+};
 
-export function ExerciseLibrary({ onPick }: Props) {
-  const [muscle, setMuscle] = useState("");
+export function ExerciseLibrary({ onPick, muscle, onMuscleChange }: Props) {
   const [search, setSearch] = useState("");
   const [openId, setOpenId] = useState<string | null>(null);
 
@@ -28,7 +32,7 @@ export function ExerciseLibrary({ onPick }: Props) {
           value={search}
           onChange={(e) => setSearch(e.target.value)}
         />
-        <Select label="Muscle group" value={muscle} onChange={(e) => setMuscle(e.target.value)}>
+        <Select label="Muscle group" value={muscle} onChange={(e) => onMuscleChange(e.target.value)}>
           <option value="">All</option>
           {MUSCLE_GROUPS.map((m) => (
             <option key={m.id} value={m.id}>
@@ -43,13 +47,26 @@ export function ExerciseLibrary({ onPick }: Props) {
           <Spinner />
         </div>
       ) : exercises.isError || !exercises.data ? (
-        <EmptyState
-          icon="⚠️"
-          title="Could not load exercises"
-          action={<Button onClick={() => exercises.refetch()}>Try again</Button>}
-        />
+        <ErrorState title="Could not load exercises" onRetry={() => exercises.refetch()} />
       ) : exercises.data.length === 0 ? (
-        <EmptyState icon="🔍" title="No exercises match" description="Try a different search or muscle group." />
+        <EmptyState
+          icon="🔍"
+          title="No exercises match"
+          description="Try a different search or muscle group."
+          action={
+            muscle || search ? (
+              <Button
+                variant="secondary"
+                onClick={() => {
+                  setSearch("");
+                  onMuscleChange("");
+                }}
+              >
+                Clear filters
+              </Button>
+            ) : undefined
+          }
+        />
       ) : (
         <ul className="space-y-2">
           {exercises.data.map((ex) => {
@@ -60,6 +77,7 @@ export function ExerciseLibrary({ onPick }: Props) {
                   <div>
                     <p className="font-semibold text-slate-900">{ex.name}</p>
                     <div className="mt-1.5 flex flex-wrap gap-1.5">
+                      {/* eslint-disable-next-line @typescript-eslint/no-explicit-any -- muscleGroups items are strings, typed loosely by API response */}
                       {ex.muscleGroups.map((m: any) => (
                         <span key={m} className="rounded-full bg-slate-100 px-2 py-0.5 text-xs text-slate-700">
                           {muscleLabel(m)}
