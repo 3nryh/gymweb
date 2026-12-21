@@ -1,5 +1,6 @@
 import type { Context } from "hono";
 import { createMiddleware } from "hono/factory";
+import { clientIp } from "../lib/clientIp";
 import { AppError } from "../lib/errors";
 
 type Options = {
@@ -7,29 +8,40 @@ type Options = {
   keyPrefix: string;
   windowMs: number;
   max: number;
+  /**
+   * What to count by. Default: the visitor's IP address.
+   * Return a string to count by something else (for example the email in the request),
+   * or null to skip limiting for this request.
+   */
+  key?: (c: Context) => string | null | Promise<string | null>;
 };
 
 type Entry = { count: number; resetAt: number };
 
-// In-memory counters: fine for a single instance (our Cloudflare Worker).
-// Workers instances are ephemeral, so no cleanup timer is needed.
+// In-memory counters: fine for a single instance (our Render free service).
+// If the API is ever scaled to several instances, move this to a shared store.
 const hits = new Map<string, Entry>();
 
-function clientIp(c: Context): string {
-  const forwarded = c.req.header("x-forwarded-for");
-  if (forwarded) return forwarded.split(",")[0]?.trim() || "unknown";
-  return c.req.header("x-real-ip") ?? "unknown";
-}
+setInterval(() => {
+  const now = Date.now();
+  for (const [key, entry] of hits) if (entry.resetAt <= now) hits.delete(key);
+}, 60_000).unref();
 
-export const rateLimit = ({ keyPrefix, windowMs, max }: Options) =>
+export const rateLimit = ({ keyPrefix, windowMs, max, key }: Options) =>
   createMiddleware(async (c, next) => {
-    const key = `${keyPrefix}:${clientIp(c)}`;
+    const id = key ? await key(c) : clientIp(c);
+    if (id === null) {
+      await next();
+      return;
+    }
+
+    const bucket = `${keyPrefix}:${id}`;
     const now = Date.now();
 
-    let entry = hits.get(key);
+    let entry = hits.get(bucket);
     if (!entry || entry.resetAt <= now) {
       entry = { count: 0, resetAt: now + windowMs };
-      hits.set(key, entry);
+      hits.set(bucket, entry);
     }
     entry.count += 1;
 

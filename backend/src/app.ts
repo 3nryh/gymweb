@@ -1,5 +1,7 @@
-import { Hono } from "hono";
+import { Hono, type Context } from "hono";
+import { bodyLimit } from "hono/body-limit";
 import { cors } from "hono/cors";
+import { secureHeaders } from "hono/secure-headers";
 import { sql } from "drizzle-orm";
 import { db } from "./db/client";
 import { env } from "./env";
@@ -29,6 +31,23 @@ const signUpLimiter = rateLimit({ keyPrefix: "signup", windowMs: 60 * 60 * 1000,
 const apiLimiter = rateLimit({ keyPrefix: "api", windowMs: 60 * 1000, max: 120 });
 const contactLimiter = rateLimit({ keyPrefix: "contact", windowMs: 60 * 60 * 1000, max: 5 });
 
+/** The email in a JSON request body, so attempts can be limited per account as well as per IP. */
+async function emailFromBody(c: Context): Promise<string | null> {
+  try {
+    const body = (await c.req.raw.clone().json()) as { email?: unknown } | null;
+    if (body && typeof body.email === "string" && body.email.trim()) {
+      return body.email.trim().toLowerCase().slice(0, 200);
+    }
+  } catch {
+    // not JSON: the per-IP limiter still applies
+  }
+  return null;
+}
+
+// Per account: stops password guessing and email flooding even if someone forges their IP address
+const signInByEmail = rateLimit({ keyPrefix: "signin-email", windowMs: 15 * 60 * 1000, max: 10, key: emailFromBody });
+const resetByEmail = rateLimit({ keyPrefix: "reset-email", windowMs: 60 * 60 * 1000, max: 5, key: emailFromBody });
+
 const app = new Hono()
   .use(requestLogger)
 
@@ -46,6 +65,17 @@ const app = new Hono()
     }),
   )
 
+  .use(secureHeaders())
+
+  // Nothing in this app sends large JSON, so refuse anything over 100 KB
+  .use(
+    bodyLimit({
+      maxSize: 100 * 1024,
+      onError: (c) =>
+        c.json({ error: { code: "PAYLOAD_TOO_LARGE", message: "The request is too large" } }, 413),
+    }),
+  )
+
   .get("/health", async (c) => {
     try {
       await db.execute(sql`select 1`);
@@ -58,6 +88,11 @@ const app = new Hono()
 
   // Rate limits must be registered BEFORE the Better Auth handler below.
   .use("/api/auth/sign-in/*", authLimiter)
+  .use("/api/auth/sign-in/email", signInByEmail)
+  .use("/api/auth/change-password", authLimiter)
+  .use("/api/auth/request-password-reset", resetByEmail)
+  .use("/api/auth/forget-password", resetByEmail)
+  .use("/api/auth/send-verification-email", resetByEmail)
   .use("/api/auth/request-password-reset", authLimiter)
   .use("/api/auth/forget-password", authLimiter)
   .use("/api/auth/reset-password", authLimiter)

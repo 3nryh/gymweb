@@ -1,4 +1,6 @@
 import { Hono } from "hono";
+import { env } from "../../env";
+import { clientIp } from "../../lib/clientIp";
 import { requireAuth, type AuthEnv } from "../../middleware/auth";
 import { requireRole } from "../../middleware/roles";
 import { adminAuditRoutes } from "./audit";
@@ -17,7 +19,21 @@ import { adminTrainersRoutes } from "./trainers";
 export const adminRoutes = new Hono<AuthEnv>()
   .use(requireAuth)
   .use(requireRole("admin"))
-  .get("/ping", (c) => c.json({ data: { ok: true, admin: c.get("user").email } }))
+  // Also shows which IP address the server believes you have (to check the rate limiter's setup)
+  .get("/ping", (c) =>
+    c.json({
+      data: {
+        ok: true,
+        admin: c.get("user").email,
+        network: {
+          detectedIp: clientIp(c),
+          header: env.CLIENT_IP_HEADER,
+          forwardedFor: c.req.header("x-forwarded-for") ?? null,
+          cfConnectingIp: c.req.header("cf-connecting-ip") ?? null,
+        },
+      },
+    }),
+  )
   .route("/stats", adminStatsRoutes)
   .route("/members", adminMembersRoutes)
   .route("/subscriptions", adminSubscriptionsRoutes)

@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-explicit-any -- db is `any` in client.ts, so transaction callback needs explicit any */
 import { and, count, desc, eq, inArray, ne } from "drizzle-orm";
 import { db } from "../../db/client";
 import { membershipPlans, payments, subscriptions, user as userTable } from "../../db/schema";
@@ -145,6 +144,7 @@ export async function retryPayment(buyer: { id: string; email: string }, payment
 
 /** In-app notification + email receipt (or failure notice). Never throws. */
 async function notifyPaymentOutcome(payment: PaymentRow): Promise<void> {
+  if (env.NODE_ENV === "test") return; // keep automated tests free of background writes
   try {
     const [row] = await db
       .select({
@@ -203,6 +203,7 @@ export async function applyPaymentResult(
 ): Promise<PaymentRow | null> {
   let changed = false;
 
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- db.transaction callback param typed any because db is `any` (neon-http has no transactions)
   const payment = await db.transaction(async (tx: any) => {
     const [existing] = await tx
       .select()

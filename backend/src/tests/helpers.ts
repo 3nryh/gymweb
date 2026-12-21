@@ -1,7 +1,15 @@
 import { randomUUID } from "node:crypto";
 import { eq, inArray } from "drizzle-orm";
 import { db } from "../db/client";
-import { classes, classSessions, membershipPlans, subscriptions, user } from "../db/schema";
+import {
+  classes,
+  classSessions,
+  exercises,
+  membershipPlans,
+  payments,
+  subscriptions,
+  user,
+} from "../db/schema";
 
 const HOUR_MS = 60 * 60 * 1000;
 const DAY_MS = 24 * HOUR_MS;
@@ -11,15 +19,19 @@ export function newRunId() {
   return randomUUID().slice(0, 8);
 }
 
-export async function createPlan(runId: string, classLimitPerMonth: number | null = null) {
+export async function createPlan(
+  runId: string,
+  classLimitPerMonth: number | null = null,
+  extra: { active?: boolean; priceMinor?: number } = {},
+) {
   const [plan] = await db
     .insert(membershipPlans)
     .values({
       name: `Test plan ${runId}`,
-      priceMinor: 100_000,
+      priceMinor: extra.priceMinor ?? 100_000,
       intervalDays: 30,
       classLimitPerMonth,
-      active: false, // hidden from the real plans page
+      active: extra.active ?? false, // hidden from the real plans page unless a test needs to buy it
     })
     .returning();
   if (!plan) throw new Error("plan not created");
@@ -76,9 +88,31 @@ export async function createClassWithSessions(
   return { cls, sessions };
 }
 
-/** Deleting the users cascades to their subscriptions, bookings, waitlist entries and notifications. */
-export async function cleanup(opts: { userIds?: string[]; classIds?: string[]; planIds?: string[] }) {
-  if (opts.userIds?.length) await db.delete(user).where(inArray(user.id, opts.userIds));
+export async function createExercise(runId: string) {
+  const [exercise] = await db
+    .insert(exercises)
+    .values({ name: `Test exercise ${runId}`, muscleGroups: ["chest"] })
+    .returning();
+  if (!exercise) throw new Error("exercise not created");
+  return exercise;
+}
+
+/**
+ * Removes what a test created. Payments are deleted before subscriptions (a payment points at its
+ * subscription), then deleting the users cascades to bookings, waitlist entries, notifications...
+ */
+export async function cleanup(opts: {
+  userIds?: string[];
+  classIds?: string[];
+  planIds?: string[];
+  exerciseIds?: string[];
+}) {
+  if (opts.userIds?.length) {
+    await db.delete(payments).where(inArray(payments.userId, opts.userIds));
+    await db.delete(subscriptions).where(inArray(subscriptions.userId, opts.userIds));
+    await db.delete(user).where(inArray(user.id, opts.userIds));
+  }
   for (const id of opts.classIds ?? []) await db.delete(classes).where(eq(classes.id, id));
+  for (const id of opts.exerciseIds ?? []) await db.delete(exercises).where(eq(exercises.id, id));
   for (const id of opts.planIds ?? []) await db.delete(membershipPlans).where(eq(membershipPlans.id, id));
 }

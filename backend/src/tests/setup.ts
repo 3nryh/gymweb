@@ -12,6 +12,8 @@ if (!existsSync(testFile)) {
 
 config({ path: testFile, override: true });
 process.env.NODE_ENV = "test";
+// Tests never talk to a real payment provider, whatever .env.test says
+process.env.PAYMENT_PROVIDER = "mock";
 
 // Safety net: refuse to run if the test database is the same one used for development
 const devFile = path.resolve(process.cwd(), ".env");
