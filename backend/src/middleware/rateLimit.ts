@@ -18,14 +18,9 @@ type Options = {
 
 type Entry = { count: number; resetAt: number };
 
-// In-memory counters: fine for a single instance (our Render free service).
-// If the API is ever scaled to several instances, move this to a shared store.
+// In-memory counters: fine for a single instance (our Cloudflare Worker).
+// Workers instances are ephemeral, so no cleanup timer is needed.
 const hits = new Map<string, Entry>();
-
-setInterval(() => {
-  const now = Date.now();
-  for (const [key, entry] of hits) if (entry.resetAt <= now) hits.delete(key);
-}, 60_000).unref();
 
 export const rateLimit = ({ keyPrefix, windowMs, max, key }: Options) =>
   createMiddleware(async (c, next) => {
