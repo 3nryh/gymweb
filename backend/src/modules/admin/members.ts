@@ -1,10 +1,10 @@
 /* eslint-disable @typescript-eslint/no-explicit-any -- db is `any` in client.ts, so map/tx callbacks need explicit any */
-import { and, count, desc, eq, gt, ilike, inArray, or, type SQL } from "drizzle-orm";
+import { and, count, desc, eq, gt, ilike, inArray, isNull, lt, or, type SQL } from "drizzle-orm";
 import { Hono } from "hono";
 import { z } from "zod";
 import { db } from "../../db/client";
 import { membershipPlans, session as sessionTable, subscriptions, user } from "../../db/schema";
-import { ForbiddenError, NotFoundError } from "../../lib/errors";
+import { ForbiddenError, NotFoundError, ConflictError } from "../../lib/errors";
 import { pageMeta, parsePagination } from "../../lib/pagination";
 import { likePattern } from "../../lib/search";
 import { validate } from "../../lib/validate";
@@ -19,6 +19,7 @@ const listQuery = pagedQuery.extend({
   q: z.string().max(100).optional(),
   role: z.string().max(20).optional(),
   status: z.string().max(20).optional(),
+  includeDeleted: z.enum(["true", "false"]).optional(),
 });
 
 const patchSchema = z
@@ -43,6 +44,8 @@ export const adminMembersRoutes = new Hono<AuthEnv>()
     }
     if (role) conditions.push(eq(user.role, role));
     if (status) conditions.push(eq(user.status, status));
+    // Exclude soft-deleted members unless explicitly requested.
+    if (q.includeDeleted !== "true") conditions.push(isNull(user.deletedAt));
     const where = conditions.length > 0 ? and(...conditions) : undefined;
 
     const [total] = await db.select({ value: count() }).from(user).where(where);
@@ -165,4 +168,73 @@ export const adminMembersRoutes = new Hono<AuthEnv>()
         status: updated.status,
       },
     });
+  })
+
+  /** Soft-delete a member: suspend + set deletedAt (undoable for 3 days). */
+  .delete("/:id", validate("param", userIdParam), async (c) => {
+    const { id } = c.req.valid("param");
+    const actor = c.get("user");
+
+    if (id === actor.id) throw new ForbiddenError("You cannot delete your own account");
+
+    const [target] = await db.select().from(user).where(eq(user.id, id)).limit(1);
+    if (!target) throw new NotFoundError("Member not found");
+    if (target.deletedAt) return c.json({ deleted: true, deletedAt: target.deletedAt });
+
+    const now = new Date();
+    await db.transaction(async (tx: any) => {
+      const [row] = await tx
+        .update(user)
+        .set({ status: "suspended", deletedAt: now, updatedAt: now })
+        .where(eq(user.id, id))
+        .returning();
+      if (!row) throw new NotFoundError("Member not found");
+
+      await tx.delete(sessionTable).where(eq(sessionTable.userId, id));
+      await recordAudit(tx, {
+        actorId: actor.id,
+        action: "member.delete",
+        entity: "user",
+        entityId: id,
+        meta: { email: target.email },
+      });
+    });
+
+    return c.json({ deleted: true, deletedAt: now });
+  })
+
+  /** Restore a soft-deleted member within the undo window. */
+  .post("/:id/restore", validate("param", userIdParam), async (c) => {
+    const { id } = c.req.valid("param");
+    const actor = c.get("user");
+
+    const [target] = await db.select().from(user).where(eq(user.id, id)).limit(1);
+    if (!target) throw new NotFoundError("Member not found");
+    if (!target.deletedAt) throw new ConflictError("Member is not deleted");
+
+    await db.transaction(async (tx: any) => {
+      const [row] = await tx
+        .update(user)
+        .set({ status: "active", deletedAt: null, updatedAt: new Date() })
+        .where(eq(user.id, id))
+        .returning();
+      if (!row) throw new NotFoundError("Member not found");
+
+      await recordAudit(tx, {
+        actorId: actor.id,
+        action: "member.restore",
+        entity: "user",
+        entityId: id,
+        meta: { email: target.email },
+      });
+    });
+
+    return c.json({ restored: true });
   });
+
+/** Hard-remove soft-deleted members older than the undo window (default 3 days). */
+export async function purgeDeletedMembers(olderThanDays = 3): Promise<number> {
+  const cutoff = new Date(Date.now() - olderThanDays * 24 * 60 * 60 * 1000);
+  const rows = await db.delete(user).where(lt(user.deletedAt, cutoff)).returning({ id: user.id });
+  return rows.length;
+}

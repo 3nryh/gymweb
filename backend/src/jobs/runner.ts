@@ -1,4 +1,5 @@
 import { logger } from "../lib/logger";
+import { purgeDeletedMembers } from "../modules/admin/members";
 import { sendClassReminders } from "./classReminders";
 import { expireSubscriptions } from "./expireSubscriptions";
 import { sendRenewalReminders } from "./renewalReminders";
@@ -9,6 +10,7 @@ export type JobSummary = {
   expired: number;
   renewalReminders: number;
   classReminders: number;
+  purgedDeletedMembers: number;
   failedJobs: string[];
 };
 
@@ -21,6 +23,7 @@ export async function runAllJobs(): Promise<JobSummary> {
     expired: 0,
     renewalReminders: 0,
     classReminders: 0,
+    purgedDeletedMembers: 0,
     failedJobs: [],
   };
 
@@ -43,6 +46,13 @@ export async function runAllJobs(): Promise<JobSummary> {
   } catch (err) {
     logger.error("Job failed: sendClassReminders", err);
     summary.failedJobs.push("sendClassReminders");
+  }
+
+  try {
+    summary.purgedDeletedMembers = await purgeDeletedMembers();
+  } catch (err) {
+    logger.error("Job failed: purgeDeletedMembers", err);
+    summary.failedJobs.push("purgeDeletedMembers");
   }
 
   summary.finishedAt = new Date().toISOString();
