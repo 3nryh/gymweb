@@ -15,9 +15,9 @@ import { formatDate, formatWeekdayDateTime } from "../../lib/format";
 
 function Stat({ label, value, hint }: { label: string; value: string; hint?: string }) {
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+    <div className="rounded-xl border border-navy-900/10 bg-white p-4 shadow-sm">
       <p className="text-xs font-medium uppercase tracking-wide text-slate-500">{label}</p>
-      <p className="mt-1 text-xl font-bold tracking-tight text-slate-900">{value}</p>
+      <p className="mt-1 text-xl font-bold tracking-tight text-navy-900">{value}</p>
       {hint && <p className="mt-0.5 text-xs text-slate-500">{hint}</p>}
     </div>
   );
@@ -41,25 +41,29 @@ export function Dashboard() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h2 className="text-2xl font-bold tracking-tight text-slate-900">
-          Welcome, {me.name.split(" ")[0]} 👋
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h2 className="text-2xl font-bold tracking-tight text-navy-900">
+          Welcome, {me.name.split(" ")[0]}
         </h2>
-        <p className="text-slate-600">Here is your account at a glance.</p>
+        <Badge tone={me.emailVerified ? "success" : "warning"}>
+          {me.emailVerified ? "Email verified" : "Email not verified"}
+        </Badge>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-3">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <Stat label="Plan" value={sub ? sub.plan.name : "None"} hint={sub ? undefined : "Choose a plan to start"} />
         <Stat
           label="Days left"
           value={sub ? String(sub.daysLeft) : "-"}
           hint={sub?.currentPeriodEnd ? `Until ${formatDate(sub.currentPeriodEnd)}` : undefined}
         />
-        <Stat
-          label="Next class"
-          value={next ? next.className : "None booked"}
-          hint={next ? formatWeekdayDateTime(next.startsAt) : "Find one in Classes"}
-        />
+        <div className="sm:col-span-2 lg:col-span-1">
+          <Stat
+            label="Next class"
+            value={next ? next.className : "None booked"}
+            hint={next ? formatWeekdayDateTime(next.startsAt) : "Find one in Classes"}
+          />
+        </div>
       </div>
 
       <div className="grid gap-4 lg:grid-cols-2">
@@ -92,7 +96,7 @@ export function Dashboard() {
               {upcoming.slice(0, 3).map((b: any) => (
                 <li key={b.id} className="flex items-center justify-between gap-3 py-2.5 text-sm">
                   <div>
-                    <p className="font-medium text-slate-900">{b.className}</p>
+                    <p className="font-medium text-navy-900">{b.className}</p>
                     <p className="text-xs text-slate-500">{formatWeekdayDateTime(b.startsAt)}</p>
                   </div>
                   <Badge tone="success">Booked</Badge>
@@ -121,15 +125,15 @@ export function Dashboard() {
         <dl className="space-y-2 text-sm">
           <div className="flex justify-between gap-4">
             <dt className="text-slate-500">Name</dt>
-            <dd className="font-medium text-slate-900">{me.name}</dd>
+            <dd className="font-medium text-navy-900">{me.name}</dd>
           </div>
           <div className="flex justify-between gap-4">
             <dt className="text-slate-500">Email</dt>
-            <dd className="font-medium text-slate-900">{me.email}</dd>
+            <dd className="font-medium text-navy-900">{me.email}</dd>
           </div>
           <div className="flex justify-between gap-4">
             <dt className="text-slate-500">Member since</dt>
-            <dd className="font-medium text-slate-900">{formatDate(me.createdAt)}</dd>
+            <dd className="font-medium text-navy-900">{formatDate(me.createdAt)}</dd>
           </div>
           <div className="flex justify-between gap-4">
             <dt className="text-slate-500">Email status</dt>

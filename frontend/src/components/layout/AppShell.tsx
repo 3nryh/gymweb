@@ -44,12 +44,15 @@ export function AppShell({ title, nav, children }: Props) {
 
       <aside
         className={cn(
-          "fixed inset-y-0 left-0 z-40 w-64 shrink-0 bg-slate-900 text-slate-100 transition-transform print:hidden",
+          "fixed inset-y-0 left-0 z-40 w-64 shrink-0 bg-navy-900 text-slate-100 transition-transform print:hidden",
           "md:static md:translate-x-0",
           sidebarOpen ? "translate-x-0" : "-translate-x-full",
         )}
       >
-        <div className="px-5 py-5 text-lg font-bold tracking-tight">🏋️ {APP_NAME}</div>
+        <div className="px-5 py-5 flex items-center gap-2 text-lg font-bold tracking-tight">
+          <div className="h-8 w-8 rounded-full bg-navy-900 flex items-center justify-center text-white font-bold text-lg">HB</div>
+          <span className="text-navy-900">{APP_NAME}</span>
+        </div>
         <nav className="space-y-1 px-3">
           {nav.map((item) => (
             <Link
