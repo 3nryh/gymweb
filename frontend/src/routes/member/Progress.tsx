@@ -65,7 +65,7 @@ export function Progress() {
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-2xl font-bold tracking-tight text-slate-900">Progress</h2>
+        <h2 className="text-2xl font-bold tracking-tight text-navy-900">Progress</h2>
         <p className="text-slate-600">See how your training adds up over time.</p>
       </div>
 
@@ -93,7 +93,7 @@ export function Progress() {
           <ProgressChart
             kind="bar"
             unit="kg"
-            color="#0f172a"
+            color="#0F172A"
             data={s.weeklyVolume.map((w) => ({ label: formatDayKey(w.weekStart), value: w.volumeKg }))}
           />
         ) : (
@@ -153,7 +153,7 @@ export function Progress() {
       </Card>
 
       <section className="space-y-3">
-        <h3 className="text-base font-semibold text-slate-900">Personal records</h3>
+        <h3 className="text-base font-semibold text-navy-900">Personal records</h3>
         <PersonalRecords />
       </section>
     </div>

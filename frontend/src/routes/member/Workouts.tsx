@@ -16,18 +16,18 @@ export function Workouts() {
 
   const tabClass = (active: boolean) =>
     cn(
-      "rounded-lg px-4 py-2 text-sm font-semibold transition",
-      active ? "bg-slate-900 text-white" : "bg-white text-slate-700 ring-1 ring-inset ring-slate-300 hover:bg-slate-50",
+      "flex-1 rounded-lg px-4 py-2.5 text-sm font-semibold transition",
+      active ? "bg-navy-900 text-white" : "bg-white text-slate-700 ring-1 ring-inset ring-slate-300 hover:bg-slate-50",
     );
 
   return (
     <div className="space-y-5">
       <div>
-        <h2 className="text-2xl font-bold tracking-tight text-slate-900">Workouts</h2>
+        <h2 className="text-2xl font-bold tracking-tight text-navy-900">Workouts</h2>
         <p className="text-slate-600">Log your sets, browse exercises and see your history.</p>
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-3">
+      <div className="space-y-5 lg:grid lg:grid-cols-3 lg:gap-6 lg:space-y-0">
         <div className="lg:col-span-1">
           <LogWorkoutForm presetExerciseId={presetExerciseId} />
         </div>
@@ -45,7 +45,7 @@ export function Workouts() {
           {tab === "history" ? (
             <WorkoutHistory />
           ) : (
-            <div className="grid gap-5 md:grid-cols-[15rem_1fr]">
+            <div className="space-y-4 md:grid md:grid-cols-[15rem_1fr] md:gap-5">
               <Card title="Find by muscle" description="Tap the body to filter">
                 <MuscleMap selected={muscle || null} onSelect={(id) => setMuscle(id ?? "")} showChips={false} />
               </Card>

@@ -307,9 +307,14 @@ export async function verifyPayment(userId: string, reference: string) {
   const owned = await getPaymentByReference(userId, reference);
 
   if (owned.status === "pending") {
-    const provider = getProviderByName(owned.provider);
-    const result = await provider.verify(reference);
-    await applyPaymentResult(reference, result);
+    try {
+      const provider = getProviderByName(owned.provider);
+      const result = await provider.verify(reference);
+      await applyPaymentResult(reference, result);
+    } catch (err) {
+      // Provider unreachable or rejected: leave the payment pending and tell the member.
+      logger.warn(`Provider verify failed for ${reference}`, err);
+    }
   }
   return getPaymentByReference(userId, reference);
 }
