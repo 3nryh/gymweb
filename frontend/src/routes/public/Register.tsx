@@ -13,7 +13,7 @@ export function Register() {
   const [loading, setLoading] = useState(false);
   const [sentTo, setSentTo] = useState<string | null>(null);
 
-  const callbackURL = `${window.location.origin}/verify-email`;
+  const callbackURL = `${window.location.origin}/app`;
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault();

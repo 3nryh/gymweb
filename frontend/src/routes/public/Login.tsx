@@ -33,7 +33,7 @@ export function Login() {
       const { error } = await authClient.signIn.email({
         email: parsed.data.email,
         password: parsed.data.password,
-        callbackURL: `${window.location.origin}/verify-email`,
+        callbackURL: `${window.location.origin}/app`,
       });
 
       if (error) {
