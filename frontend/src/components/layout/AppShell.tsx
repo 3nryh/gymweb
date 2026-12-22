@@ -42,7 +42,7 @@ export function AppShell({ title, nav, children }: Props) {
         />
       )}
 
-      <aside
+        <aside
         className={cn(
           "fixed inset-y-0 left-0 z-40 w-64 shrink-0 bg-navy-900 text-white transition-transform print:hidden",
           "md:static md:translate-x-0",
@@ -50,8 +50,8 @@ export function AppShell({ title, nav, children }: Props) {
         )}
       >
         <div className="px-5 py-5 flex items-center gap-2 text-lg font-bold tracking-tight">
-          <div className="h-8 w-8 rounded-full bg-navy-900 flex items-center justify-center text-white font-bold text-lg">HB</div>
-          <span className="text-navy-900">{APP_NAME}</span>
+          <div className="h-8 w-8 rounded-full bg-gold-500 flex items-center justify-center text-navy-900 font-bold text-lg">HB</div>
+          <span className="text-white">{APP_NAME}</span>
         </div>
         <nav className="space-y-1 px-3">
           {nav.map((item) => (
@@ -60,8 +60,8 @@ export function AppShell({ title, nav, children }: Props) {
               to={item.to}
               activeOptions={{ exact: item.exact }}
               onClick={() => setSidebar(false)}
-              className="block rounded-lg px-3 py-2 text-sm font-medium text-navy-900 hover:bg-navy-900"
-              activeProps={{ className: "bg-navy-900 text-white" }}
+              className="block rounded-lg px-3 py-2 text-sm font-medium text-white hover:bg-white/10"
+              activeProps={{ className: "bg-gold-500 text-navy-900" }}
             >
               {item.label}
             </Link>
