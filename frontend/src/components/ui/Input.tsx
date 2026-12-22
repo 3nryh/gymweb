@@ -14,7 +14,7 @@ export function Input({ label, error, hint, id, className, ...rest }: Props) {
 
   return (
     <div className="space-y-1">
-      <label htmlFor={inputId} className="block text-sm font-medium text-slate-700 dark:text-slate-300">
+      <label htmlFor={inputId} className="block text-sm font-medium text-slate-700">
         {label}
       </label>
       <input
@@ -26,18 +26,17 @@ export function Input({ label, error, hint, id, className, ...rest }: Props) {
           "placeholder:text-slate-400 focus:outline-2 focus:outline-offset-0",
           error
             ? "border-red-400 focus:outline-red-500"
-            : "border-slate-300 focus:outline-brand-500",
-          "dark:bg-slate-800 dark:border-slate-600 dark:text-white dark:placeholder:text-slate-500",
+            : "border-slate-300 focus:outline-brand-600",
           className,
         )}
         {...rest}
       />
       {error ? (
-        <p id={messageId} className="text-sm text-red-600 dark:text-red-400">
+        <p id={messageId} className="text-sm text-red-600">
           {error}
         </p>
       ) : hint ? (
-        <p id={messageId} className="text-sm text-slate-500 dark:text-slate-400">
+        <p id={messageId} className="text-sm text-slate-500">
           {hint}
         </p>
       ) : null}

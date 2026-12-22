@@ -1,242 +1,354 @@
-import { Link } from "@tanstack/react-router";
-import { motion, useReducedMotion } from "motion/react";
-import { useState, type ReactNode } from "react";
-import { Card } from "../../components/ui/Card";
-import { ErrorState } from "../../components/ui/ErrorState";
+import { Link, useSearch } from "@tanstack/react-router";
+import { useState } from "react";
+import { Button } from "../../components/ui/Button";
 import { buttonStyles } from "../../components/ui/Button";
-import { MuscleMap } from "../../components/visuals/MuscleMap";
-import { usePlans } from "../../hooks/usePlans";
+import { Input } from "../../components/ui/Input";
+import { Card } from "../../components/ui/Card";
 import { formatMoney } from "../../lib/format";
-import { muscleLabel } from "../../lib/muscles";
+import { usePlans } from "../../hooks/usePlans";
 
-/** A few well-known exercises per muscle, just for the demo on this page. */
-const EXAMPLES: Record<string, string[]> = {
-  chest: ["Bench Press", "Push-Up", "Cable Fly"],
-  shoulders: ["Overhead Press", "Lateral Raise", "Face Pull"],
-  biceps: ["Dumbbell Curl", "Pull-Up", "Lat Pulldown"],
-  triceps: ["Tricep Dips", "Bench Press", "Overhead Press"],
-  forearms: ["Farmer's Carry", "Hanging Leg Raise", "Pull-Up"],
-  abs: ["Plank", "Hanging Leg Raise", "Russian Twist"],
-  obliques: ["Russian Twist", "Plank"],
-  traps: ["Deadlift", "Face Pull", "Farmer's Carry"],
-  lats: ["Pull-Up", "Lat Pulldown", "Barbell Row"],
-  lower_back: ["Deadlift", "Romanian Deadlift", "Barbell Row"],
-  glutes: ["Hip Thrust", "Barbell Back Squat", "Walking Lunges"],
-  quads: ["Barbell Back Squat", "Leg Press", "Walking Lunges"],
-  hamstrings: ["Romanian Deadlift", "Deadlift", "Hip Thrust"],
-  calves: ["Standing Calf Raise", "Walking Lunges", "Leg Press"],
-};
-
-const FEATURES = [
-  { icon: "📅", title: "Book classes in seconds", text: "See the live schedule, grab a spot, or join the waitlist and get promoted automatically." },
-  { icon: "🏆", title: "Track every lift", text: "Log sets, spot new personal records and watch your strength curve climb." },
-  { icon: "📲", title: "Check in with a scan", text: "Scan the QR at the front desk and keep your visit streak alive." },
-  { icon: "💳", title: "Plans that flex", text: "Pick a membership that fits how often you train. Switch or renew when you like." },
+const TESTIMONIALS = [
+  {
+    name: "Chinedu Okafor",
+    role: "Member since 2024",
+    text: "HBstudio changed how I train. The class booking is seamless and the progress tracking keeps me honest.",
+    rating: 5,
+  },
+  {
+    name: "Aisha Bello",
+    role: "Member since 2023",
+    text: "Best gym in Lagos. The trainers actually care, and checking in with the QR code is so fast.",
+    rating: 5,
+  },
+  {
+    name: "Tunde Adeyemi",
+    role: "Member since 2025",
+    text: "I've never been consistent with workouts until I joined HBstudio. The app makes it easy to stay on track.",
+    rating: 5,
+  },
 ];
 
-function Reveal({ children, delay = 0 }: { children: ReactNode; delay?: number }) {
-  const reduce = useReducedMotion();
-  return (
-    <motion.div
-      initial={reduce ? false : { opacity: 0, y: 22 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.45, delay }}
-    >
-      {children}
-    </motion.div>
-  );
-}
+const BODY_READINGS = [
+  {
+    muscle: "Chest",
+    tip: "Press variations (bench press, push-ups, cable fly) build the pectorals. Train chest 1–2x per week for balanced growth.",
+    icon: "💪",
+  },
+  {
+    muscle: "Back",
+    tip: "Pull-ups, rows and deadlifts strengthen your lats, traps and lower back. A strong back improves posture.",
+    icon: "🦾",
+  },
+  {
+    muscle: "Legs",
+    tip: "Squats, lunges and leg presses target quads, glutes and hamstrings. Never skip leg day — it powers everything else.",
+    icon: "🦵",
+  },
+  {
+    muscle: "Arms",
+    tip: "Curls, extensions and dips build biceps and triceps. Combine with compound lifts for fuller arms.",
+    icon: "💪",
+  },
+  {
+    muscle: "Core",
+    tip: "Planks, leg raises and Russian twists strengthen your abs and obliques. Core stability protects your spine.",
+    icon: "🧘",
+  },
+  {
+    muscle: "Shoulders",
+    tip: "Overhead press, lateral raises and face pulls build rounded, strong shoulders. Train them with control.",
+    icon: "🏋️",
+  },
+];
 
-function BodyMapDemo() {
-  const [muscle, setMuscle] = useState<string | null>(null);
-  const examples = muscle ? (EXAMPLES[muscle] ?? []) : [];
+const FAQS = [
+  {
+    q: "Do I need to verify my email before I can book classes?",
+    a: "Yes. After signing up, click the verification link in your email to activate your account, then you can book classes and log workouts.",
+  },
+  {
+    q: "How does check-in work?",
+    a: "Scan the QR code at the front desk with your phone when you arrive. Each check-in keeps your visit streak alive.",
+  },
+  {
+    q: "Can I change my membership plan later?",
+    a: "Yes. You can switch or renew your plan anytime from the Billing page in your dashboard.",
+  },
+  {
+    q: "What happens if a class is full?",
+    a: "You can join the waitlist. If a spot opens up, you'll be promoted automatically and notified by email.",
+  },
+  {
+    q: "Is there a free trial?",
+    a: "Yes. Sign up and explore the site. Pick a paid plan when you're ready to book classes.",
+  },
+];
 
-  return (
-    <Card title="Try the body map" description="Tap a muscle to see exercises that train it">
-      <div className="grid items-center gap-4 sm:grid-cols-2">
-        <MuscleMap selected={muscle} onSelect={setMuscle} showChips={false} />
-        <div className="min-h-32 text-sm">
-          {muscle ? (
-            <div>
-              <p className="font-semibold text-slate-900">{muscleLabel(muscle)}</p>
-              <ul className="mt-2 space-y-1.5 text-slate-700">
-                {examples.map((e) => (
-                  <li key={e} className="flex items-center gap-2">
-                    <span className="h-1.5 w-1.5 rounded-full bg-brand-600" aria-hidden="true" />
-                    {e}
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-3 text-xs text-slate-500">
-                Members can filter classes and the exercise library this way.
-              </p>
-            </div>
-          ) : (
-            <p className="text-slate-500">Pick a muscle on the body to see example exercises here.</p>
-          )}
-        </div>
-      </div>
-    </Card>
-  );
-}
-
-function PlansTeaser() {
-  const plans = usePlans();
-
-  if (plans.isLoading) {
-    return (
-      <div className="grid gap-4 md:grid-cols-3" aria-busy="true">
-        {[0, 1, 2].map((i) => (
-          <div key={i} className="h-44 animate-pulse rounded-2xl bg-slate-200" />
-        ))}
-      </div>
-    );
-  }
-
-  if (plans.isError || !plans.data) {
-    return <ErrorState title="Could not load plans" onRetry={() => plans.refetch()} />;
-  }
-
-  return (
-    <div className="grid gap-4 md:grid-cols-3">
-      {plans.data.map((plan, i) => (
-        <Reveal key={plan.id} delay={i * 0.08}>
-          <div className="flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-            <h3 className="text-lg font-semibold text-slate-900">{plan.name}</h3>
-            <p className="mt-3">
-              <span className="text-3xl font-extrabold tracking-tight text-slate-900">
-                {formatMoney(plan.priceMinor, plan.currency)}
-              </span>
-              <span className="text-sm text-slate-500"> / {plan.intervalDays} days</span>
-            </p>
-            <p className="mt-3 text-sm text-slate-600">
-              {plan.classLimitPerMonth === null
-                ? "Unlimited classes"
-                : `${plan.classLimitPerMonth} classes per month`}
-            </p>
-            {plan.description && <p className="mt-1 text-sm text-slate-500">{plan.description}</p>}
-          </div>
-        </Reveal>
-      ))}
-    </div>
-  );
-}
+const WHAT_WE_OFFER = [
+  { title: "Class Booking", text: "Browse the live schedule and book your spot in seconds. Join the waitlist when a class is full." },
+  { title: "Workout Tracking", text: "Log every set, rep and weight. Watch your strength curve climb over time." },
+  { title: "Progress Charts", text: "Visual weekly volume, personal records and exercise progress at a glance." },
+  { title: "QR Check-in", text: "Scan the front-desk QR code to check in and keep your streak going." },
+  { title: "Membership Plans", text: "Flexible plans that fit how often you train. Switch or renew anytime." },
+  { title: "Expert Trainers", text: "Certified trainers guide your form and programming so you train safely." },
+];
 
 export function Landing() {
-  const reduce = useReducedMotion();
+  const [openFaq, setOpenFaq] = useState<Set<number>>(new Set());
+  const plans = usePlans();
+
+  const toggleFaq = (i: number) => {
+    setOpenFaq((prev) => {
+      const next = new Set(prev);
+      if (next.has(i)) next.delete(i);
+      else next.add(i);
+      return next;
+    });
+  };
 
   return (
     <div>
       {/* Hero */}
-      <section className="relative overflow-hidden">
+      <section className="relative overflow-hidden py-20 md:py-32 px-4">
         <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
-          <motion.div
-            className="absolute -right-24 -top-24 h-96 w-96 rounded-full bg-brand-100 blur-3xl"
-            animate={reduce ? undefined : { y: [0, 24, 0] }}
-            transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
-          />
-          <motion.div
-            className="absolute -bottom-32 -left-24 h-80 w-80 rounded-full bg-orange-100 blur-3xl"
-            animate={reduce ? undefined : { y: [0, -20, 0] }}
-            transition={{ duration: 11, repeat: Infinity, ease: "easeInOut" }}
-          />
+          <div className="absolute -right-20 -top-20 h-80 w-80 rounded-full bg-navy-900/20 blur-3xl" />
+          <div className="absolute -bottom-20 -left-20 h-64 w-64 rounded-full bg-gold-500/20 blur-3xl" />
         </div>
 
-        <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-14 md:py-20 lg:grid-cols-2">
-          <motion.div
-            initial={reduce ? false : { opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-          >
-            <p className="inline-block rounded-full bg-brand-100 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-brand-700">
-              Classes · Plans · Progress
-            </p>
-            <h1 className="mt-4 text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl">
-              Train smarter. Book faster. <span className="text-brand-600">Get stronger.</span>
-            </h1>
-            <p className="mt-4 max-w-xl text-lg text-slate-600">
-              Your membership, class bookings and workout history in one place. Built for the way you
-              actually train.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link to="/register" className={buttonStyles("primary", "lg")}>
-                Create an account
-              </Link>
-              <Link to="/plans" className={buttonStyles("secondary", "lg")}>
-                See plans
-              </Link>
-            </div>
-          </motion.div>
-
-          <motion.div
-            initial={reduce ? false : { opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.12 }}
-          >
-            <BodyMapDemo />
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Features */}
-      <section className="mx-auto max-w-6xl px-4 py-12">
-        <Reveal>
-          <h2 className="text-2xl font-bold tracking-tight text-slate-900">Everything in one place</h2>
-        </Reveal>
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {FEATURES.map((f, i) => (
-            <Reveal key={f.title} delay={i * 0.07}>
-              <div className="h-full rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-                <div className="text-3xl" aria-hidden="true">
-                  {f.icon}
-                </div>
-                <h3 className="mt-3 font-semibold text-slate-900">{f.title}</h3>
-                <p className="mt-1 text-sm text-slate-600">{f.text}</p>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-      </section>
-
-      {/* Plans */}
-      <section className="mx-auto max-w-6xl px-4 py-12">
-        <Reveal>
-          <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
-            <div>
-              <h2 className="text-2xl font-bold tracking-tight text-slate-900">Simple pricing</h2>
-              <p className="text-slate-600">Pick a plan and change it any time.</p>
-            </div>
-            <Link to="/plans" className="text-sm font-semibold text-brand-700 hover:underline">
-              Compare plans &rarr;
+        <div className="mx-auto max-w-5xl text-center">
+          <div className="inline-flex items-center gap-2 rounded-full bg-navy-900 px-4 py-1.5 text-xs font-semibold text-white uppercase tracking-wider">
+            HBstudio
+          </div>
+          <h1 className="mt-6 text-4xl font-extrabold tracking-tight text-navy-900 sm:text-6xl">
+            Train smarter. Book faster. Get stronger.
+          </h1>
+          <p className="mt-6 max-w-2xl mx-auto text-lg text-slate-600">
+            Your membership, class bookings and workout history in one place. Built for the way you actually train.
+          </p>
+          <div className="mt-10 flex flex-wrap justify-center gap-4">
+            <Link to="/register" className={buttonStyles("primary", "lg")}>
+              Create an account
+            </Link>
+            <Link to="/plans" className={buttonStyles("secondary", "lg")}>
+              See plans
             </Link>
           </div>
-        </Reveal>
-        <PlansTeaser />
+        </div>
       </section>
 
-      {/* Closing call to action */}
-      <section className="px-4 pb-16">
-        <Reveal>
-          <div className="mx-auto max-w-6xl rounded-3xl bg-slate-900 px-6 py-12 text-center text-white">
-            <h2 className="text-2xl font-extrabold tracking-tight sm:text-3xl">Ready for your first class?</h2>
-            <p className="mx-auto mt-2 max-w-lg text-slate-300">
-              Create your account in a minute, pick a plan and book your spot.
+      {/* What we offer */}
+      <section className="py-20 px-4 bg-white">
+        <div className="mx-auto max-w-6xl">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-bold tracking-tight text-navy-900">What we offer</h2>
+            <p className="mt-4 text-slate-600">Everything you need to train consistently and see results.</p>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {WHAT_WE_OFFER.map((item, i) => (
+              <div key={item.title} className={buttonStyles("secondary", "md")}>
+                <div className="rounded-xl border border-gold-500/20 bg-white p-6 shadow-sm">
+                  <div className="text-3xl mb-3">{i % 2 === 0 ? "💪" : "🏋️"}</div>
+                  <h3 className="text-lg font-bold text-navy-900">{item.title}</h3>
+                  <p className="mt-3 text-slate-600">{item.text}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Mission */}
+      <section className="py-20 px-4">
+        <div className="mx-auto max-w-5xl">
+          <div className="rounded-3xl bg-navy-900 p-10 md:p-16 text-white text-center">
+            <h2 className="text-3xl font-bold tracking-tight mb-4">Our mission</h2>
+            <p className="text-xl slate-300/90 max-w-xl mx-auto leading-relaxed">
+              HBstudio exists to make fitness simple, consistent and rewarding. We believe anyone can
+              build strength — you just need the right plan, a place to train, and a way to see your
+              progress. That's what we built.
             </p>
-            <div className="mt-6 flex flex-wrap justify-center gap-3">
-              <Link to="/register" className={buttonStyles("primary", "lg")}>
-                Get started
-              </Link>
-              <Link
-                to="/contact"
-                className="inline-flex items-center justify-center rounded-lg border border-slate-500 px-6 py-3 text-base font-semibold text-white transition-colors hover:bg-slate-800"
-              >
-                Talk to us
-              </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Word from the team */}
+      <section className="py-20 px-4 bg-white">
+        <div className="mx-auto max-w-6xl">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-bold tracking-tight text-navy-900">Word from the team</h2>
+            <p className="mt-4 text-slate-600">Meet the people behind HBstudio.</p>
+          </div>
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+              <div className="h-12 w-12 rounded-full bg-brand-100 flex items-center justify-center text-brand-700 font-bold text-lg mb-4">HB</div>
+              <h3 className="text-lg font-bold text-navy-900">Henry Smart</h3>
+              <p className="text-sm text-slate-500 mb-3">Founder & CEO</p>
+              <p className="text-slate-600">"I built HBstudio because I was tired of complicated gym apps. Training should be simple, visible and motivating."</p>
+            </div>
+            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+              <div className="h-12 w-12 rounded-full bg-brand-100 flex items-center justify-center text-brand-700 font-bold text-lg mb-4">HB</div>
+              <h3 className="text-lg font-bold text-navy-900">Tolu Okafor</h3>
+              <p className="text-sm text-slate-500 mb-3">Head Trainer</p>
+              <p className="text-slate-600">"Good form beats heavy weight every time. Our trainers make sure you move well before you move heavy."</p>
+            </div>
+            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+              <div className="h-12 w-12 rounded-full bg-brand-100 flex items-center justify-center text-brand-700 font-bold text-lg mb-4">HB</div>
+              <h3 className="text-lg font-bold text-navy-900">Chinwe Nwachukwu</h3>
+              <p className="text-sm text-slate-500 mb-3">Trainer</p>
+              <p className="text-slate-600">"Consistency beats intensity. Show up, check in, and the results will follow."</p>
             </div>
           </div>
-        </Reveal>
+        </div>
       </section>
+
+      {/* Body readings */}
+      <section className="py-20 px-4">
+        <div className="mx-auto max-w-5xl">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-bold tracking-tight text-navy-900">How your body grows</h2>
+            <p className="mt-4 text-slate-600">A quick guide to training each part of your body.</p>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {BODY_READINGS.map((reading) => (
+              <Card key={reading.muscle} title={reading.muscle} description={reading.tip}>
+                <div className="text-2xl text-center">{reading.icon}</div>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Testimonials */}
+      <section className="py-20 px-4 bg-navy-900 text-white">
+        <div className="mx-auto max-w-5xl">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-bold tracking-tight">What members say</h2>
+            <p className="mt-4 text-slate-300">Real results from real people.</p>
+          </div>
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {TESTIMONIALS.map((t) => (
+              <div key={t.name} className="rounded-2xl border border-slate-700 bg-white/5 p-6 shadow-sm">
+                <div className="flex gap-1 text-gold-500 mb-3">
+                  {[1, 2, 3, 4, 5].map((star) => (
+                    <span key={star} className="text-sm">
+                      {star <= t.rating ? "★" : "☆"}
+                    </span>
+                  ))}
+                </div>
+                <p className="text-slate-300 italic mb-4">"{t.text}"</p>
+                <div>
+                  <p className="font-bold">{t.name}</p>
+                  <p className="text-sm text-slate-400">{t.role}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="py-20 px-4 bg-white">
+        <div className="mx-auto max-w-3xl">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-bold tracking-tight text-navy-900">Frequently asked questions</h2>
+            <p className="mt-4 text-slate-600">Everything you want to know about HBstudio.</p>
+          </div>
+          <div className="space-y-3">
+            {FAQS.map((faq, i) => (
+              <div key={i} className={openFaq.has(i) ? "border-gold-500/30" : "border-slate-200 rounded-xl border bg-white p-5 shadow-sm"}>
+                <button
+                  onClick={() => toggleFaq(i)}
+                  className="flex w-full items-center justify-between text-left"
+                  aria-expanded={openFaq.has(i)}
+                >
+                  <h3 className="font-semibold text-navy-900">{faq.q}</h3>
+                  <span className="text-gold-600">{openFaq.has(i) ? "−" : "+"}</span>
+                </button>
+                {openFaq.has(i) && (
+                  <div className="mt-4 pt-4 border-t border-slate-100 text-slate-600 text-sm leading-relaxed">
+                    {faq.a}
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Pricing teaser */}
+      <section className="py-20 px-4">
+        <div className="mx-auto max-w-5xl">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-bold tracking-tight text-navy-900">Simple pricing</h2>
+            <p className="mt-4 text-slate-600">Pick a plan and change it any time.</p>
+          </div>
+          <div className="grid gap-6 sm:grid-cols-3">
+            {(plans.data ?? []).map((plan) => (
+              <div key={plan.id} className="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm flex flex-col">
+                <h3 className="text-lg font-bold text-navy-900">{plan.name}</h3>
+                <p className="mt-2">
+                  <span className="text-3xl font-extrabold text-navy-900">{formatMoney(plan.priceMinor, plan.currency)}</span>
+                  <span className="text-sm text-slate-500 ml-1"> / {plan.intervalDays} days</span>
+                </p>
+                <p className="mt-4 text-sm text-slate-600">
+                  {plan.classLimitPerMonth === null ? "Unlimited classes" : `${plan.classLimitPerMonth} classes per month`}
+                </p>
+                {plan.description && <p className="mt-2 text-sm text-slate-500">{plan.description}</p>}
+                <Link
+                  to="/register"
+                  className="mt-auto inline-flex items-center justify-center rounded-lg border border-brand-600 bg-brand-600 px-6 py-3 text-base font-semibold text-white hover:bg-brand-700 transition-colors"
+                >
+                  Choose {plan.name}
+                </Link>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Contact form */}
+      <section className="py-20 px-4 bg-navy-900 text-white">
+        <div className="mx-auto max-w-2xl">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-bold tracking-tight">Get in touch</h2>
+            <p className="mt-4 text-slate-300">Have a question? We'd love to hear from you.</p>
+          </div>
+          <form className="space-y-4 rounded-2xl border border-slate-700 bg-white/5 p-8" onSubmit={(e) => e.preventDefault()}>
+            <Input label="Full name" placeholder="Your name" />
+            <Input label="Email" type="email" placeholder="you@example.com" />
+            <Input label="Message" placeholder="How can we help you?" />
+            <Button variant="primary" className="w-full">
+              Send message
+            </Button>
+          </form>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="py-12 px-4 border-t border-slate-200 bg-white">
+        <div className="mx-auto max-w-6xl">
+          <div className="flex flex-col md:flex-row justify-between items-center gap-6">
+            <div className="flex items-center gap-2">
+              <div className="h-8 w-8 rounded-full bg-navy-900 flex items-center justify-center text-white font-bold text-lg">HB</div>
+              <span className="font-bold text-navy-900 text-lg">HBstudio</span>
+            </div>
+            <nav className="flex gap-6 text-sm text-slate-600">
+              <Link to="/" className="hover:text-brand-600 transition-colors">Home</Link>
+              <Link to="/plans" className="hover:text-brand-600 transition-colors">Plans</Link>
+              <Link to="/contact" className="hover:text-brand-600 transition-colors">Contact</Link>
+              <Link to="/login" className="hover:text-brand-600 transition-colors">Sign in</Link>
+            </nav>
+            <div className="flex gap-4 text-slate-400 text-sm">
+              <a href="#" className="hover:text-navy-900 transition-colors" aria-label="Instagram">📷</a>
+              <a href="#" className="hover:text-navy-900 transition-colors" aria-label="Twitter">𝕏</a>
+              <a href="#" className="hover:text-navy-900 transition-colors" aria-label="WhatsApp">💬</a>
+            </div>
+          </div>
+          <p className="mt-8 text-center text-xs text-slate-500">
+            &copy; {new Date().getFullYear()} HBstudio. Built for consistent training.
+          </p>
+        </div>
+      </footer>
     </div>
   );
 }

@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any -- db is `any` in client.ts, so map callbacks need explicit any; unsafe casts used for seed data optional fields */
-import { count } from "drizzle-orm";
+import { count, eq } from "drizzle-orm";
 import { db } from "./client";
 import {
   bookings,
@@ -10,6 +10,7 @@ import {
   payments,
   subscriptions,
   trainers,
+  user,
   waitlistEntries,
   workoutLogs,
 } from "./schema";
@@ -215,6 +216,10 @@ async function reset() {
   await db.delete(payments);
   await db.delete(subscriptions);
   await db.delete(membershipPlans);
+  // Delete all users except the seeded admin, so there's never more than one admin.
+  await db.delete(user).where(eq(user.role, "member"));
+  await db.delete(user).where(eq(user.role, "trainer"));
+  await db.delete(user).where(eq(user.role, "admin"));
 }
 
 async function main() {
