@@ -27,9 +27,10 @@ import { AdminSessions } from "./routes/admin/Sessions";
 import { AdminSubscriptions } from "./routes/admin/Subscriptions";
 import { Billing } from "./routes/member/Billing";
 import { CheckIn } from "./routes/member/CheckIn";
-import { ClassDetail } from "./routes/member/ClassDetail";
 import { Classes } from "./routes/member/Classes";
+import { ClassDetail } from "./routes/member/ClassDetail";
 import { Dashboard } from "./routes/member/Dashboard";
+import { Guide } from "./routes/member/Guide";
 import { MyBookings } from "./routes/member/MyBookings";
 import { Notifications } from "./routes/member/Notifications";
 import { MemberPlans } from "./routes/member/Plans";
@@ -152,6 +153,12 @@ const dashboardRoute = createRoute({
   getParentRoute: () => memberRoute,
   path: "/",
   component: Dashboard,
+});
+
+const guideRoute = createRoute({
+  getParentRoute: () => memberRoute,
+  path: "/guide",
+  component: Guide,
 });
 
 const memberPlansRoute = createRoute({
@@ -298,6 +305,7 @@ const routeTree = rootRoute.addChildren([
   ]),
   memberRoute.addChildren([
     dashboardRoute,
+    guideRoute,
     classesRoute,
     classDetailRoute,
     myBookingsRoute,

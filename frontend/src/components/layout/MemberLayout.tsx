@@ -1,12 +1,24 @@
-import { Outlet } from "@tanstack/react-router";
+import { useEffect } from "react";
+import { Outlet, useNavigate } from "@tanstack/react-router";
 import { useMe } from "../../hooks/useMe";
 import { AppShell, type NavItem } from "./AppShell";
 
+const GUIDE_SEEN_KEY = "hb_guide_seen";
+
 export function MemberLayout() {
   const { data: me } = useMe();
+  const navigate = useNavigate();
+
+  // New users see the guide first, then continue to the dashboard.
+  useEffect(() => {
+    if (me && !localStorage.getItem(GUIDE_SEEN_KEY)) {
+      void navigate({ to: "/app/guide" });
+    }
+  }, [me, navigate]);
 
   const nav: NavItem[] = [
     { to: "/app", label: "Dashboard", exact: true },
+    { to: "/app/guide", label: "Guide" },
     { to: "/app/classes", label: "Classes" },
     { to: "/app/bookings", label: "My bookings" },
     { to: "/app/check-in", label: "Check-in" },
