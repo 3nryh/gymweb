@@ -37,28 +37,25 @@ export function Overview() {
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-2xl font-bold tracking-tight text-slate-900">Overview</h2>
-        <p className="text-slate-600">How the gym is doing.</p>
+        <h2 className="text-2xl font-bold tracking-tight text-navy-900">Overview</h2>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+      {/* Mobile: 3 per line (row 1), 2 per line (row 2), revenue full width (row 3).
+          Desktop: relaxed grid. */}
+      <div className="grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
         <StatCard label="Members" value={String(totals.members)} />
-        <StatCard label="Active memberships" value={String(totals.activeMemberships)} />
+        <StatCard label="Active members" value={String(totals.activeMemberships)} />
+        <StatCard
+          label="Class fill rate"
+          value={`${Math.round(totals.fillRate * 100)}%`}
+          hint="Last 30 days"
+        />
+        <StatCard label="Upcoming bookings" value={String(totals.upcomingBookings)} />
+        <StatCard label="New messages" value={String(totals.newMessages)} />
         <StatCard
           label="Revenue, last 30 days"
           value={formatMoney(totals.revenue30dMinor)}
           hint="Successful payments only"
-        />
-        <StatCard label="Upcoming bookings" value={String(totals.upcomingBookings)} />
-        <StatCard
-          label="Class fill rate"
-          value={`${Math.round(totals.fillRate * 100)}%`}
-          hint="Spots taken, last 30 days"
-        />
-        <StatCard
-          label="New messages"
-          value={String(totals.newMessages)}
-          hint={totals.newMessages > 0 ? "Waiting for a reply" : "All caught up"}
         />
       </div>
 
@@ -72,7 +69,7 @@ export function Overview() {
       </div>
 
       <section className="space-y-3">
-        <h3 className="text-base font-semibold text-slate-900">Recent admin activity</h3>
+        <h3 className="text-base font-semibold text-navy-900">Recent admin activity</h3>
         {audit.isLoading ? (
           <div className="flex justify-center py-6 text-slate-500">
             <Spinner />

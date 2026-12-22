@@ -43,22 +43,22 @@ export const adminMessagesRoutes = new Hono<AuthEnv>()
     const { status } = c.req.valid("json");
     const actor = c.get("user");
 
-    const row = await db.transaction(async (tx: any) => {
-      const [updated] = await tx
-        .update(contactMessages)
-        .set({ status })
-        .where(eq(contactMessages.id, id))
-        .returning();
-      if (!updated) throw new NotFoundError("Message not found");
-      await recordAudit(tx, {
-        actorId: actor.id,
-        action: "message.status",
-        entity: "contact_message",
-        entityId: id,
-        meta: { status },
-      });
-      return updated;
+    // No transaction: neon-http (Workers) does not support db.transaction(). The update and audit
+    // are two independent writes; if the audit fails the status change still stands.
+    const [updated] = await db
+      .update(contactMessages)
+      .set({ status })
+      .where(eq(contactMessages.id, id))
+      .returning();
+    if (!updated) throw new NotFoundError("Message not found");
+
+    await recordAudit(db, {
+      actorId: actor.id,
+      action: "message.status",
+      entity: "contact_message",
+      entityId: id,
+      meta: { status },
     });
 
-    return c.json({ data: row });
+    return c.json({ data: updated });
   });

@@ -35,49 +35,44 @@ export async function checkIn(userId: string, code?: string) {
   }
   const method = code !== undefined ? "qr" : "manual";
 
-  const result = await db.transaction(async (tx: any) => {
-    // Two quick taps must not create two check-ins
-    await tx.execute(sql`select pg_advisory_xact_lock(hashtext(${`checkin:${userId}`}))`);
+  // No transaction: neon-http (Workers) does not support db.transaction().
+  const [live] = await db
+    .select({ id: subscriptions.id })
+    .from(subscriptions)
+    .where(
+      and(
+        eq(subscriptions.userId, userId),
+        inArray(subscriptions.status, ["active", "past_due"]),
+        gt(subscriptions.currentPeriodEnd, now),
+      ),
+    )
+    .limit(1);
+  if (!live) {
+    throw new AppError(403, "MEMBERSHIP_REQUIRED", "You need an active membership to check in.");
+  }
 
-    const [live] = await tx
-      .select({ id: subscriptions.id })
-      .from(subscriptions)
-      .where(
-        and(
-          eq(subscriptions.userId, userId),
-          inArray(subscriptions.status, ["active", "past_due"]),
-          gt(subscriptions.currentPeriodEnd, now),
-        ),
-      )
-      .limit(1);
-    if (!live) {
-      throw new AppError(403, "MEMBERSHIP_REQUIRED", "You need an active membership to check in.");
-    }
+  const range = gymDayRange(now);
+  const [existing] = await db
+    .select({ id: checkIns.id, checkedInAt: checkIns.checkedInAt, method: checkIns.method })
+    .from(checkIns)
+    .where(
+      and(
+        eq(checkIns.userId, userId),
+        gte(checkIns.checkedInAt, range.start),
+        lt(checkIns.checkedInAt, range.end),
+      ),
+    )
+    .limit(1);
+  if (existing) return { ...existing, alreadyCheckedIn: true as const };
 
-    const range = gymDayRange(now);
-    const [existing] = await tx
-      .select({ id: checkIns.id, checkedInAt: checkIns.checkedInAt, method: checkIns.method })
-      .from(checkIns)
-      .where(
-        and(
-          eq(checkIns.userId, userId),
-          gte(checkIns.checkedInAt, range.start),
-          lt(checkIns.checkedInAt, range.end),
-        ),
-      )
-      .limit(1);
-    if (existing) return { ...existing, alreadyCheckedIn: true as const };
-
-    const [row] = await tx
-      .insert(checkIns)
-      .values({ userId, method })
-      .returning({ id: checkIns.id, checkedInAt: checkIns.checkedInAt, method: checkIns.method });
-    if (!row) throw new Error("Could not record check-in");
-    return { ...row, alreadyCheckedIn: false as const };
-  });
+  const [row] = await db
+    .insert(checkIns)
+    .values({ userId, method })
+    .returning({ id: checkIns.id, checkedInAt: checkIns.checkedInAt, method: checkIns.method });
+  if (!row) throw new Error("Could not record check-in");
 
   const streak = currentStreak(await checkInDays(userId), today);
-  return { ...result, currentStreak: streak };
+  return { ...row, alreadyCheckedIn: false as const, currentStreak: streak };
 }
 
 export async function getCheckInSummary(userId: string) {
