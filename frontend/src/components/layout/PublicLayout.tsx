@@ -20,31 +20,20 @@ export function PublicLayout() {
             <span>{APP_NAME}</span>
           </Link>
 
-          <nav className="flex items-center gap-2">
-            <Link to="/plans" className={buttonStyles("ghost", "sm")}>
-              Plans
+          <nav className="flex items-center gap-2 hidden md:flex">
+            <Link to="/login" className={buttonStyles("primary", "sm")}>
+              Sign in
             </Link>
-            <Link to="/contact" className={buttonStyles("ghost", "sm")}>
-              Contact
-            </Link>
-            {me ? (
-              <Link to={homeFor(me)} className={buttonStyles("primary", "sm")}>
-                Open dashboard
-              </Link>
-            ) : (
-              <Link to="/login" className={buttonStyles("ghost", "sm")}>
-                Sign in
-              </Link>
-            )}
-            <button
-              type="button"
-              onClick={() => setMenuOpen(!menuOpen)}
-              className="rounded-lg p-2 text-navy-900 hover:bg-white md:hidden"
-              aria-label="Open menu"
-            >
-              ☰
-            </button>
           </nav>
+
+          <button
+            type="button"
+            onClick={() => setMenuOpen(!menuOpen)}
+            className="rounded-lg p-2 text-navy-900 hover:bg-white md:hidden"
+            aria-label="Open menu"
+          >
+            ☰
+          </button>
         </div>
 
         {/* Mobile hamburger dropdown */}
@@ -62,6 +51,11 @@ export function PublicLayout() {
             <Link to="/login" className="block rounded-lg px-3 py-2 text-sm text-navy-900 hover:bg-white">
               Sign in
             </Link>
+            {me && (
+              <Link to={homeFor(me)} className="block rounded-lg px-3 py-2 text-sm text-navy-900 hover:bg-white bg-white/30">
+                Open dashboard
+              </Link>
+            )}
           </div>
         )}
       </header>
@@ -78,4 +72,3 @@ export function PublicLayout() {
     </div>
   );
 }
-

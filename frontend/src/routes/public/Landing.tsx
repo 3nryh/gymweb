@@ -1,4 +1,4 @@
-import { Link, useSearch } from "@tanstack/react-router";
+import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { Button } from "../../components/ui/Button";
 import { buttonStyles } from "../../components/ui/Button";
@@ -110,7 +110,7 @@ export function Landing() {
             <p className="mt-6 text-navy-900/70 text-lg">From booking your first class to hitting a personal record.</p>
           </div>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {WHAT_WE_OFFER.map((item, i) => (
+            {WHAT_WE_OFFER.map((item) => (
               <div key={item.title} className={buttonStyles("secondary", "md")}>
                 <Card title={item.title} description={item.text}>
                   <div className="text-3xl text-center">{item.icon}</div>

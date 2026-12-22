@@ -8,6 +8,8 @@ type Props = {
 
 export function QrScanner({ onScan, onClose }: Props) {
   const scannerRef = useRef<Html5Qrcode | null>(null);
+  const onScanRef = useRef(onScan);
+  onScanRef.current = onScan;
   const [error, setError] = useState<string | null>(null);
   const [scanning, setScanning] = useState(false);
 
@@ -24,7 +26,7 @@ export function QrScanner({ onScan, onClose }: Props) {
         { facingMode: "environment" },
         { fps: 10, qrbox: { width: 250, height: 250 } },
         (decoded) => {
-          onScan(decoded);
+          onScanRef.current(decoded);
           void scanner.stop().then(() => setScanning(false));
         },
         () => {
@@ -41,7 +43,6 @@ export function QrScanner({ onScan, onClose }: Props) {
         /* ignore */
       });
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   function close() {

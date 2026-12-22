@@ -5,6 +5,10 @@ import { session as sessionTable, user } from "../db/schema";
 import app from "../app";
 import { createMembers, newRunId, cleanup } from "./helpers";
 
+type DeleteResponse = { deleted: boolean };
+type MemberRow = { id: string };
+type MembersListResponse = { data: MemberRow[] };
+
 describe("admin member delete / restore / purge", () => {
   const runId = newRunId();
   const adminId = `admin-${runId}`;
@@ -40,7 +44,7 @@ describe("admin member delete / restore / purge", () => {
       headers: { Authorization: adminToken },
     });
     expect(del.status).toBe(200);
-    const body = (await del.json()) as any;
+    const body = (await del.json()) as DeleteResponse;
     expect(body.deleted).toBe(true);
 
     const [target] = await db.select().from(user).where(eq(user.id, memberId));
@@ -51,14 +55,14 @@ describe("admin member delete / restore / purge", () => {
       headers: { Authorization: adminToken },
     });
     expect(list.status).toBe(200);
-    const json = (await list.json()) as any;
-    expect(json.data.some((m: any) => m.id === memberId)).toBe(false);
+    const json = (await list.json()) as MembersListResponse;
+    expect(json.data.some((m) => m.id === memberId)).toBe(false);
 
     const listWithDeleted = await app.request("/v1/admin/members?includeDeleted=true", {
       headers: { Authorization: adminToken },
     });
-    const json2 = (await listWithDeleted.json()) as any;
-    expect(json2.data.some((m: any) => m.id === memberId)).toBe(true);
+    const json2 = (await listWithDeleted.json()) as MembersListResponse;
+    expect(json2.data.some((m) => m.id === memberId)).toBe(true);
   });
 
   it("restores a soft-deleted member back to active and visible", async () => {

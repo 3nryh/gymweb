@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-explicit-any -- db is `any` in client.ts, so tx callbacks need explicit any */
 import { and, count, desc, eq, type SQL } from "drizzle-orm";
 import { Hono } from "hono";
 import { z } from "zod";
