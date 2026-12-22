@@ -16,7 +16,7 @@ export function PublicLayout() {
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
           {/* Brand: logo (HB in circle) + name */}
           <Link to="/" className="flex items-center gap-2 text-lg font-bold tracking-tight text-navy-900">
-            <div className="h-8 w-8 rounded-full bg-navy-900 flex items-center justify-center text-white font-bold text-lg">HB</div>
+            <div className="h-8 w-8 rounded-full bg-gold-500 flex items-center justify-center text-navy-900 font-bold text-lg">HB</div>
             <span>{APP_NAME}</span>
           </Link>
 

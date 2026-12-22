@@ -83,9 +83,7 @@ export function Landing() {
         </div>
 
         <div className="relative z-10 mx-auto max-w-5xl text-center">
-          <div className="inline-flex items-center gap-2 rounded-full bg-gold-500 px-4 py-1.5 text-xs font-semibold text-navy-900 uppercase tracking-wider">
-            HBstudio
-          </div>
+          <div className="h-8 w-8 rounded-full bg-gold-500 flex items-center justify-center text-navy-900 font-bold text-lg">HB</div>
           <h1 className="mt-8 text-5xl font-extrabold tracking-tight text-navy-900 sm:text-7xl md:text-8xl">
             Build strength.<br />
 <span className="text-gold-500">Track every rep.</span>
@@ -252,7 +250,7 @@ export function Landing() {
         <div className="mx-auto max-w-6xl">
           <div className="flex flex-col md:flex-row justify-between items-center gap-8">
             <div className="flex items-center gap-3">
-              <div className="h-10 w-10 rounded-full bg-gold-500 flex items-center justify-center text-navy-900 font-bold text-xl">HB</div>
+              <div className="h-8 w-8 rounded-full bg-gold-500 flex items-center justify-center text-navy-900 font-bold text-lg">HB</div>
               <span className="font-bold text-navy-900 text-xl">HBstudio</span>
             </div>
             <nav className="flex gap-8 text-sm text-navy-900">
