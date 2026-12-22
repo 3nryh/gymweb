@@ -48,8 +48,8 @@ export function AdminSessions() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h2 className="text-2xl font-bold tracking-tight text-slate-900">Sessions</h2>
-          <p className="text-slate-600">Dates and times for each class: from 2 days ago to 30 days ahead.</p>
+          <h2 className="text-2xl font-bold tracking-tight text-navy-900">Sessions</h2>
+          <p className="text-navy-900">Dates and times for each class: from 2 days ago to 30 days ahead.</p>
         </div>
         <Button onClick={() => setDialog({ editing: null })} disabled={!classes.data?.length}>
           Add sessions
@@ -68,7 +68,7 @@ export function AdminSessions() {
       </div>
 
       {sessions.isLoading ? (
-        <div className="flex justify-center py-12 text-slate-500">
+        <div className="flex justify-center py-12 text-navy-900">
           <Spinner />
         </div>
       ) : sessions.isError ? (
@@ -102,12 +102,12 @@ export function AdminSessions() {
               return (
                 <Tr key={s.id}>
                   <Td className="whitespace-nowrap">
-                    <p className="font-medium text-slate-900">{formatWeekdayDateTime(s.startsAt)}</p>
-                    <p className="text-xs text-slate-500">to {formatTime(s.endsAt)}</p>
+                    <p className="font-medium text-navy-900">{formatWeekdayDateTime(s.startsAt)}</p>
+                    <p className="text-xs text-navy-900">to {formatTime(s.endsAt)}</p>
                   </Td>
                   <Td>
                     <p>{s.className}</p>
-                    <p className="text-xs text-slate-500">{s.trainerName ?? "No trainer"}</p>
+                    <p className="text-xs text-navy-900">{s.trainerName ?? "No trainer"}</p>
                   </Td>
                   <Td>
                     {s.bookedCount} / {s.capacity}
@@ -163,3 +163,4 @@ export function AdminSessions() {
     </div>
   );
 }
+

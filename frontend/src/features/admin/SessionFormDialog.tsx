@@ -114,7 +114,7 @@ export function SessionFormDialog({ classes, editing, onClose }: Props) {
     >
       <form id="session-form" onSubmit={onSubmit} className="space-y-4" noValidate>
         {editing ? (
-          <p className="text-slate-700">
+          <p className="text-navy-900">
             <span className="font-medium">{editing.className}</span>
           </p>
         ) : (
@@ -177,3 +177,4 @@ export function SessionFormDialog({ classes, editing, onClose }: Props) {
     </Modal>
   );
 }
+

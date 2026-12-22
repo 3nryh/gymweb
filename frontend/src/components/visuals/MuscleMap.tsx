@@ -101,7 +101,7 @@ const VIEWS: Record<View, Region[]> = { front: FRONT, back: BACK };
 /** Parts of the body that are not clickable (head, hands, joints...), drawn first, in grey. */
 function Silhouette({ view }: { view: View }) {
   return (
-    <g className="text-slate-200" fill="currentColor" aria-hidden="true">
+    <g className="text-navy-900" fill="currentColor" aria-hidden="true">
       <circle cx="100" cy="30" r="20" />
       <rect x="92" y="46" width="16" height="14" rx="4" />
       {/* pelvis */}
@@ -155,12 +155,12 @@ function RegionShape({ region, selected, highlighted, hovered, onToggle, onHover
       className={cn(
         "cursor-pointer outline-none transition-colors duration-150",
         selected
-          ? "text-brand-600"
+          ? "text-gold-500"
           : hovered
             ? "text-orange-400"
             : highlighted
               ? "text-orange-300"
-              : "text-slate-300",
+              : "text-navy-900",
       )}
     >
       {region.paths.map((d) => (
@@ -209,7 +209,7 @@ export function MuscleMap({ selected = null, onSelect, highlight = [], showChips
       aria-pressed={view === v}
       className={cn(
         "rounded-md px-3 py-1 text-sm font-medium transition",
-        view === v ? "bg-white text-slate-900 shadow-sm" : "text-slate-600 hover:text-slate-900",
+        view === v ? "bg-white text-navy-900 shadow-sm" : "text-navy-900 hover:text-navy-900",
       )}
     >
       {text}
@@ -225,7 +225,7 @@ export function MuscleMap({ selected = null, onSelect, highlight = [], showChips
   return (
     <div className={cn("w-full", className)}>
       <div className="mb-3 flex justify-center">
-        <div className="inline-flex gap-1 rounded-lg bg-slate-100 p-1">
+        <div className="inline-flex gap-1 rounded-lg bg-white p-1">
           {viewButton("front", "Front")}
           {viewButton("back", "Back")}
         </div>
@@ -261,7 +261,7 @@ export function MuscleMap({ selected = null, onSelect, highlight = [], showChips
         </g>
       </svg>
 
-      <p className="mt-2 text-center text-sm font-medium text-slate-700" aria-live="polite">
+      <p className="mt-2 text-center text-sm font-medium text-navy-900" aria-live="polite">
         {caption}
       </p>
 
@@ -276,8 +276,8 @@ export function MuscleMap({ selected = null, onSelect, highlight = [], showChips
               className={cn(
                 "rounded-full px-2.5 py-1 text-xs font-medium transition",
                 selected === m.id
-                  ? "bg-brand-600 text-white"
-                  : "bg-slate-100 text-slate-700 hover:bg-slate-200",
+                  ? "bg-gold-500 text-white"
+                  : "bg-white text-navy-900 hover:bg-white",
               )}
             >
               {m.label}
@@ -288,3 +288,5 @@ export function MuscleMap({ selected = null, onSelect, highlight = [], showChips
     </div>
   );
 }
+
+

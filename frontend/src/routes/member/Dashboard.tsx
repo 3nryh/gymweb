@@ -16,9 +16,9 @@ import { formatDate, formatWeekdayDateTime } from "../../lib/format";
 function Stat({ label, value, hint }: { label: string; value: string; hint?: string }) {
   return (
     <div className="rounded-xl border border-navy-900/10 bg-white p-4 shadow-sm">
-      <p className="text-xs font-medium uppercase tracking-wide text-slate-500">{label}</p>
+      <p className="text-xs font-medium uppercase tracking-wide text-navy-900">{label}</p>
       <p className="mt-1 text-xl font-bold tracking-tight text-navy-900">{value}</p>
-      {hint && <p className="mt-0.5 text-xs text-slate-500">{hint}</p>}
+      {hint && <p className="mt-0.5 text-xs text-navy-900">{hint}</p>}
     </div>
   );
 }
@@ -30,7 +30,7 @@ export function Dashboard() {
 
   if (isLoading || !me) {
     return (
-      <div className="flex justify-center py-16 text-slate-500">
+      <div className="flex justify-center py-16 text-navy-900">
         <Spinner />
       </div>
     );
@@ -72,13 +72,13 @@ export function Dashboard() {
         <Card
           title="Upcoming classes"
           actions={
-            <Link to="/app/bookings" className="text-sm font-medium text-brand-700 hover:underline">
+            <Link to="/app/bookings" className="text-sm font-medium text-gold-500 hover:underline">
               View all
             </Link>
           }
         >
           {bookings.isLoading ? (
-            <div className="flex justify-center py-6 text-slate-500">
+            <div className="flex justify-center py-6 text-navy-900">
               <Spinner />
             </div>
           ) : upcoming.length === 0 ? (
@@ -92,12 +92,12 @@ export function Dashboard() {
               }
             />
           ) : (
-            <ul className="divide-y divide-slate-100">
+            <ul className="divide-y divide-gold-500">
               {upcoming.slice(0, 3).map((b: any) => (
                 <li key={b.id} className="flex items-center justify-between gap-3 py-2.5 text-sm">
                   <div>
                     <p className="font-medium text-navy-900">{b.className}</p>
-                    <p className="text-xs text-slate-500">{formatWeekdayDateTime(b.startsAt)}</p>
+                    <p className="text-xs text-navy-900">{formatWeekdayDateTime(b.startsAt)}</p>
                   </div>
                   <Badge tone="success">Booked</Badge>
                 </li>
@@ -112,7 +112,7 @@ export function Dashboard() {
         <Card
           title="Recent payments"
           actions={
-            <Link to="/app/billing" className="text-sm font-medium text-brand-700 hover:underline">
+            <Link to="/app/billing" className="text-sm font-medium text-gold-500 hover:underline">
               View all
             </Link>
           }
@@ -124,19 +124,19 @@ export function Dashboard() {
       <Card title="Your account">
         <dl className="space-y-2 text-sm">
           <div className="flex justify-between gap-4">
-            <dt className="text-slate-500">Name</dt>
+            <dt className="text-navy-900">Name</dt>
             <dd className="font-medium text-navy-900">{me.name}</dd>
           </div>
           <div className="flex justify-between gap-4">
-            <dt className="text-slate-500">Email</dt>
+            <dt className="text-navy-900">Email</dt>
             <dd className="font-medium text-navy-900">{me.email}</dd>
           </div>
           <div className="flex justify-between gap-4">
-            <dt className="text-slate-500">Member since</dt>
+            <dt className="text-navy-900">Member since</dt>
             <dd className="font-medium text-navy-900">{formatDate(me.createdAt)}</dd>
           </div>
           <div className="flex justify-between gap-4">
-            <dt className="text-slate-500">Email status</dt>
+            <dt className="text-navy-900">Email status</dt>
             <dd>
               <Badge tone={me.emailVerified ? "success" : "warning"}>
                 {me.emailVerified ? "Verified" : "Not verified"}

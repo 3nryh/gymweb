@@ -51,8 +51,8 @@ export function Notifications() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h2 className="text-2xl font-bold tracking-tight text-slate-900">Notifications</h2>
-          <p className="text-slate-600">Payments, reminders and updates about your classes.</p>
+          <h2 className="text-2xl font-bold tracking-tight text-navy-900">Notifications</h2>
+          <p className="text-navy-900">Payments, reminders and updates about your classes.</p>
         </div>
         <div className="flex gap-2">
           <Button
@@ -72,7 +72,7 @@ export function Notifications() {
       </div>
 
       {list.isLoading ? (
-        <div className="flex justify-center py-12 text-slate-500">
+        <div className="flex justify-center py-12 text-navy-900">
           <Spinner />
         </div>
       ) : list.isError ? (
@@ -89,15 +89,15 @@ export function Notifications() {
         />
       ) : (
         <>
-          <ul className="divide-y divide-slate-100 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+          <ul className="divide-y divide-gold-500 overflow-hidden rounded-xl border border-gold-500 bg-white shadow-sm">
             {rows.map((n) => (
               <li key={n.id}>
                 <button
                   type="button"
                   onClick={() => open(n)}
                   className={cn(
-                    "flex w-full items-start gap-3 px-4 py-3 text-left transition hover:bg-slate-50",
-                    !n.readAt && "bg-brand-50/60",
+                    "flex w-full items-start gap-3 px-4 py-3 text-left transition hover:bg-white",
+                    !n.readAt && "bg-white/60",
                   )}
                 >
                   <span className="mt-0.5 text-xl" aria-hidden="true">
@@ -105,13 +105,13 @@ export function Notifications() {
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="flex items-center gap-2">
-                      <span className={cn("text-sm text-slate-900", !n.readAt && "font-semibold")}>{n.title}</span>
+                      <span className={cn("text-sm text-navy-900", !n.readAt && "font-semibold")}>{n.title}</span>
                       {!n.readAt && (
-                        <span className="h-2 w-2 shrink-0 rounded-full bg-brand-600" aria-label="Unread" />
+                        <span className="h-2 w-2 shrink-0 rounded-full bg-gold-500" aria-label="Unread" />
                       )}
                     </span>
-                    {n.body && <span className="mt-0.5 block text-sm text-slate-600">{n.body}</span>}
-                    <span className="mt-1 block text-xs text-slate-500">{formatDateTime(n.createdAt)}</span>
+                    {n.body && <span className="mt-0.5 block text-sm text-navy-900">{n.body}</span>}
+                    <span className="mt-1 block text-xs text-navy-900">{formatDateTime(n.createdAt)}</span>
                   </span>
                 </button>
               </li>
@@ -123,3 +123,5 @@ export function Notifications() {
     </div>
   );
 }
+
+

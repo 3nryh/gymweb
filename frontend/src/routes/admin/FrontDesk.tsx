@@ -12,7 +12,7 @@ export function FrontDesk() {
 
   if (desk.isLoading) {
     return (
-      <div className="flex justify-center py-16 text-slate-500">
+      <div className="flex justify-center py-16 text-navy-900">
         <Spinner />
       </div>
     );
@@ -33,8 +33,8 @@ export function FrontDesk() {
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-2xl font-bold tracking-tight text-slate-900">Front desk</h2>
-        <p className="text-slate-600">
+        <h2 className="text-2xl font-bold tracking-tight text-navy-900">Front desk</h2>
+        <p className="text-navy-900">
           Show this code on a screen or print it. Members scan it with their phone camera to check in.
         </p>
       </div>
@@ -42,11 +42,11 @@ export function FrontDesk() {
       <div className="grid gap-6 lg:grid-cols-3">
         <Card title="Today's check-in code" description={`Valid for ${formatDayKey(day)} only. It changes every day.`} className="lg:col-span-2">
           <div className="flex flex-col items-center gap-4 py-4">
-            <div className="rounded-2xl border border-slate-200 bg-white p-4">
+            <div className="rounded-2xl border border-gold-500 bg-white p-4">
               <QRCodeSVG value={url} size={260} level="M" />
             </div>
-            <p className="text-center text-sm text-slate-600">
-              Scan to check in. Code: <code className="font-mono text-slate-900">{code}</code>
+            <p className="text-center text-sm text-navy-900">
+              Scan to check in. Code: <code className="font-mono text-navy-900">{code}</code>
             </p>
             <Button variant="secondary" onClick={() => window.print()}>
               Print this page
@@ -57,7 +57,7 @@ export function FrontDesk() {
         <div className="space-y-4">
           <StatCard label="Check-ins today" value={String(checkInsToday)} hint="Updates when you reload" />
           <Card title="How it works">
-            <ol className="list-decimal space-y-1.5 pl-5 text-sm text-slate-600">
+            <ol className="list-decimal space-y-1.5 pl-5 text-sm text-navy-900">
               <li>A member opens their phone camera and points it at the code.</li>
               <li>The link opens the app and checks them in (they sign in first if needed).</li>
               <li>Only members with a running membership can check in.</li>
@@ -69,3 +69,4 @@ export function FrontDesk() {
     </div>
   );
 }
+

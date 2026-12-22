@@ -6,11 +6,11 @@ export type ButtonVariant = "primary" | "secondary" | "ghost" | "danger";
 export type ButtonSize = "sm" | "md" | "lg";
 
 const variants: Record<ButtonVariant, string> = {
-  primary: "bg-brand-600 text-white hover:bg-brand-700 focus-visible:outline-brand-600",
+  primary: "bg-gold-500 text-navy-900 hover:bg-gold-600 focus-visible:outline-gold-500",
   secondary:
-    "bg-white text-slate-900 ring-1 ring-inset ring-slate-300 hover:bg-slate-50 focus-visible:outline-slate-400 dark:bg-slate-800 dark:text-white dark:ring-slate-600 dark:hover:bg-slate-700",
-  ghost: "text-slate-700 hover:bg-slate-100 focus-visible:outline-slate-400 dark:text-slate-300 dark:hover:bg-slate-600",
-  danger: "bg-red-600 text-white hover:bg-red-700 focus-visible:outline-red-600",
+    "bg-white text-navy-900 ring-1 ring-inset ring-gold-500 hover:bg-white focus-visible:outline-gold-600",
+  ghost: "text-navy-900 hover:bg-white focus-visible:outline-gold-500",
+  danger: "bg-navy-900 text-white hover:bg-navy-900/90 focus-visible:outline-navy-900",
 };
 
 const sizes: Record<ButtonSize, string> = {

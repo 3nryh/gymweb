@@ -51,7 +51,7 @@ export function ScheduleView({ filters }: { filters: ClassFilters }) {
 
   if (sessions.isLoading) {
     return (
-      <div className="flex justify-center py-16 text-slate-500">
+      <div className="flex justify-center py-16 text-navy-900">
         <Spinner />
       </div>
     );
@@ -83,8 +83,8 @@ export function ScheduleView({ filters }: { filters: ClassFilters }) {
               className={cn(
                 "flex w-16 shrink-0 flex-col items-center rounded-xl border px-2 py-2 text-center transition",
                 isSelected
-                  ? "border-brand-600 bg-brand-600 text-white"
-                  : "border-slate-200 bg-white text-slate-700 hover:border-slate-300",
+                  ? "border-gold-500 bg-gold-500 text-white"
+                  : "border-gold-500 bg-white text-navy-900 hover:border-gold-500",
                 count === 0 && !isSelected && "opacity-60",
               )}
             >
@@ -113,22 +113,22 @@ export function ScheduleView({ filters }: { filters: ClassFilters }) {
           {todays.map((s) => (
             <li
               key={s.id}
-              className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between"
+              className="flex flex-col gap-3 rounded-xl border border-gold-500 bg-white p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between"
             >
               <div className="flex items-start gap-4">
                 <div className="w-20 shrink-0 text-sm">
-                  <p className="font-semibold text-slate-900">{formatTime(s.startsAt)}</p>
-                  <p className="text-slate-500">to {formatTime(s.endsAt)}</p>
+                  <p className="font-semibold text-navy-900">{formatTime(s.startsAt)}</p>
+                  <p className="text-navy-900">to {formatTime(s.endsAt)}</p>
                 </div>
                 <div>
                   <Link
                     to="/app/classes/$classId"
                     params={{ classId: s.classId }}
-                    className="font-semibold text-slate-900 hover:underline"
+                    className="font-semibold text-navy-900 hover:underline"
                   >
                     {s.className}
                   </Link>
-                  <p className="text-sm text-slate-600">
+                  <p className="text-sm text-navy-900">
                     {s.trainerName ? `with ${s.trainerName}` : "Trainer to be announced"}
                   </p>
                   <div className="mt-2 flex flex-wrap items-center gap-2">
@@ -147,3 +147,5 @@ export function ScheduleView({ filters }: { filters: ClassFilters }) {
     </div>
   );
 }
+
+

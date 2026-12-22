@@ -5,7 +5,7 @@ import { MUSCLE_GROUPS } from "../../lib/muscles";
 type Props = { value: Filters; onChange: (next: Filters) => void };
 
 const selectClass =
-  "block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 shadow-sm focus:outline-2 focus:outline-brand-500";
+  "block w-full rounded-lg border border-gold-500 bg-white px-3 py-2 text-sm text-navy-900 shadow-sm focus:outline-2 focus:outline-gold-500";
 
 export function ClassFilters({ value, onChange }: Props) {
   const trainers = useTrainers();
@@ -13,7 +13,7 @@ export function ClassFilters({ value, onChange }: Props) {
 
   return (
     <div className="grid gap-3 sm:grid-cols-4">
-      <label className="text-sm text-slate-700">
+      <label className="text-sm text-navy-900">
         <span className="mb-1 block font-medium">Muscle group</span>
         <select
           className={selectClass}
@@ -29,7 +29,7 @@ export function ClassFilters({ value, onChange }: Props) {
         </select>
       </label>
 
-      <label className="text-sm text-slate-700">
+      <label className="text-sm text-navy-900">
         <span className="mb-1 block font-medium">Level</span>
         <select
           className={selectClass}
@@ -43,7 +43,7 @@ export function ClassFilters({ value, onChange }: Props) {
         </select>
       </label>
 
-      <label className="text-sm text-slate-700">
+      <label className="text-sm text-navy-900">
         <span className="mb-1 block font-medium">Trainer</span>
         <select
           className={selectClass}
@@ -67,3 +67,5 @@ export function ClassFilters({ value, onChange }: Props) {
     </div>
   );
 }
+
+

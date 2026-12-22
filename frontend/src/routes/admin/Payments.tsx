@@ -24,8 +24,8 @@ export function AdminPayments() {
   return (
     <div className="space-y-5">
       <div>
-        <h2 className="text-2xl font-bold tracking-tight text-slate-900">Payments</h2>
-        <p className="text-slate-600">Every payment attempt. This list is read-only.</p>
+        <h2 className="text-2xl font-bold tracking-tight text-navy-900">Payments</h2>
+        <p className="text-navy-900">Every payment attempt. This list is read-only.</p>
       </div>
 
       <div className="grid gap-3 sm:grid-cols-3">
@@ -56,7 +56,7 @@ export function AdminPayments() {
       </div>
 
       {payments.isLoading ? (
-        <div className="flex justify-center py-12 text-slate-500">
+        <div className="flex justify-center py-12 text-navy-900">
           <Spinner />
         </div>
       ) : payments.isError ? (
@@ -86,8 +86,8 @@ export function AdminPayments() {
                 <Tr key={p.id}>
                   <Td className="whitespace-nowrap">{formatDateTime(p.createdAt)}</Td>
                   <Td>
-                    <p className="font-medium text-slate-900">{p.userName}</p>
-                    <p className="text-xs text-slate-500">{p.userEmail}</p>
+                    <p className="font-medium text-navy-900">{p.userName}</p>
+                    <p className="text-xs text-navy-900">{p.userEmail}</p>
                   </Td>
                   <Td>{p.planName}</Td>
                   <Td className="whitespace-nowrap font-medium">{formatMoney(p.amountMinor, p.currency)}</Td>
@@ -96,7 +96,7 @@ export function AdminPayments() {
                   </Td>
                   <Td className="capitalize">{p.provider}</Td>
                   <Td>
-                    <code className="text-xs text-slate-500">{p.reference.slice(0, 16)}</code>
+                    <code className="text-xs text-navy-900">{p.reference.slice(0, 16)}</code>
                   </Td>
                 </Tr>
               ))}
@@ -108,3 +108,4 @@ export function AdminPayments() {
     </div>
   );
 }
+

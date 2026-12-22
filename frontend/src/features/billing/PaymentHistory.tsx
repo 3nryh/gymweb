@@ -70,7 +70,7 @@ export function PaymentHistory({ pageSize = 10, compact = false }: Props) {
 
   if (payments.isLoading) {
     return (
-      <div className="flex justify-center py-8 text-slate-500">
+      <div className="flex justify-center py-8 text-navy-900">
         <Spinner />
       </div>
     );
@@ -100,15 +100,15 @@ export function PaymentHistory({ pageSize = 10, compact = false }: Props) {
 
   if (showCompact) {
     return (
-      <ul className="divide-y divide-slate-100">
+      <ul className="divide-y divide-gold-500">
         {rows.map((p) => (
           <li key={p.id} className="flex flex-col gap-2 py-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex-1 min-w-0">
-              <p className="font-medium text-slate-900 truncate">{p.planName}</p>
-              <p className="text-xs text-slate-500">{formatDate(p.createdAt)}</p>
+              <p className="font-medium text-navy-900 truncate">{p.planName}</p>
+              <p className="text-xs text-navy-900">{formatDate(p.createdAt)}</p>
             </div>
             <div className="flex items-center gap-3 flex-wrap">
-              <span className="font-medium text-slate-900 whitespace-nowrap">
+              <span className="font-medium text-navy-900 whitespace-nowrap">
                 {formatMoney(p.amountMinor, p.currency)}
               </span>
               <Badge tone={tones[p.status] ?? "neutral"}>{labels[p.status] ?? p.status}</Badge>
@@ -183,7 +183,7 @@ export function PaymentHistory({ pageSize = 10, compact = false }: Props) {
       </div>
 
       {meta.totalPages > 1 && (
-        <div className="flex items-center justify-between text-sm text-slate-600">
+        <div className="flex items-center justify-between text-sm text-navy-900">
           <span>
             Page {meta.page} of {meta.totalPages}
           </span>

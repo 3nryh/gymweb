@@ -58,7 +58,7 @@ export function Register() {
         title="Check your inbox"
         subtitle={`We sent a verification link to ${sentTo}. Open it to activate your account, then sign in.`}
         footer={
-          <Link to="/login" className="font-semibold text-brand-700 hover:underline">
+          <Link to="/login" className="font-semibold text-gold-500 hover:underline">
             Go to sign in
           </Link>
         }
@@ -77,7 +77,7 @@ export function Register() {
       footer={
         <>
           Already a member?{" "}
-          <Link to="/login" className="font-semibold text-brand-700 hover:underline">
+          <Link to="/login" className="font-semibold text-gold-500 hover:underline">
             Sign in
           </Link>
         </>
@@ -123,3 +123,4 @@ export function Register() {
     </AuthCard>
   );
 }
+

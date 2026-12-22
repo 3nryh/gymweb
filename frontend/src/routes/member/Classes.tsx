@@ -18,7 +18,7 @@ function Catalogue({ filters, onClear }: { filters: Filters; onClear: () => void
 
   if (classes.isLoading) {
     return (
-      <div className="flex justify-center py-16 text-slate-500">
+      <div className="flex justify-center py-16 text-navy-900">
         <Spinner />
       </div>
     );
@@ -52,14 +52,14 @@ export function Classes() {
   const tabClass = (active: boolean) =>
     cn(
       "rounded-lg px-4 py-2 text-sm font-semibold transition",
-      active ? "bg-slate-900 text-white" : "bg-white text-slate-700 ring-1 ring-inset ring-slate-300 hover:bg-slate-50",
+      active ? "bg-navy-900 text-white" : "bg-white text-navy-900 ring-1 ring-inset ring-gold-500 hover:bg-white",
     );
 
   return (
     <div className="space-y-5">
       <div>
-        <h2 className="text-2xl font-bold tracking-tight text-slate-900">Classes</h2>
-        <p className="text-slate-600">Browse the schedule and book your spot.</p>
+        <h2 className="text-2xl font-bold tracking-tight text-navy-900">Classes</h2>
+        <p className="text-navy-900">Browse the schedule and book your spot.</p>
       </div>
 
       <div className="flex flex-wrap items-center gap-2">
@@ -97,3 +97,4 @@ export function Classes() {
     </div>
   );
 }
+

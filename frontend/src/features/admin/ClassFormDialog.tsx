@@ -129,15 +129,15 @@ export function ClassFormDialog({ editing, onClose }: Props) {
         </div>
 
         <fieldset>
-          <legend className="mb-2 text-sm font-medium text-slate-700">Muscle groups worked</legend>
+          <legend className="mb-2 text-sm font-medium text-navy-900">Muscle groups worked</legend>
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
             {MUSCLE_GROUPS.map((m) => (
-              <label key={m.id} className="flex items-center gap-2 text-sm text-slate-700">
+              <label key={m.id} className="flex items-center gap-2 text-sm text-navy-900">
                 <input
                   type="checkbox"
                   checked={muscles.includes(m.id)}
                   onChange={() => toggleMuscle(m.id)}
-                  className="h-4 w-4 rounded border-slate-300"
+                  className="h-4 w-4 rounded border-gold-500"
                 />
                 {m.label}
               </label>
@@ -146,12 +146,12 @@ export function ClassFormDialog({ editing, onClose }: Props) {
         </fieldset>
 
         {editing && (
-          <label className="flex items-center gap-2 text-sm text-slate-700">
+          <label className="flex items-center gap-2 text-sm text-navy-900">
             <input
               type="checkbox"
               checked={active}
               onChange={(e) => setActive(e.target.checked)}
-              className="h-4 w-4 rounded border-slate-300"
+              className="h-4 w-4 rounded border-gold-500"
             />
             Show this class to members
           </label>
@@ -160,3 +160,4 @@ export function ClassFormDialog({ editing, onClose }: Props) {
     </Modal>
   );
 }
+

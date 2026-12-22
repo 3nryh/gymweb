@@ -136,7 +136,7 @@ export function Profile() {
 
   if (isLoading || !me) {
     return (
-      <div className="flex justify-center py-16 text-slate-500">
+      <div className="flex justify-center py-16 text-navy-900">
         <Spinner />
       </div>
     );
@@ -145,8 +145,8 @@ export function Profile() {
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-2xl font-bold tracking-tight text-slate-900">Profile</h2>
-        <p className="text-slate-600">
+        <h2 className="text-2xl font-bold tracking-tight text-navy-900">Profile</h2>
+        <p className="text-navy-900">
           Member since {formatDate(me.createdAt)} <Badge>{me.role}</Badge>
         </p>
       </div>
@@ -158,3 +158,4 @@ export function Profile() {
     </div>
   );
 }
+

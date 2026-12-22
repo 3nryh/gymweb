@@ -50,23 +50,25 @@ export function QrScanner({ onScan, onClose }: Props) {
   }
 
   return (
-    <div className="fixed inset-0 z-50 bg-slate-900/80 p-4 flex flex-col items-center justify-center">
+    <div className="fixed inset-0 z-50 bg-navy-900/80 p-4 flex flex-col items-center justify-center">
       <div className="w-full max-w-sm rounded-2xl bg-white p-4 shadow-xl">
         <div className="flex items-center justify-between">
           <h2 className="text-lg font-bold text-navy-900">Scan QR code</h2>
           <button
             type="button"
             onClick={close}
-            className="rounded-lg p-2 text-slate-500 hover:bg-slate-100"
+            className="rounded-lg p-2 text-navy-900 hover:bg-white"
             aria-label="Close scanner"
           >
             ✕
           </button>
         </div>
         <div id="qr-reader" className="mt-4 w-full" />
-        {scanning && <p className="mt-3 text-sm text-slate-600">Point the camera at the front-desk QR code.</p>}
-        {error && <p className="mt-3 text-sm text-red-600">{error}</p>}
+        {scanning && <p className="mt-3 text-sm text-navy-900">Point the camera at the front-desk QR code.</p>}
+        {error && <p className="mt-3 text-sm text-gold-600">{error}</p>}
       </div>
     </div>
   );
 }
+
+

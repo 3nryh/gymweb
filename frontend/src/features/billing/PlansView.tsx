@@ -53,7 +53,7 @@ export function PlansView() {
 
   if (plans.isLoading) {
     return (
-      <div className="flex justify-center py-16 text-slate-500">
+      <div className="flex justify-center py-16 text-navy-900">
         <Spinner />
       </div>
     );
@@ -86,25 +86,25 @@ export function PlansView() {
               key={plan.id}
               className={cn(
                 "flex flex-col rounded-2xl border bg-white p-6 shadow-sm",
-                popular ? "border-brand-500 ring-1 ring-brand-500" : "border-slate-200",
+                popular ? "border-gold-500 ring-1 ring-gold-500" : "border-gold-500",
               )}
             >
               <div className="flex items-center justify-between">
-                <h3 className="text-lg font-semibold text-slate-900">{plan.name}</h3>
+                <h3 className="text-lg font-semibold text-navy-900">{plan.name}</h3>
                 {popular && <Badge tone="info">Popular</Badge>}
                 {isCurrent && <Badge tone="success">Your plan</Badge>}
               </div>
 
               <p className="mt-4">
-                <span className="text-3xl font-extrabold tracking-tight text-slate-900">
+                <span className="text-3xl font-extrabold tracking-tight text-navy-900">
                   {formatMoney(plan.priceMinor, plan.currency)}
                 </span>
-                <span className="text-sm text-slate-500"> / {plan.intervalDays} days</span>
+                <span className="text-sm text-navy-900"> / {plan.intervalDays} days</span>
               </p>
 
-              {plan.description && <p className="mt-3 text-sm text-slate-600">{plan.description}</p>}
+              {plan.description && <p className="mt-3 text-sm text-navy-900">{plan.description}</p>}
 
-              <ul className="mt-4 space-y-1.5 text-sm text-slate-700">
+              <ul className="mt-4 space-y-1.5 text-sm text-navy-900">
                 <li>
                   ✓{" "}
                   {plan.classLimitPerMonth === null
@@ -176,3 +176,4 @@ export function PlansView() {
     </>
   );
 }
+

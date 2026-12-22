@@ -53,7 +53,7 @@ export function PRCelebration() {
       {celebration && (
         <motion.div
           key={celebration.id}
-          className="fixed inset-0 z-[70] flex items-center justify-center bg-slate-900/30 p-4"
+          className="fixed inset-0 z-[70] flex items-center justify-center bg-navy-900/30 p-4"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -72,11 +72,12 @@ export function PRCelebration() {
             <div className="text-6xl" aria-hidden="true">
               {celebration.emoji}
             </div>
-            <h2 className="mt-3 text-xl font-extrabold tracking-tight text-slate-900">{celebration.title}</h2>
-            {celebration.subtitle && <p className="mt-1 text-sm text-slate-600">{celebration.subtitle}</p>}
+            <h2 className="mt-3 text-xl font-extrabold tracking-tight text-navy-900">{celebration.title}</h2>
+            {celebration.subtitle && <p className="mt-1 text-sm text-navy-900">{celebration.subtitle}</p>}
           </motion.div>
         </motion.div>
       )}
     </AnimatePresence>
   );
 }
+

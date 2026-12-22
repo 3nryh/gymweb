@@ -18,7 +18,7 @@ export function ClassDetail() {
 
   if (detail.isLoading) {
     return (
-      <div className="flex justify-center py-16 text-slate-500">
+      <div className="flex justify-center py-16 text-navy-900">
         <Spinner />
       </div>
     );
@@ -43,19 +43,19 @@ export function ClassDetail() {
 
   return (
     <div className="space-y-6">
-      <Link to="/app/classes" className="text-sm font-medium text-brand-700 hover:underline">
+      <Link to="/app/classes" className="text-sm font-medium text-gold-500 hover:underline">
         &larr; All classes
       </Link>
 
       <div>
         <div className="flex flex-wrap items-center gap-3">
-          <h2 className="text-2xl font-bold tracking-tight text-slate-900">{c.name}</h2>
+          <h2 className="text-2xl font-bold tracking-tight text-navy-900">{c.name}</h2>
           <Badge tone={difficultyTone[c.difficulty] ?? "neutral"}>{c.difficulty}</Badge>
         </div>
-        {c.description && <p className="mt-2 max-w-2xl text-slate-600">{c.description}</p>}
+        {c.description && <p className="mt-2 max-w-2xl text-navy-900">{c.description}</p>}
         <div className="mt-3 flex flex-wrap gap-1.5">
           {c.muscleGroups.map((m: any) => (
-            <span key={m} className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs text-slate-700">
+            <span key={m} className="rounded-full bg-white px-2.5 py-0.5 text-xs text-navy-900">
               {muscleLabel(m)}
             </span>
           ))}
@@ -64,7 +64,7 @@ export function ClassDetail() {
 
       <div className="grid gap-6 lg:grid-cols-3">
         <div className="space-y-3 lg:col-span-2">
-          <h3 className="text-base font-semibold text-slate-900">Upcoming sessions</h3>
+          <h3 className="text-base font-semibold text-navy-900">Upcoming sessions</h3>
           {c.sessions.length === 0 ? (
             <EmptyState icon="🗓️" title="No upcoming sessions" description="Check back soon." />
           ) : (
@@ -72,11 +72,11 @@ export function ClassDetail() {
               {c.sessions.map((s: any) => (
                 <li
                   key={s.id}
-                  className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between"
+                  className="flex flex-col gap-3 rounded-xl border border-gold-500 bg-white p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between"
                 >
                   <div>
-                    <p className="font-semibold text-slate-900">{formatWeekdayDateTime(s.startsAt)}</p>
-                    <p className="text-sm text-slate-500">
+                    <p className="font-semibold text-navy-900">{formatWeekdayDateTime(s.startsAt)}</p>
+                    <p className="text-sm text-navy-900">
                       {formatTime(s.startsAt)} to {formatTime(s.endsAt)}
                     </p>
                     <div className="mt-2">
@@ -93,8 +93,8 @@ export function ClassDetail() {
         <Card title="Your trainer">
           {c.trainerName ? (
             <div className="space-y-2 text-sm">
-              <p className="text-lg font-semibold text-slate-900">{c.trainerName}</p>
-              {c.trainerBio && <p className="text-slate-600">{c.trainerBio}</p>}
+              <p className="text-lg font-semibold text-navy-900">{c.trainerName}</p>
+              {c.trainerBio && <p className="text-navy-900">{c.trainerBio}</p>}
               <div className="flex flex-wrap gap-1.5 pt-1">
                 {(c.trainerSpecialties ?? []).map((sp: any) => (
                   <Badge key={sp}>{sp}</Badge>
@@ -102,7 +102,7 @@ export function ClassDetail() {
               </div>
             </div>
           ) : (
-            <p className="text-sm text-slate-500">To be announced.</p>
+            <p className="text-sm text-navy-900">To be announced.</p>
           )}
           <Button variant="ghost" size="sm" className="mt-4" disabled>
             Capacity: {c.defaultCapacity}
@@ -112,3 +112,4 @@ export function ClassDetail() {
     </div>
   );
 }
+

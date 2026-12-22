@@ -11,7 +11,7 @@ export function PersonalRecords() {
 
   if (records.isLoading) {
     return (
-      <div className="flex justify-center py-10 text-slate-500">
+      <div className="flex justify-center py-10 text-navy-900">
         <Spinner />
       </div>
     );
@@ -45,34 +45,34 @@ export function PersonalRecords() {
   return (
     <ul className="grid gap-3 sm:grid-cols-2">
       {records.data.map((r) => (
-        <li key={r.exerciseId} className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+        <li key={r.exerciseId} className="rounded-xl border border-gold-500 bg-white p-4 shadow-sm">
           <div className="flex items-start justify-between gap-2">
-            <p className="font-semibold text-slate-900">{r.exerciseName}</p>
+            <p className="font-semibold text-navy-900">{r.exerciseName}</p>
             <span aria-hidden="true">🏆</span>
           </div>
 
           {r.usesWeight ? (
             <>
-              <p className="mt-2 text-2xl font-extrabold tracking-tight text-slate-900">
+              <p className="mt-2 text-2xl font-extrabold tracking-tight text-navy-900">
                 {formatKg(r.bestWeightKg)}
-                <span className="ml-1 text-base font-medium text-slate-500">× {r.bestWeightReps}</span>
+                <span className="ml-1 text-base font-medium text-navy-900">× {r.bestWeightReps}</span>
               </p>
-              <p className="text-xs text-slate-500">Heaviest set, {formatDayKey(r.bestWeightOn)}</p>
-              <p className="mt-2 text-sm text-slate-600">
+              <p className="text-xs text-navy-900">Heaviest set, {formatDayKey(r.bestWeightOn)}</p>
+              <p className="mt-2 text-sm text-navy-900">
                 Estimated 1-rep max: <strong>{formatKg(r.estimatedOneRepMaxKg)}</strong>
               </p>
             </>
           ) : (
             <>
-              <p className="mt-2 text-2xl font-extrabold tracking-tight text-slate-900">
+              <p className="mt-2 text-2xl font-extrabold tracking-tight text-navy-900">
                 {r.bestReps}
-                <span className="ml-1 text-base font-medium text-slate-500">reps</span>
+                <span className="ml-1 text-base font-medium text-navy-900">reps</span>
               </p>
-              <p className="text-xs text-slate-500">Best set, {formatDayKey(r.bestRepsOn)}</p>
+              <p className="text-xs text-navy-900">Best set, {formatDayKey(r.bestRepsOn)}</p>
             </>
           )}
 
-          <p className="mt-2 text-xs text-slate-500">
+          <p className="mt-2 text-xs text-navy-900">
             Logged {r.timesLogged} {r.timesLogged === 1 ? "time" : "times"}
             {r.muscleGroups.length > 0 && ` · ${r.muscleGroups.map(muscleLabel).join(", ")}`}
           </p>
@@ -81,3 +81,4 @@ export function PersonalRecords() {
     </ul>
   );
 }
+

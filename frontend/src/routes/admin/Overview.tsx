@@ -16,7 +16,7 @@ export function Overview() {
 
   if (stats.isLoading) {
     return (
-      <div className="flex justify-center py-16 text-slate-500">
+      <div className="flex justify-center py-16 text-navy-900">
         <Spinner />
       </div>
     );
@@ -42,7 +42,7 @@ export function Overview() {
 
       {/* Mobile: 3 per line (row 1), 2 per line (row 2), revenue full width (row 3).
           Desktop: relaxed grid. */}
-      <div className="grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-4 grid-cols-3 sm:grid-cols-4 lg:grid-cols-6">
         <StatCard label="Members" value={String(totals.members)} />
         <StatCard label="Active members" value={String(totals.activeMemberships)} />
         <StatCard
@@ -51,7 +51,7 @@ export function Overview() {
           hint="Last 30 days"
         />
         <StatCard label="Upcoming bookings" value={String(totals.upcomingBookings)} />
-        <StatCard label="New messages" value={String(totals.newMessages)} />
+        <StatCard label="Unread messages" value={String(totals.newMessages)} />
         <StatCard
           label="Revenue, last 30 days"
           value={formatMoney(totals.revenue30dMinor)}
@@ -71,7 +71,7 @@ export function Overview() {
       <section className="space-y-3">
         <h3 className="text-base font-semibold text-navy-900">Recent admin activity</h3>
         {audit.isLoading ? (
-          <div className="flex justify-center py-6 text-slate-500">
+          <div className="flex justify-center py-6 text-navy-900">
             <Spinner />
           </div>
         ) : !audit.data || audit.data.data.length === 0 ? (
@@ -93,7 +93,7 @@ export function Overview() {
                   <Td>
                     {auditLabel(row.action)}
                     {auditDetail(row.meta) && (
-                      <span className="text-slate-500"> · {auditDetail(row.meta)}</span>
+                      <span className="text-navy-900"> · {auditDetail(row.meta)}</span>
                     )}
                   </Td>
                 </Tr>
@@ -105,3 +105,4 @@ export function Overview() {
     </div>
   );
 }
+

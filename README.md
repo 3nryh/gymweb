@@ -23,7 +23,7 @@ code, and an audit log of every admin change.
 | Frontend | React, Vite, TypeScript, Tailwind CSS v4, TanStack Router and Query, Zustand, Recharts, Motion |
 | Payments | Mock provider (development) and Paystack (test mode) behind one interface |
 | Tests | Vitest against a separate Neon test branch |
-| Hosting | Cloudflare Pages (frontend), Render (API), Neon (database), GitHub Actions (scheduled jobs, CI) |
+| Hosting | Cloudflare Pages (frontend), Cloudflare Workers (API), Neon (database), Cloudflare cron (scheduled jobs), GitHub Actions (CI) |
 
 ## Repository layout
 
@@ -154,16 +154,26 @@ signature, login and role guards, and "one member cannot touch another's data".
 
 1. **Neon:** use the `main` branch strings. Run `db:migrate`, `db:seed` and `db:seed:users` against it
    (set `SEED_ADMIN_EMAIL` and `SEED_ADMIN_PASSWORD` first).
-2. **Render** (Web Service, Free): root directory empty, build command
-   `corepack enable && pnpm install --frozen-lockfile`, start command `pnpm --filter @gym/backend start`.
-   Set `NODE_ENV=production` and every variable the table above marks as required for production.
-3. **Cloudflare Pages:** build command `pnpm --filter @gym/frontend build`, output directory
-   `frontend/dist`, variables `VITE_API_URL` and `NODE_VERSION=22`.
-4. Put the Pages address into Render's `FRONTEND_URL` and the Render address into `BETTER_AUTH_URL`.
-5. **GitHub:** add the secrets `API_URL` and `JOBS_SECRET`, then run the "Scheduled jobs" workflow once by hand.
-6. **Email:** add `SMTP_*` (for example a Gmail app password) so members receive real emails.
+2. **Cloudflare Workers (API):** set `DATABASE_URL`, `BETTER_AUTH_SECRET`, `FRONTEND_URL`, `BETTER_AUTH_URL`,
+   `EMAIL_FROM`, `PAYMENT_PROVIDER`, `PAYSTACK_SECRET_KEY`, `MAILJET_API_KEY`, `MAILJET_SECRET_KEY`, `JOBS_SECRET`
+   as worker secrets, then `pnpm --filter @gym/backend exec wrangler deploy`.
+3. **Cloudflare Pages (frontend):** set `VITE_API_URL` to the API Worker URL, then
+   `pnpm --filter @gym/frontend exec wrangler deploy`.
+4. **GitHub:** add the secret `CLOUDFLARE_API_TOKEN` so CI can deploy.
+5. **Scheduled jobs:** run automatically via Cloudflare cron trigger (`0 4 * * *` daily). Also callable manually
+   via `POST /internal/jobs/run` with header `x-jobs-secret: <JOBS_SECRET>`.
+6. **Email:** verification and reset emails are sent via Mailjet. Set `MAILJET_API_KEY` and `MAILJET_SECRET_KEY`
+   as worker secrets. Without them, new users cannot verify their email and cannot log in.
 
-The free Render service sleeps after 15 minutes without traffic, so the first request can take about a minute.
+## Development accounts
+
+Only the admin account is seeded, both locally and in production:
+
+| Email | Password | Role |
+|---|---|---|
+| henrysmart7878@gmail.com | tolulope | admin |
+
+Register new member accounts through the site; they must verify their email before signing in.
 
 ## Security notes
 
@@ -173,9 +183,7 @@ The free Render service sleeps after 15 minutes without traffic, so the first re
   console for violations, then change the header name to `Content-Security-Policy` to enforce it.
 - Rate limits: sign-in, sign-up, reset, password change and contact are limited per IP, and sign-in and
   reset are also limited per account email so a forged IP header does not help an attacker.
-  Limits are held in memory (one server). To check what IP the server sees, sign in as an admin and open
-  `GET /v1/admin/ping` with a bearer token. If `detectedIp` is not your real address, or changes when you
-  send your own `X-Forwarded-For` header, set `CLIENT_IP_HEADER=cf-connecting-ip` on Render.
+  On Cloudflare Workers the client IP comes from `cf-connecting-ip` automatically.
 - Request bodies over 100 KB are refused, and the API sends standard security headers.
 - Admin actions are written to an audit log in the same transaction as the change.
 - Secrets live only in environment variables. `.env` files are git-ignored; keep it that way.
@@ -197,7 +205,7 @@ The free Render service sleeps after 15 minutes without traffic, so the first re
 | Problem | Likely cause |
 |---|---|
 | API exits at start with "Invalid environment variables" | Read the lines under it. They name the variable and the problem |
-| Login works locally but not when deployed | `FRONTEND_URL` on Render must exactly match the Pages address (https, no trailing slash) |
-| Everything is slow after a quiet period | Render and Neon wake up on the first request |
-| Verification emails never arrive in production | `SMTP_*` is not set, so emails go to a test inbox and appear only in the Render logs |
+| Login works locally but not when deployed | `FRONTEND_URL` on the API Worker must exactly match the Pages address (https, no trailing slash) |
+| Everything is slow after a quiet period | Neon wakes up on the first request |
+| Verification emails never arrive in production | `MAILJET_API_KEY` / `MAILJET_SECRET_KEY` not set on the API Worker |
 | Tests refuse to run | `backend/.env.test` is missing or points at your dev database |

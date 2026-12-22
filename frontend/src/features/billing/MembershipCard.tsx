@@ -26,7 +26,7 @@ export function MembershipCard() {
   if (isLoading) {
     return (
       <Card title="Membership">
-        <div className="flex justify-center py-8 text-slate-500">
+        <div className="flex justify-center py-8 text-navy-900">
           <Spinner />
         </div>
       </Card>
@@ -109,22 +109,22 @@ export function MembershipCard() {
         )
       }
     >
-      <p className="text-2xl font-bold tracking-tight text-slate-900">{sub.plan.name}</p>
-      <p className="mt-1 text-sm text-slate-600">
+      <p className="text-2xl font-bold tracking-tight text-navy-900">{sub.plan.name}</p>
+      <p className="mt-1 text-sm text-navy-900">
         {formatMoney(sub.plan.priceMinor, sub.plan.currency)} every {sub.plan.intervalDays} days
       </p>
-      <p className="mt-3 text-sm text-slate-700">
+      <p className="mt-3 text-sm text-navy-900">
         {sub.cancelAtPeriodEnd ? `Access until ${end}` : `Paid through ${end}`}
         {sub.daysLeft <= 7 && ` (${sub.daysLeft} ${sub.daysLeft === 1 ? "day" : "days"} left)`}
       </p>
-      <p className="text-sm text-slate-500">
+      <p className="text-sm text-navy-900">
         {sub.plan.classLimitPerMonth === null
           ? "Unlimited classes"
           : `${sub.plan.classLimitPerMonth} classes per month`}
       </p>
 
       {pastDue && (
-        <p className="mt-3 rounded-lg bg-amber-50 p-3 text-sm text-amber-900">
+        <p className="mt-3 rounded-lg bg-white p-3 text-sm text-navy-900">
           Your last payment did not go through. Pay now to keep your plan.
         </p>
       )}
@@ -172,3 +172,5 @@ export function MembershipCard() {
     </Card>
   );
 }
+
+

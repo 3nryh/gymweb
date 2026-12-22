@@ -53,8 +53,8 @@ export function Members() {
   return (
     <div className="space-y-5">
       <div>
-        <h2 className="text-2xl font-bold tracking-tight text-slate-900">Members</h2>
-        <p className="text-slate-600">Everyone with an account. Suspended members are signed out and cannot book.</p>
+        <h2 className="text-2xl font-bold tracking-tight text-navy-900">Members</h2>
+        <p className="text-navy-900">Everyone with an account. Suspended members are signed out and cannot book.</p>
       </div>
 
       <div className="grid gap-3 sm:grid-cols-3">
@@ -95,7 +95,7 @@ export function Members() {
       </div>
 
       {members.isLoading ? (
-        <div className="flex justify-center py-12 text-slate-500">
+        <div className="flex justify-center py-12 text-navy-900">
           <Spinner />
         </div>
       ) : members.isError ? (
@@ -125,13 +125,13 @@ export function Members() {
                 return (
                   <Tr key={m.id}>
                     <Td>
-                      <p className="font-medium text-slate-900">{m.name}</p>
-                      <p className="text-xs text-slate-500">{m.email}</p>
+                      <p className="font-medium text-navy-900">{m.name}</p>
+                      <p className="text-xs text-navy-900">{m.email}</p>
                     </Td>
                     <Td>
                       <select
                         aria-label={`Role for ${m.name}`}
-                        className="rounded-lg border border-slate-300 bg-white px-2 py-1 text-sm disabled:opacity-50"
+                        className="rounded-lg border border-gold-500 bg-white px-2 py-1 text-sm disabled:opacity-50"
                         value={m.role}
                         disabled={isMe}
                         onChange={(e) =>
@@ -155,11 +155,11 @@ export function Members() {
                         <div>
                           <p>{m.plan.name}</p>
                           {m.plan.periodEnd && (
-                            <p className="text-xs text-slate-500">until {formatDate(m.plan.periodEnd)}</p>
+                            <p className="text-xs text-navy-900">until {formatDate(m.plan.periodEnd)}</p>
                           )}
                         </div>
                       ) : (
-                        <span className="text-slate-400">None</span>
+                        <span className="text-navy-900">None</span>
                       )}
                     </Td>
                     <Td className="whitespace-nowrap">{formatDate(m.createdAt)}</Td>
@@ -233,3 +233,4 @@ export function Members() {
     </div>
   );
 }
+

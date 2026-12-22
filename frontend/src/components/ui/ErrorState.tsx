@@ -32,8 +32,8 @@ export function RouteError({ error, reset }: { error: unknown; reset: () => void
       <p className="text-5xl" aria-hidden="true">
         💥
       </p>
-      <h1 className="mt-4 text-2xl font-bold text-slate-900">This page hit a problem</h1>
-      <p className="mt-2 text-sm text-slate-600">{message || "An unexpected error occurred."}</p>
+      <h1 className="mt-4 text-2xl font-bold text-navy-900">This page hit a problem</h1>
+      <p className="mt-2 text-sm text-navy-900">{message || "An unexpected error occurred."}</p>
       <div className="mt-6 flex justify-center gap-3">
         <Button onClick={reset}>Try again</Button>
         <Link to="/" className={buttonStyles("secondary")}>
@@ -43,3 +43,4 @@ export function RouteError({ error, reset }: { error: unknown; reset: () => void
     </div>
   );
 }
+

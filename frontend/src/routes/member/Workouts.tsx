@@ -17,14 +17,14 @@ export function Workouts() {
   const tabClass = (active: boolean) =>
     cn(
       "flex-1 rounded-lg px-4 py-2.5 text-sm font-semibold transition",
-      active ? "bg-navy-900 text-white" : "bg-white text-slate-700 ring-1 ring-inset ring-slate-300 hover:bg-slate-50",
+      active ? "bg-navy-900 text-white" : "bg-white text-navy-900 ring-1 ring-inset ring-gold-500 hover:bg-white",
     );
 
   return (
     <div className="space-y-5">
       <div>
         <h2 className="text-2xl font-bold tracking-tight text-navy-900">Workouts</h2>
-        <p className="text-slate-600">Log your sets, browse exercises and see your history.</p>
+        <p className="text-navy-900">Log your sets, browse exercises and see your history.</p>
       </div>
 
       <div className="space-y-5 lg:grid lg:grid-cols-3 lg:gap-6 lg:space-y-0">
@@ -64,3 +64,4 @@ export function Workouts() {
     </div>
   );
 }
+

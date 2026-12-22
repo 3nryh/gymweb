@@ -33,7 +33,7 @@ export function CheckInCard() {
   if (summary.isLoading) {
     return (
       <Card title="Gym check-in">
-        <div className="flex justify-center py-6 text-slate-500">
+        <div className="flex justify-center py-6 text-navy-900">
           <Spinner />
         </div>
       </Card>
@@ -58,13 +58,13 @@ export function CheckInCard() {
       <StreakBadge days={s.currentStreak} />
 
       <div className="mt-4 grid grid-cols-2 gap-3 text-center">
-        <div className="rounded-lg bg-slate-50 p-3">
-          <p className="text-2xl font-extrabold tracking-tight text-slate-900">{s.thisMonth}</p>
-          <p className="text-xs text-slate-500">visits this month</p>
+        <div className="rounded-lg bg-white p-3">
+          <p className="text-2xl font-extrabold tracking-tight text-navy-900">{s.thisMonth}</p>
+          <p className="text-xs text-navy-900">visits this month</p>
         </div>
-        <div className="rounded-lg bg-slate-50 p-3">
-          <p className="text-2xl font-extrabold tracking-tight text-slate-900">{s.total}</p>
-          <p className="text-xs text-slate-500">visits in total</p>
+        <div className="rounded-lg bg-white p-3">
+          <p className="text-2xl font-extrabold tracking-tight text-navy-900">{s.total}</p>
+          <p className="text-xs text-navy-900">visits in total</p>
         </div>
       </div>
 
@@ -72,11 +72,12 @@ export function CheckInCard() {
         <Button loading={checkIn.isPending} disabled={s.checkedInToday} onClick={onCheckIn}>
           {s.checkedInToday ? "Checked in ✓" : "Check in now"}
         </Button>
-        <Link to="/app/check-in" className="text-sm font-medium text-brand-700 hover:underline">
+        <Link to="/app/check-in" className="text-sm font-medium text-gold-500 hover:underline">
           History
         </Link>
       </div>
-      <p className="mt-3 text-xs text-slate-500">Or scan the QR code at the front desk with your phone camera.</p>
+      <p className="mt-3 text-xs text-navy-900">Or scan the QR code at the front desk with your phone camera.</p>
     </Card>
   );
 }
+

@@ -48,7 +48,7 @@ export function MockCheckout() {
 
   if (payment.isLoading) {
     return (
-      <div className="flex justify-center py-16 text-slate-500">
+      <div className="flex justify-center py-16 text-navy-900">
         <Spinner />
       </div>
     );
@@ -73,17 +73,17 @@ export function MockCheckout() {
 
   return (
     <div className="mx-auto max-w-md space-y-4">
-      <div className="rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+      <div className="rounded-lg border border-gold-500 bg-white px-4 py-3 text-sm text-navy-900">
         <strong>Test checkout.</strong> This is a simulated payment page. No real money moves.
       </div>
 
       <Card title="Complete your payment" description={`${p.planName} membership`}>
-        <p className="text-3xl font-extrabold tracking-tight text-slate-900">
+        <p className="text-3xl font-extrabold tracking-tight text-navy-900">
           {formatMoney(p.amountMinor, p.currency)}
         </p>
 
         {p.provider !== "mock" ? (
-          <p className="mt-4 text-sm text-slate-600">This payment is not a test payment.</p>
+          <p className="mt-4 text-sm text-navy-900">This payment is not a test payment.</p>
         ) : p.status !== "pending" ? (
           <div className="mt-4 space-y-3">
             <Badge tone={p.status === "succeeded" ? "success" : "danger"}>
@@ -115,3 +115,5 @@ export function MockCheckout() {
     </div>
   );
 }
+
+

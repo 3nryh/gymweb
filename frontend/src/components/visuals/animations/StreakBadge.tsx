@@ -19,9 +19,10 @@ export function StreakBadge({ days, className }: Props) {
         {alive ? "🔥" : "💤"}
       </motion.span>
       <span>
-        <span className="text-3xl font-extrabold tracking-tight text-slate-900">{days}</span>
-        <span className="ml-1 text-sm font-medium text-slate-500">day streak</span>
+        <span className="text-3xl font-extrabold tracking-tight text-navy-900">{days}</span>
+        <span className="ml-1 text-sm font-medium text-navy-900">day streak</span>
       </span>
     </span>
   );
 }
+

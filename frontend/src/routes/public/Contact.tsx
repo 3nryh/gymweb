@@ -48,8 +48,8 @@ export function Contact() {
         <p className="text-5xl" aria-hidden="true">
           ✅
         </p>
-        <h1 className="mt-4 text-2xl font-bold text-slate-900">Message sent</h1>
-        <p className="mt-2 text-slate-600">Thanks for getting in touch. We will reply by email soon.</p>
+        <h1 className="mt-4 text-2xl font-bold text-navy-900">Message sent</h1>
+        <p className="mt-2 text-navy-900">Thanks for getting in touch. We will reply by email soon.</p>
         <Link to="/" className={`${buttonStyles("primary")} mt-6`}>
           Back to home
         </Link>
@@ -59,8 +59,8 @@ export function Contact() {
 
   return (
     <div className="mx-auto max-w-lg px-4 py-12">
-      <h1 className="text-3xl font-extrabold tracking-tight text-slate-900">Contact us</h1>
-      <p className="mt-2 text-slate-600">Questions about plans, classes or your account? Send us a message.</p>
+      <h1 className="text-3xl font-extrabold tracking-tight text-navy-900">Contact us</h1>
+      <p className="mt-2 text-navy-900">Questions about plans, classes or your account? Send us a message.</p>
 
       <form onSubmit={onSubmit} className="mt-8 space-y-4" noValidate>
         <Input
@@ -106,3 +106,4 @@ export function Contact() {
     </div>
   );
 }
+

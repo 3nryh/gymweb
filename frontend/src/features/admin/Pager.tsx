@@ -9,10 +9,10 @@ type Props = {
 
 export function Pager({ page, totalPages, total, onChange }: Props) {
   if (totalPages <= 1) {
-    return <p className="text-sm text-slate-500">{total} {total === 1 ? "result" : "results"}</p>;
+    return <p className="text-sm text-navy-900">{total} {total === 1 ? "result" : "results"}</p>;
   }
   return (
-    <div className="flex items-center justify-between text-sm text-slate-600">
+    <div className="flex items-center justify-between text-sm text-navy-900">
       <span>
         Page {page} of {totalPages} · {total} results
       </span>
@@ -32,3 +32,4 @@ export function Pager({ page, totalPages, total, onChange }: Props) {
     </div>
   );
 }
+

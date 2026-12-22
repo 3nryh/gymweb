@@ -63,7 +63,7 @@ export function Login() {
       footer={
         <>
           New here?{" "}
-          <Link to="/register" className="font-semibold text-brand-700 hover:underline">
+          <Link to="/register" className="font-semibold text-gold-500 hover:underline">
             Create an account
           </Link>
         </>
@@ -71,7 +71,7 @@ export function Login() {
     >
       <form onSubmit={onSubmit} className="space-y-4" noValidate>
         {needsVerification && (
-          <div className="rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">
+          <div className="rounded-lg border border-gold-500 bg-white p-3 text-sm text-navy-900">
             Please verify your email first. We have just sent you a new verification link.
           </div>
         )}
@@ -92,7 +92,7 @@ export function Login() {
           error={errors.password}
         />
         <div className="text-right text-sm">
-          <Link to="/forgot-password" className="text-brand-700 hover:underline">
+          <Link to="/forgot-password" className="text-gold-500 hover:underline">
             Forgot password?
           </Link>
         </div>
@@ -103,3 +103,5 @@ export function Login() {
     </AuthCard>
   );
 }
+
+

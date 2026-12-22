@@ -30,7 +30,7 @@ export function VerifyEmail() {
   if (me) {
     return <AuthCard title="Email verified 🎉" subtitle="Redirecting to your dashboard...">
       <div className="flex justify-center py-2">
-        <span className="h-8 w-8 animate-spin rounded-full border-2 border-brand-500 border-t-transparent" />
+        <span className="h-8 w-8 animate-spin rounded-full border-2 border-gold-500 border-t-transparent" />
       </div>
     </AuthCard>;
   }
@@ -43,3 +43,4 @@ export function VerifyEmail() {
     </AuthCard>
   );
 }
+

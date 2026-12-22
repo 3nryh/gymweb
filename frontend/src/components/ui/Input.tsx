@@ -14,7 +14,7 @@ export function Input({ label, error, hint, id, className, ...rest }: Props) {
 
   return (
     <div className="space-y-1">
-      <label htmlFor={inputId} className="block text-sm font-medium text-slate-700">
+      <label htmlFor={inputId} className="block text-sm font-medium text-navy-900">
         {label}
       </label>
       <input
@@ -22,21 +22,21 @@ export function Input({ label, error, hint, id, className, ...rest }: Props) {
         aria-invalid={error ? true : undefined}
         aria-describedby={error || hint ? messageId : undefined}
         className={cn(
-          "block w-full rounded-lg border bg-white px-3 py-2 text-sm text-slate-900 shadow-sm",
-          "placeholder:text-slate-400 focus:outline-2 focus:outline-offset-0",
+          "block w-full rounded-lg border bg-white px-3 py-2 text-sm text-navy-900 shadow-sm",
+          "placeholder:text-navy-900 focus:outline-2 focus:outline-offset-0",
           error
-            ? "border-red-400 focus:outline-red-500"
-            : "border-slate-300 focus:outline-brand-600",
+            ? "border-gold-600 focus:outline-gold-600"
+            : "border-gold-500 focus:outline-gold-500",
           className,
         )}
         {...rest}
       />
       {error ? (
-        <p id={messageId} className="text-sm text-red-600">
+        <p id={messageId} className="text-sm text-gold-600">
           {error}
         </p>
       ) : hint ? (
-        <p id={messageId} className="text-sm text-slate-500">
+        <p id={messageId} className="text-sm text-navy-900">
           {hint}
         </p>
       ) : null}

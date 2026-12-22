@@ -28,7 +28,7 @@ export function MyBookings() {
 
   if (bookings.isLoading) {
     return (
-      <div className="flex justify-center py-16 text-slate-500">
+      <div className="flex justify-center py-16 text-navy-900">
         <Spinner />
       </div>
     );
@@ -49,12 +49,12 @@ export function MyBookings() {
   return (
     <div className="space-y-8">
       <div>
-        <h2 className="text-2xl font-bold tracking-tight text-slate-900">My bookings</h2>
-        <p className="text-slate-600">Your upcoming classes, waitlists and history.</p>
+        <h2 className="text-2xl font-bold tracking-tight text-navy-900">My bookings</h2>
+        <p className="text-navy-900">Your upcoming classes, waitlists and history.</p>
       </div>
 
       <section className="space-y-3">
-        <h3 className="text-base font-semibold text-slate-900">Upcoming</h3>
+        <h3 className="text-base font-semibold text-navy-900">Upcoming</h3>
         {upcoming.length === 0 ? (
           <EmptyState
             icon="🏋️"
@@ -71,17 +71,17 @@ export function MyBookings() {
             {upcoming.map((b: any) => (
               <li
                 key={b.id}
-                className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between"
+                className="flex flex-col gap-3 rounded-xl border border-gold-500 bg-white p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between"
               >
                 <div>
                   <Link
                     to="/app/classes/$classId"
                     params={{ classId: b.classId }}
-                    className="font-semibold text-slate-900 hover:underline"
+                    className="font-semibold text-navy-900 hover:underline"
                   >
                     {b.className}
                   </Link>
-                  <p className="text-sm text-slate-600">
+                  <p className="text-sm text-navy-900">
                     {formatWeekdayDateTime(b.startsAt)} to {formatTime(b.endsAt)}
                     {b.trainerName ? ` · ${b.trainerName}` : ""}
                   </p>
@@ -103,7 +103,7 @@ export function MyBookings() {
                       Cancel
                     </Button>
                   ) : (
-                    <span className="text-xs text-slate-500">Cancellation closed</span>
+                    <span className="text-xs text-navy-900">Cancellation closed</span>
                   )}
                 </div>
               </li>
@@ -114,16 +114,16 @@ export function MyBookings() {
 
       {waitlist.length > 0 && (
         <section className="space-y-3">
-          <h3 className="text-base font-semibold text-slate-900">Waitlist</h3>
+          <h3 className="text-base font-semibold text-navy-900">Waitlist</h3>
           <ul className="space-y-3">
             {waitlist.map((w) => (
               <li
                 key={w.sessionId}
-                className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between"
+                className="flex flex-col gap-3 rounded-xl border border-gold-500 bg-white p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between"
               >
                 <div>
-                  <p className="font-semibold text-slate-900">{w.className}</p>
-                  <p className="text-sm text-slate-600">{formatWeekdayDateTime(w.startsAt)}</p>
+                  <p className="font-semibold text-navy-900">{w.className}</p>
+                  <p className="text-sm text-navy-900">{formatWeekdayDateTime(w.startsAt)}</p>
                 </div>
                 <div className="flex items-center gap-3">
                   <Badge tone="warning">Number {w.position} in line</Badge>
@@ -139,7 +139,7 @@ export function MyBookings() {
               </li>
             ))}
           </ul>
-          <p className="text-sm text-slate-500">
+          <p className="text-sm text-navy-900">
             If a spot opens up, the first person in line who is eligible gets it automatically, and
             you will get a notification.
           </p>
@@ -148,14 +148,14 @@ export function MyBookings() {
 
       <Card title="Past classes">
         {past.length === 0 ? (
-          <p className="text-sm text-slate-500">Nothing here yet.</p>
+          <p className="text-sm text-navy-900">Nothing here yet.</p>
         ) : (
-          <ul className="divide-y divide-slate-100">
+          <ul className="divide-y divide-gold-500">
             {past.map((b: any) => (
               <li key={b.id} className="flex items-center justify-between gap-3 py-2.5 text-sm">
                 <div>
-                  <p className="font-medium text-slate-900">{b.className}</p>
-                  <p className="text-xs text-slate-500">{formatWeekdayDateTime(b.startsAt)}</p>
+                  <p className="font-medium text-navy-900">{b.className}</p>
+                  <p className="text-xs text-navy-900">{formatWeekdayDateTime(b.startsAt)}</p>
                 </div>
                 <Badge>Completed</Badge>
               </li>
@@ -168,3 +168,4 @@ export function MyBookings() {
     </div>
   );
 }
+

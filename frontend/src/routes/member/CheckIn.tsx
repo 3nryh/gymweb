@@ -40,18 +40,18 @@ export function CheckIn() {
     <div className="space-y-6">
       <div>
         <h2 className="text-2xl font-bold tracking-tight text-navy-900">Check-in</h2>
-        <p className="text-slate-600">Tell us you are at the gym and keep your streak going.</p>
+        <p className="text-navy-900">Tell us you are at the gym and keep your streak going.</p>
       </div>
 
       {code && (
         <div>
           {checkIn.isPending && (
-            <div className="flex items-center gap-3 rounded-xl border border-slate-200 bg-white p-4 text-slate-600">
+            <div className="flex items-center gap-3 rounded-xl border border-gold-500 bg-white p-4 text-navy-900">
               <Spinner /> Checking you in...
             </div>
           )}
           {checkIn.isSuccess && (
-            <div className="rounded-xl border border-green-300 bg-green-50 p-4 text-green-900">
+            <div className="rounded-xl border border-gold-500 bg-white p-4 text-navy-900">
               <p className="font-semibold">
                 {checkIn.data.alreadyCheckedIn ? "You were already checked in today." : "You are checked in!"}
               </p>
@@ -59,7 +59,7 @@ export function CheckIn() {
             </div>
           )}
           {checkIn.isError && (
-            <div className="rounded-xl border border-red-300 bg-red-50 p-4 text-red-900">
+            <div className="rounded-xl border border-gold-500 bg-white p-4 text-navy-900">
               <p className="font-semibold">Could not check you in</p>
               <p className="text-sm">{errorMessage(checkIn.error)}</p>
             </div>
@@ -75,14 +75,14 @@ export function CheckIn() {
         <Button className="w-full" onClick={() => setShowScanner(true)}>
           Open camera to scan QR
         </Button>
-        <p className="mt-3 text-xs text-slate-500">Or check in manually with the button above.</p>
+        <p className="mt-3 text-xs text-navy-900">Or check in manually with the button above.</p>
       </Card>
 
       {showScanner && <QrScanner onScan={handleScanned} onClose={() => setShowScanner(false)} />}
 
       <Card title="Your visits">
         {history.isLoading ? (
-          <div className="flex justify-center py-6 text-slate-500">
+          <div className="flex justify-center py-6 text-navy-900">
             <Spinner />
           </div>
         ) : history.isError ? (
@@ -92,10 +92,10 @@ export function CheckIn() {
             action={<Button onClick={() => history.refetch()}>Try again</Button>}
           />
         ) : rows.length === 0 ? (
-          <p className="text-sm text-slate-500">No visits yet. Check in on your next trip to the gym.</p>
+          <p className="text-sm text-navy-900">No visits yet. Check in on your next trip to the gym.</p>
         ) : (
           <div className="space-y-3">
-            <ul className="divide-y divide-slate-100">
+            <ul className="divide-y divide-gold-500">
               {rows.map((v) => (
                 <li key={v.id} className="flex items-center justify-between gap-3 py-2.5 text-sm">
                   <span className="font-medium text-navy-900">{formatWeekdayDateTime(v.checkedInAt)}</span>
@@ -112,3 +112,5 @@ export function CheckIn() {
     </div>
   );
 }
+
+

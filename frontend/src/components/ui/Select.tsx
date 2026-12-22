@@ -13,16 +13,16 @@ export function Select({ label, error, hint, id, className, children, ...rest }:
 
   return (
     <div className="space-y-1">
-      <label htmlFor={selectId} className="block text-sm font-medium text-slate-700 dark:text-slate-300">
+      <label htmlFor={selectId} className="block text-sm font-medium text-navy-900 text-navy-900">
         {label}
       </label>
       <select
         id={selectId}
         aria-invalid={error ? true : undefined}
         className={cn(
-          "block w-full rounded-lg border bg-white px-3 py-2 text-sm text-slate-900 shadow-sm focus:outline-2 focus:outline-offset-0",
-          error ? "border-red-400 focus:outline-red-500" : "border-slate-300 focus:outline-brand-500",
-          "dark:bg-slate-800 dark:border-slate-600 dark:text-white",
+          "block w-full rounded-lg border bg-white px-3 py-2 text-sm text-navy-900 shadow-sm focus:outline-2 focus:outline-offset-0",
+          error ? "border-gold-600 focus:outline-gold-600" : "border-gold-500 focus:outline-gold-500",
+          "bg-navy-900 border-gold-500 text-white",
           className,
         )}
         {...rest}
@@ -30,10 +30,14 @@ export function Select({ label, error, hint, id, className, children, ...rest }:
         {children}
       </select>
       {error ? (
-        <p className="text-sm text-red-600 dark:text-red-400">{error}</p>
+        <p className="text-sm text-gold-600 text-gold-600">{error}</p>
       ) : hint ? (
-        <p className="text-sm text-slate-500 dark:text-slate-400">{hint}</p>
+        <p className="text-sm text-navy-900 text-navy-900">{hint}</p>
       ) : null}
     </div>
   );
 }
+
+
+
+

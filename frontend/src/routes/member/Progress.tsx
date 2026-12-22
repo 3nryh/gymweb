@@ -66,7 +66,7 @@ export function Progress() {
     <div className="space-y-6">
       <div>
         <h2 className="text-2xl font-bold tracking-tight text-navy-900">Progress</h2>
-        <p className="text-slate-600">See how your training adds up over time.</p>
+        <p className="text-navy-900">See how your training adds up over time.</p>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
@@ -86,7 +86,7 @@ export function Progress() {
 
       <Card title="Weekly training volume" description="Total sets × reps × kg per week, last 12 weeks">
         {summary.isLoading ? (
-          <div className="flex justify-center py-10 text-slate-500">
+          <div className="flex justify-center py-10 text-navy-900">
             <Spinner />
           </div>
         ) : s && s.weeklyVolume.some((w) => w.volumeKg > 0) ? (
@@ -103,7 +103,7 @@ export function Progress() {
 
       <Card title="Exercise progress" description="Pick an exercise to see how it has improved">
         {records.isLoading ? (
-          <div className="flex justify-center py-10 text-slate-500">
+          <div className="flex justify-center py-10 text-navy-900">
             <Spinner />
           </div>
         ) : !records.data || records.data.length === 0 ? (
@@ -132,15 +132,15 @@ export function Progress() {
             </div>
 
             {progress.isLoading ? (
-              <div className="flex justify-center py-10 text-slate-500">
+              <div className="flex justify-center py-10 text-navy-900">
                 <Spinner />
               </div>
             ) : chart && chart.data.length > 0 ? (
               <div>
-                <p className="mb-2 text-sm font-medium text-slate-700">{chart.title}</p>
+                <p className="mb-2 text-sm font-medium text-navy-900">{chart.title}</p>
                 <ProgressChart data={chart.data} unit={chart.unit} />
                 {chart.data.length === 1 && (
-                  <p className="mt-2 text-xs text-slate-500">
+                  <p className="mt-2 text-xs text-navy-900">
                     One training day so far. Log this exercise again to see a trend.
                   </p>
                 )}
@@ -159,3 +159,4 @@ export function Progress() {
     </div>
   );
 }
+

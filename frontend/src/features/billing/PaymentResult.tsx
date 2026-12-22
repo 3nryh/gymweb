@@ -61,7 +61,7 @@ export function PaymentResult() {
 
   if (result.isLoading) {
     return (
-      <div className="flex flex-col items-center gap-3 py-16 text-slate-600">
+      <div className="flex flex-col items-center gap-3 py-16 text-navy-900">
         <Spinner />
         <p className="text-sm">Confirming your payment...</p>
       </div>
@@ -90,8 +90,8 @@ export function PaymentResult() {
             <div className="text-5xl" aria-hidden="true">
               🎉
             </div>
-            <h2 className="mt-3 text-xl font-bold text-slate-900">Payment received</h2>
-            <p className="mt-1 text-sm text-slate-600">
+            <h2 className="mt-3 text-xl font-bold text-navy-900">Payment received</h2>
+            <p className="mt-1 text-sm text-navy-900">
               {amount} for the {p.planName} plan. Your membership is active.
             </p>
             <Link to="/app" className={`${buttonStyles("primary")} mt-6 w-full`}>
@@ -111,8 +111,8 @@ export function PaymentResult() {
             <div className="text-5xl" aria-hidden="true">
               😕
             </div>
-            <h2 className="mt-3 text-xl font-bold text-slate-900">Payment did not go through</h2>
-            <p className="mt-1 text-sm text-slate-600">
+            <h2 className="mt-3 text-xl font-bold text-navy-900">Payment did not go through</h2>
+            <p className="mt-1 text-sm text-navy-900">
               Nothing was charged for the {p.planName} plan ({amount}). You can try again.
             </p>
             <div className="mt-6 space-y-2">
@@ -142,3 +142,4 @@ export function PaymentResult() {
     />
   );
 }
+

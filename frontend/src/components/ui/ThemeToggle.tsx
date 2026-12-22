@@ -28,7 +28,7 @@ export function ThemeToggle() {
   const setTheme = useUi((s) => s.setTheme);
 
   return (
-    <div className="flex items-center gap-1 rounded-lg border border-slate-100 bg-white p-0.5 dark:border-slate-700 dark:bg-slate-800">
+    <div className="flex items-center gap-1 rounded-lg border border-gold-500 bg-white p-0.5 border-gold-500 bg-navy-900">
       {MODES.map(({ mode, label, icon }) => (
         <button
           key={mode}
@@ -36,8 +36,8 @@ export function ThemeToggle() {
           onClick={() => setTheme(mode)}
           className={`rounded-md p-1 transition-colors ${
             theme === mode
-              ? "bg-slate-100 text-brand-600 dark:bg-slate-600 dark:text-white"
-              : "text-slate-400 hover:text-slate-600 dark:text-slate-500 dark:hover:text-slate-300"
+              ? "bg-white text-gold-500 bg-navy-900 text-white"
+              : "text-navy-900 hover:text-navy-900 text-navy-900 hover:text-navy-900"
           }`}
           title={`Theme: ${label}`}
           aria-label={`Theme: ${label}`}
@@ -48,3 +48,4 @@ export function ThemeToggle() {
     </div>
   );
 }
+

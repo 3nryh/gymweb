@@ -120,7 +120,7 @@ export function LogWorkoutForm({ presetExerciseId }: Props) {
             error={errors.weight}
           />
         </div>
-        <p className="text-xs text-slate-500">Enter 0 weight for bodyweight exercises like push-ups.</p>
+        <p className="text-xs text-navy-900">Enter 0 weight for bodyweight exercises like push-ups.</p>
 
         <Button type="submit" loading={log.isPending} className="w-full">
           Log workout
@@ -129,3 +129,4 @@ export function LogWorkoutForm({ presetExerciseId }: Props) {
     </Card>
   );
 }
+

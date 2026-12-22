@@ -11,12 +11,12 @@ type Props = {
 
 export function Card({ title, description, actions, className, children }: Props) {
   return (
-    <section className={cn("rounded-xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-600 dark:bg-slate-800", className)}>
+    <section className={cn("rounded-xl border border-gold-500 bg-white p-5 shadow-sm", className)}>
       {(title || actions) && (
         <header className="mb-4 flex items-start justify-between gap-4">
           <div>
-            {title && <h2 className="text-base font-semibold text-slate-900 dark:text-white">{title}</h2>}
-            {description && <p className="mt-0.5 text-sm text-slate-500 dark:text-slate-400">{description}</p>}
+            {title && <h2 className="text-base font-semibold text-navy-900">{title}</h2>}
+            {description && <p className="mt-0.5 text-sm text-navy-900">{description}</p>}
           </div>
           {actions}
         </header>

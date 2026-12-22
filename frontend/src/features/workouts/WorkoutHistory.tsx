@@ -29,7 +29,7 @@ export function WorkoutHistory() {
 
   if (history.isLoading) {
     return (
-      <div className="flex justify-center py-10 text-slate-500">
+      <div className="flex justify-center py-10 text-navy-900">
         <Spinner />
       </div>
     );
@@ -59,18 +59,18 @@ export function WorkoutHistory() {
 
   return (
     <div className="space-y-3">
-      <ul className="divide-y divide-slate-100 rounded-xl border border-slate-200 bg-white">
+      <ul className="divide-y divide-gold-500 rounded-xl border border-gold-500 bg-white">
         {rows.map((w) => (
           <li key={w.id} className="flex items-center justify-between gap-3 px-4 py-3 text-sm">
             <div>
-              <p className="font-medium text-slate-900">{w.exerciseName}</p>
-              <p className="text-slate-600">
+              <p className="font-medium text-navy-900">{w.exerciseName}</p>
+              <p className="text-navy-900">
                 {w.sets} × {w.reps}
                 {w.weightKg > 0 ? ` @ ${formatKg(w.weightKg)}` : " (bodyweight)"}
               </p>
             </div>
             <div className="flex items-center gap-3">
-              <span className="text-xs text-slate-500">{formatDayKey(w.loggedOn)}</span>
+              <span className="text-xs text-navy-900">{formatDayKey(w.loggedOn)}</span>
               <Button size="sm" variant="ghost" onClick={() => setToDelete(w)}>
                 Remove
               </Button>
@@ -100,3 +100,4 @@ export function WorkoutHistory() {
     </div>
   );
 }
+

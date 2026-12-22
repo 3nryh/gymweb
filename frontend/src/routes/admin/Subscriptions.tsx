@@ -63,8 +63,8 @@ export function AdminSubscriptions() {
   return (
     <div className="space-y-5">
       <div>
-        <h2 className="text-2xl font-bold tracking-tight text-slate-900">Subscriptions</h2>
-        <p className="text-slate-600">Every membership, newest first. Extend as a goodwill gesture or cancel.</p>
+        <h2 className="text-2xl font-bold tracking-tight text-navy-900">Subscriptions</h2>
+        <p className="text-navy-900">Every membership, newest first. Extend as a goodwill gesture or cancel.</p>
       </div>
 
       <div className="max-w-xs">
@@ -86,7 +86,7 @@ export function AdminSubscriptions() {
       </div>
 
       {subs.isLoading ? (
-        <div className="flex justify-center py-12 text-slate-500">
+        <div className="flex justify-center py-12 text-navy-900">
           <Spinner />
         </div>
       ) : subs.isError ? (
@@ -117,14 +117,14 @@ export function AdminSubscriptions() {
                 return (
                   <Tr key={s.id}>
                     <Td>
-                      <p className="font-medium text-slate-900">{s.userName}</p>
-                      <p className="text-xs text-slate-500">{s.userEmail}</p>
+                      <p className="font-medium text-navy-900">{s.userName}</p>
+                      <p className="text-xs text-navy-900">{s.userEmail}</p>
                     </Td>
                     <Td>{s.planName}</Td>
                     <Td>
                       <StatusBadge status={s.status} />
                       {s.cancelAtPeriodEnd && s.status === "active" && (
-                        <span className="ml-1 text-xs text-slate-500">ending</span>
+                        <span className="ml-1 text-xs text-navy-900">ending</span>
                       )}
                     </Td>
                     <Td className="whitespace-nowrap">
@@ -215,3 +215,4 @@ export function AdminSubscriptions() {
     </div>
   );
 }
+

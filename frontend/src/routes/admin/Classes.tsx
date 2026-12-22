@@ -16,8 +16,8 @@ export function AdminClasses() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h2 className="text-2xl font-bold tracking-tight text-slate-900">Classes</h2>
-          <p className="text-slate-600">
+          <h2 className="text-2xl font-bold tracking-tight text-navy-900">Classes</h2>
+          <p className="text-navy-900">
             The kinds of class you offer. Add dates on the Sessions page.
           </p>
         </div>
@@ -25,7 +25,7 @@ export function AdminClasses() {
       </div>
 
       {classes.isLoading ? (
-        <div className="flex justify-center py-12 text-slate-500">
+        <div className="flex justify-center py-12 text-navy-900">
           <Spinner />
         </div>
       ) : classes.isError || !classes.data ? (
@@ -57,13 +57,13 @@ export function AdminClasses() {
             {classes.data.map((c) => (
               <Tr key={c.id}>
                 <Td>
-                  <p className="font-medium text-slate-900">{c.name}</p>
+                  <p className="font-medium text-navy-900">{c.name}</p>
                   {!c.active && <Badge tone="warning">Hidden from members</Badge>}
                 </Td>
-                <Td>{c.trainerName ?? <span className="text-slate-400">None</span>}</Td>
+                <Td>{c.trainerName ?? <span className="text-navy-900">None</span>}</Td>
                 <Td className="capitalize">{c.difficulty}</Td>
                 <Td className="max-w-56">
-                  <span className="text-xs text-slate-600">
+                  <span className="text-xs text-navy-900">
                     {c.muscleGroups.map(muscleLabel).join(", ") || "-"}
                   </span>
                 </Td>
@@ -84,3 +84,4 @@ export function AdminClasses() {
     </div>
   );
 }
+

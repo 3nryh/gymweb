@@ -122,7 +122,7 @@ export function Landing() {
           <h1 className="mt-6 text-4xl font-extrabold tracking-tight text-navy-900 sm:text-6xl">
             Train smarter. Book faster. Get stronger.
           </h1>
-          <p className="mt-6 max-w-2xl mx-auto text-lg text-slate-600">
+          <p className="mt-6 max-w-2xl mx-auto text-lg text-navy-900">
             Your membership, class bookings and workout history in one place. Built for the way you actually train.
           </p>
           <div className="mt-10 flex flex-wrap justify-center gap-4">
@@ -141,7 +141,7 @@ export function Landing() {
         <div className="mx-auto max-w-6xl">
           <div className="text-center mb-12">
             <h2 className="text-3xl font-bold tracking-tight text-navy-900">What we offer</h2>
-            <p className="mt-4 text-slate-600">Everything you need to train consistently and see results.</p>
+            <p className="mt-4 text-navy-900">Everything you need to train consistently and see results.</p>
           </div>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {WHAT_WE_OFFER.map((item, i) => (
@@ -149,7 +149,7 @@ export function Landing() {
                 <div className="rounded-xl border border-gold-500/20 bg-white p-6 shadow-sm">
                   <div className="text-3xl mb-3">{i % 2 === 0 ? "💪" : "🏋️"}</div>
                   <h3 className="text-lg font-bold text-navy-900">{item.title}</h3>
-                  <p className="mt-3 text-slate-600">{item.text}</p>
+                  <p className="mt-3 text-navy-900">{item.text}</p>
                 </div>
               </div>
             ))}
@@ -162,7 +162,7 @@ export function Landing() {
         <div className="mx-auto max-w-5xl">
           <div className="rounded-3xl bg-navy-900 p-10 md:p-16 text-white text-center">
             <h2 className="text-3xl font-bold tracking-tight mb-4">Our mission</h2>
-            <p className="text-xl slate-300/90 max-w-xl mx-auto leading-relaxed">
+            <p className="text-xl text-navy-900 max-w-xl mx-auto leading-relaxed">
               HBstudio exists to make fitness simple, consistent and rewarding. We believe anyone can
               build strength — you just need the right plan, a place to train, and a way to see your
               progress. That's what we built.
@@ -176,26 +176,26 @@ export function Landing() {
         <div className="mx-auto max-w-6xl">
           <div className="text-center mb-12">
             <h2 className="text-3xl font-bold tracking-tight text-navy-900">Word from the team</h2>
-            <p className="mt-4 text-slate-600">Meet the people behind HBstudio.</p>
+            <p className="mt-4 text-navy-900">Meet the people behind HBstudio.</p>
           </div>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-              <div className="h-12 w-12 rounded-full bg-brand-100 flex items-center justify-center text-brand-700 font-bold text-lg mb-4">HB</div>
+            <div className="rounded-2xl border border-gold-500 bg-white p-6 shadow-sm">
+              <div className="h-12 w-12 rounded-full bg-white flex items-center justify-center text-gold-500 font-bold text-lg mb-4">HB</div>
               <h3 className="text-lg font-bold text-navy-900">Henry Smart</h3>
-              <p className="text-sm text-slate-500 mb-3">Founder & CEO</p>
-              <p className="text-slate-600">"I built HBstudio because I was tired of complicated gym apps. Training should be simple, visible and motivating."</p>
+              <p className="text-sm text-navy-900 mb-3">Founder & CEO</p>
+              <p className="text-navy-900">"I built HBstudio because I was tired of complicated gym apps. Training should be simple, visible and motivating."</p>
             </div>
-            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-              <div className="h-12 w-12 rounded-full bg-brand-100 flex items-center justify-center text-brand-700 font-bold text-lg mb-4">HB</div>
+            <div className="rounded-2xl border border-gold-500 bg-white p-6 shadow-sm">
+              <div className="h-12 w-12 rounded-full bg-white flex items-center justify-center text-gold-500 font-bold text-lg mb-4">HB</div>
               <h3 className="text-lg font-bold text-navy-900">Tolu Okafor</h3>
-              <p className="text-sm text-slate-500 mb-3">Head Trainer</p>
-              <p className="text-slate-600">"Good form beats heavy weight every time. Our trainers make sure you move well before you move heavy."</p>
+              <p className="text-sm text-navy-900 mb-3">Head Trainer</p>
+              <p className="text-navy-900">"Good form beats heavy weight every time. Our trainers make sure you move well before you move heavy."</p>
             </div>
-            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-              <div className="h-12 w-12 rounded-full bg-brand-100 flex items-center justify-center text-brand-700 font-bold text-lg mb-4">HB</div>
+            <div className="rounded-2xl border border-gold-500 bg-white p-6 shadow-sm">
+              <div className="h-12 w-12 rounded-full bg-white flex items-center justify-center text-gold-500 font-bold text-lg mb-4">HB</div>
               <h3 className="text-lg font-bold text-navy-900">Chinwe Nwachukwu</h3>
-              <p className="text-sm text-slate-500 mb-3">Trainer</p>
-              <p className="text-slate-600">"Consistency beats intensity. Show up, check in, and the results will follow."</p>
+              <p className="text-sm text-navy-900 mb-3">Trainer</p>
+              <p className="text-navy-900">"Consistency beats intensity. Show up, check in, and the results will follow."</p>
             </div>
           </div>
         </div>
@@ -206,7 +206,7 @@ export function Landing() {
         <div className="mx-auto max-w-5xl">
           <div className="text-center mb-12">
             <h2 className="text-3xl font-bold tracking-tight text-navy-900">How your body grows</h2>
-            <p className="mt-4 text-slate-600">A quick guide to training each part of your body.</p>
+            <p className="mt-4 text-navy-900">A quick guide to training each part of your body.</p>
           </div>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {BODY_READINGS.map((reading) => (
@@ -223,11 +223,11 @@ export function Landing() {
         <div className="mx-auto max-w-5xl">
           <div className="text-center mb-12">
             <h2 className="text-3xl font-bold tracking-tight">What members say</h2>
-            <p className="mt-4 text-slate-300">Real results from real people.</p>
+            <p className="mt-4 text-navy-900">Real results from real people.</p>
           </div>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {TESTIMONIALS.map((t) => (
-              <div key={t.name} className="rounded-2xl border border-slate-700 bg-white/5 p-6 shadow-sm">
+              <div key={t.name} className="rounded-2xl border border-gold-500 bg-white/5 p-6 shadow-sm">
                 <div className="flex gap-1 text-gold-500 mb-3">
                   {[1, 2, 3, 4, 5].map((star) => (
                     <span key={star} className="text-sm">
@@ -235,10 +235,10 @@ export function Landing() {
                     </span>
                   ))}
                 </div>
-                <p className="text-slate-300 italic mb-4">"{t.text}"</p>
+                <p className="text-navy-900 italic mb-4">"{t.text}"</p>
                 <div>
                   <p className="font-bold">{t.name}</p>
-                  <p className="text-sm text-slate-400">{t.role}</p>
+                  <p className="text-sm text-navy-900">{t.role}</p>
                 </div>
               </div>
             ))}
@@ -251,11 +251,11 @@ export function Landing() {
         <div className="mx-auto max-w-3xl">
           <div className="text-center mb-12">
             <h2 className="text-3xl font-bold tracking-tight text-navy-900">Frequently asked questions</h2>
-            <p className="mt-4 text-slate-600">Everything you want to know about HBstudio.</p>
+            <p className="mt-4 text-navy-900">Everything you want to know about HBstudio.</p>
           </div>
           <div className="space-y-3">
             {FAQS.map((faq, i) => (
-              <div key={i} className={openFaq.has(i) ? "border-gold-500/30" : "border-slate-200 rounded-xl border bg-white p-5 shadow-sm"}>
+              <div key={i} className={openFaq.has(i) ? "border-gold-500/30" : "border-gold-500 rounded-xl border bg-white p-5 shadow-sm"}>
                 <button
                   onClick={() => toggleFaq(i)}
                   className="flex w-full items-center justify-between text-left"
@@ -265,7 +265,7 @@ export function Landing() {
                   <span className="text-gold-600">{openFaq.has(i) ? "−" : "+"}</span>
                 </button>
                 {openFaq.has(i) && (
-                  <div className="mt-4 pt-4 border-t border-slate-100 text-slate-600 text-sm leading-relaxed">
+                  <div className="mt-4 pt-4 border-t border-gold-500 text-navy-900 text-sm leading-relaxed">
                     {faq.a}
                   </div>
                 )}
@@ -280,23 +280,23 @@ export function Landing() {
         <div className="mx-auto max-w-5xl">
           <div className="text-center mb-12">
             <h2 className="text-3xl font-bold tracking-tight text-navy-900">Simple pricing</h2>
-            <p className="mt-4 text-slate-600">Pick a plan and change it any time.</p>
+            <p className="mt-4 text-navy-900">Pick a plan and change it any time.</p>
           </div>
           <div className="grid gap-6 sm:grid-cols-3">
             {(plans.data ?? []).map((plan) => (
-              <div key={plan.id} className="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm flex flex-col">
+              <div key={plan.id} className="rounded-2xl border border-gold-500 bg-white p-8 shadow-sm flex flex-col">
                 <h3 className="text-lg font-bold text-navy-900">{plan.name}</h3>
                 <p className="mt-2">
                   <span className="text-3xl font-extrabold text-navy-900">{formatMoney(plan.priceMinor, plan.currency)}</span>
-                  <span className="text-sm text-slate-500 ml-1"> / {plan.intervalDays} days</span>
+                  <span className="text-sm text-navy-900 ml-1"> / {plan.intervalDays} days</span>
                 </p>
-                <p className="mt-4 text-sm text-slate-600">
+                <p className="mt-4 text-sm text-navy-900">
                   {plan.classLimitPerMonth === null ? "Unlimited classes" : `${plan.classLimitPerMonth} classes per month`}
                 </p>
-                {plan.description && <p className="mt-2 text-sm text-slate-500">{plan.description}</p>}
+                {plan.description && <p className="mt-2 text-sm text-navy-900">{plan.description}</p>}
                 <Link
                   to="/register"
-                  className="mt-auto inline-flex items-center justify-center rounded-lg border border-brand-600 bg-brand-600 px-6 py-3 text-base font-semibold text-white hover:bg-brand-700 transition-colors"
+                  className="mt-auto inline-flex items-center justify-center rounded-lg border border-gold-500 bg-gold-500 px-6 py-3 text-base font-semibold text-white hover:bg-gold-600 transition-colors"
                 >
                   Choose {plan.name}
                 </Link>
@@ -311,9 +311,9 @@ export function Landing() {
         <div className="mx-auto max-w-2xl">
           <div className="text-center mb-12">
             <h2 className="text-3xl font-bold tracking-tight">Get in touch</h2>
-            <p className="mt-4 text-slate-300">Have a question? We'd love to hear from you.</p>
+            <p className="mt-4 text-navy-900">Have a question? We'd love to hear from you.</p>
           </div>
-          <form className="space-y-4 rounded-2xl border border-slate-700 bg-white/5 p-8" onSubmit={(e) => e.preventDefault()}>
+          <form className="space-y-4 rounded-2xl border border-gold-500 bg-white/5 p-8" onSubmit={(e) => e.preventDefault()}>
             <Input label="Full name" placeholder="Your name" />
             <Input label="Email" type="email" placeholder="you@example.com" />
             <Input label="Message" placeholder="How can we help you?" />
@@ -325,26 +325,26 @@ export function Landing() {
       </section>
 
       {/* Footer */}
-      <footer className="py-12 px-4 border-t border-slate-200 bg-white">
+      <footer className="py-12 px-4 border-t border-gold-500 bg-white">
         <div className="mx-auto max-w-6xl">
           <div className="flex flex-col md:flex-row justify-between items-center gap-6">
             <div className="flex items-center gap-2">
               <div className="h-8 w-8 rounded-full bg-navy-900 flex items-center justify-center text-white font-bold text-lg">HB</div>
               <span className="font-bold text-navy-900 text-lg">HBstudio</span>
             </div>
-            <nav className="flex gap-6 text-sm text-slate-600">
-              <Link to="/" className="hover:text-brand-600 transition-colors">Home</Link>
-              <Link to="/plans" className="hover:text-brand-600 transition-colors">Plans</Link>
-              <Link to="/contact" className="hover:text-brand-600 transition-colors">Contact</Link>
-              <Link to="/login" className="hover:text-brand-600 transition-colors">Sign in</Link>
+            <nav className="flex gap-6 text-sm text-navy-900">
+              <Link to="/" className="hover:text-gold-500 transition-colors">Home</Link>
+              <Link to="/plans" className="hover:text-gold-500 transition-colors">Plans</Link>
+              <Link to="/contact" className="hover:text-gold-500 transition-colors">Contact</Link>
+              <Link to="/login" className="hover:text-gold-500 transition-colors">Sign in</Link>
             </nav>
-            <div className="flex gap-4 text-slate-400 text-sm">
+            <div className="flex gap-4 text-navy-900 text-sm">
               <a href="#" className="hover:text-navy-900 transition-colors" aria-label="Instagram">📷</a>
               <a href="#" className="hover:text-navy-900 transition-colors" aria-label="Twitter">𝕏</a>
               <a href="#" className="hover:text-navy-900 transition-colors" aria-label="WhatsApp">💬</a>
             </div>
           </div>
-          <p className="mt-8 text-center text-xs text-slate-500">
+          <p className="mt-8 text-center text-xs text-navy-900">
             &copy; {new Date().getFullYear()} HBstudio. Built for consistent training.
           </p>
         </div>
@@ -352,3 +352,6 @@ export function Landing() {
     </div>
   );
 }
+
+
+

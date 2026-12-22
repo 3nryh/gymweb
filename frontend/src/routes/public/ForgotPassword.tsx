@@ -42,7 +42,7 @@ export function ForgotPassword() {
   }
 
   const footer = (
-    <Link to="/login" className="font-semibold text-brand-700 hover:underline">
+    <Link to="/login" className="font-semibold text-gold-500 hover:underline">
       Back to sign in
     </Link>
   );
@@ -54,7 +54,7 @@ export function ForgotPassword() {
         subtitle="If an account exists for that email, we have sent a link to reset your password."
         footer={footer}
       >
-        <p className="text-sm text-slate-600">The link works for a limited time.</p>
+        <p className="text-sm text-navy-900">The link works for a limited time.</p>
       </AuthCard>
     );
   }
@@ -81,3 +81,4 @@ export function ForgotPassword() {
     </AuthCard>
   );
 }
+

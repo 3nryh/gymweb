@@ -73,12 +73,12 @@ export function Guide() {
     <div className="space-y-6">
       <div>
         <h2 className="text-2xl font-bold tracking-tight text-navy-900">Guide</h2>
-        <p className="text-slate-600">Everything you need to know to get the most out of HBstudio.</p>
+        <p className="text-navy-900">Everything you need to know to get the most out of HBstudio.</p>
       </div>
 
       {GUIDE_SECTIONS.map((section) => (
         <Card key={section.title} title={section.title}>
-          <ol className="list-decimal space-y-2 pl-5 text-sm text-slate-700">
+          <ol className="list-decimal space-y-2 pl-5 text-sm text-navy-900">
             {section.steps.map((step) => (
               <li key={step}>{step}</li>
             ))}
@@ -87,9 +87,9 @@ export function Guide() {
       ))}
 
       <Card title="Still need help?" description="Email us and we will get back to you.">
-        <p className="text-sm text-slate-700">
+        <p className="text-sm text-navy-900">
           Reach out at{" "}
-          <a href="mailto:henrysmart7878@gmail.com" className="font-medium text-brand-700 hover:underline">
+          <a href="mailto:henrysmart7878@gmail.com" className="font-medium text-gold-500 hover:underline">
             henrysmart7878@gmail.com
           </a>{" "}
           or use the Contact page.
@@ -111,3 +111,4 @@ export function Guide() {
     </div>
   );
 }
+

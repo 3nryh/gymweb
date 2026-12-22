@@ -17,7 +17,7 @@ export function AdminMessages() {
   const update = useUpdateMessage();
   const [busyId, setBusyId] = useState<string | null>(null);
 
-  async function setMessageStatus(id: string, next: "new" | "read" | "resolved") {
+  async function setMessageStatus(id: string, next: "new" | "read") {
     setBusyId(id);
     try {
       await update.mutateAsync({ id, status: next });
@@ -34,8 +34,8 @@ export function AdminMessages() {
   return (
     <div className="space-y-5">
       <div>
-        <h2 className="text-2xl font-bold tracking-tight text-slate-900">Messages</h2>
-        <p className="text-slate-600">Messages sent from the contact page. Reply by email, then mark them resolved.</p>
+        <h2 className="text-2xl font-bold tracking-tight text-navy-900">Messages</h2>
+        <p className="text-navy-900">Messages sent from the contact page. Reply by email, then mark them read.</p>
       </div>
 
       <div className="max-w-xs">
@@ -50,12 +50,11 @@ export function AdminMessages() {
           <option value="">All</option>
           <option value="new">New</option>
           <option value="read">Read</option>
-          <option value="resolved">Resolved</option>
         </Select>
       </div>
 
       {messages.isLoading ? (
-        <div className="flex justify-center py-12 text-slate-500">
+        <div className="flex justify-center py-12 text-navy-900">
           <Spinner />
         </div>
       ) : messages.isError ? (
@@ -70,21 +69,21 @@ export function AdminMessages() {
         <>
           <ul className="space-y-3">
             {rows.map((m) => (
-              <li key={m.id} className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+              <li key={m.id} className="rounded-xl border border-gold-500 bg-white p-4 shadow-sm">
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <div>
-                    <p className="font-semibold text-slate-900">{m.name}</p>
-                    <a href={`mailto:${m.email}`} className="text-sm text-brand-700 hover:underline">
+                    <p className="font-semibold text-navy-900">{m.name}</p>
+                    <a href={`mailto:${m.email}`} className="text-sm text-gold-500 hover:underline">
                       {m.email}
                     </a>
                   </div>
-                  <div className="flex items-center gap-2 text-sm text-slate-500">
+                  <div className="flex items-center gap-2 text-sm text-navy-900">
                     {formatDateTime(m.createdAt)}
                     <StatusBadge status={m.status} />
                   </div>
                 </div>
 
-                <p className="mt-3 whitespace-pre-wrap text-sm text-slate-700">{m.message}</p>
+                <p className="mt-3 whitespace-pre-wrap text-sm text-navy-900">{m.message}</p>
 
                 <div className="mt-4 flex flex-wrap gap-2">
                   {m.status !== "read" && (
@@ -117,3 +116,4 @@ export function AdminMessages() {
     </div>
   );
 }
+

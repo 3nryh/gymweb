@@ -37,14 +37,14 @@ export function AppShell({ title, nav, children }: Props) {
     <div className="min-h-screen md:flex">
       {sidebarOpen && (
         <div
-          className="fixed inset-0 z-30 bg-slate-900/40 md:hidden"
+          className="fixed inset-0 z-30 bg-navy-900/40 md:hidden"
           onClick={() => setSidebar(false)}
         />
       )}
 
       <aside
         className={cn(
-          "fixed inset-y-0 left-0 z-40 w-64 shrink-0 bg-navy-900 text-slate-100 transition-transform print:hidden",
+          "fixed inset-y-0 left-0 z-40 w-64 shrink-0 bg-navy-900 text-white transition-transform print:hidden",
           "md:static md:translate-x-0",
           sidebarOpen ? "translate-x-0" : "-translate-x-full",
         )}
@@ -60,8 +60,8 @@ export function AppShell({ title, nav, children }: Props) {
               to={item.to}
               activeOptions={{ exact: item.exact }}
               onClick={() => setSidebar(false)}
-              className="block rounded-lg px-3 py-2 text-sm font-medium text-slate-300 hover:bg-slate-800"
-              activeProps={{ className: "bg-slate-800 text-white" }}
+              className="block rounded-lg px-3 py-2 text-sm font-medium text-navy-900 hover:bg-navy-900"
+              activeProps={{ className: "bg-navy-900 text-white" }}
             >
               {item.label}
             </Link>
@@ -70,33 +70,33 @@ export function AppShell({ title, nav, children }: Props) {
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="flex items-center gap-3 border-b border-slate-200 bg-white px-4 py-3 print:hidden">
+        <header className="flex items-center gap-3 border-b border-gold-500 bg-white px-4 py-3 print:hidden">
           <button
             type="button"
             onClick={toggleSidebar}
-            className="rounded-lg p-2 text-slate-700 hover:bg-slate-100 md:hidden"
+            className="rounded-lg p-2 text-navy-900 hover:bg-white md:hidden"
             aria-label="Open menu"
           >
             ☰
           </button>
-          <h1 className="flex-1 text-lg font-semibold text-slate-900">{title}</h1>
+          <h1 className="flex-1 text-lg font-semibold text-navy-900">{title}</h1>
           {me && (
             <div className="flex items-center gap-3">
               <Link
                 to="/app/notifications"
-                className="relative rounded-lg p-2 text-lg text-slate-700 hover:bg-slate-100"
+                className="relative rounded-lg p-2 text-lg text-navy-900 hover:bg-white"
                 aria-label={unread > 0 ? `${unread} unread notifications` : "Notifications"}
               >
                 <span aria-hidden="true">🔔</span>
                 {unread > 0 && (
-                  <span className="absolute -right-0.5 -top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-brand-600 px-1 text-xs font-bold text-white">
+                  <span className="absolute -right-0.5 -top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-gold-500 px-1 text-xs font-bold text-white">
                     {unread > 9 ? "9+" : unread}
                   </span>
                 )}
               </Link>
               <div className="hidden text-right sm:block">
-                <p className="text-sm font-medium text-slate-900">{me.name}</p>
-                <p className="text-xs text-slate-500">{me.email}</p>
+                <p className="text-sm font-medium text-navy-900">{me.name}</p>
+                <p className="text-xs text-navy-900">{me.email}</p>
               </div>
               <span className="hidden sm:inline-flex">
                 <Badge tone={me.role === "admin" ? "info" : "neutral"}>{me.role}</Badge>
@@ -115,3 +115,5 @@ export function AppShell({ title, nav, children }: Props) {
     </div>
   );
 }
+
+
