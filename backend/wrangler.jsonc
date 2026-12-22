@@ -4,6 +4,9 @@
   "main": "src/index.ts",
   "compatibility_date": "2026-12-19",
   "compatibility_flags": ["nodejs_compat"],
+  "triggers": {
+    "crons": ["0 4 * * *"]
+  },
   "vars": {
     "NODE_ENV": "production",
     "BETTER_AUTH_URL": "https://gymweb-api.henrysmart7878.workers.dev",
