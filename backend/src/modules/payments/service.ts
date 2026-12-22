@@ -201,98 +201,101 @@ export async function applyPaymentResult(
   reference: string,
   result: ProviderResult,
 ): Promise<PaymentRow | null> {
-  // No transaction: neon-http (Workers) does not support db.transaction(). Each statement below
-  // is independent; the read-modify-write is safe enough because the webhook and the verify
-  // endpoint serialize on the payment reference in practice.
-  const [existing] = await db
-    .select()
-    .from(payments)
-    .where(eq(payments.providerReference, reference))
-    .limit(1);
+  let changed = false;
 
-  if (!existing) return null;
-  if (existing.status !== "pending") return existing; // already handled
-  if (result.status === "pending") return existing; // nothing final to record
-
-  let outcome: "succeeded" | "failed" = result.status;
-
-  if (outcome === "succeeded") {
-    const underpaid =
-      result.amountMinor !== undefined && result.amountMinor < existing.amountMinor;
-    const wrongCurrency = result.currency !== undefined && result.currency !== existing.currency;
-    if (underpaid || wrongCurrency) {
-      logger.error("Payment amount or currency mismatch, marking as failed", {
-        reference,
-        expected: { amountMinor: existing.amountMinor, currency: existing.currency },
-        received: { amountMinor: result.amountMinor, currency: result.currency },
-      });
-      outcome = "failed";
-    }
-  }
-
-  const now = new Date();
-  const [updated] = await db
-    .update(payments)
-    .set({ status: outcome, updatedAt: now })
-    .where(eq(payments.id, existing.id))
-    .returning();
-  if (!updated) return existing;
-
-  const [sub] = await db
-    .select()
-    .from(subscriptions)
-    .where(eq(subscriptions.id, existing.subscriptionId))
-    .limit(1);
-  if (!sub) return updated;
-
-  if (outcome === "succeeded") {
-    const [plan] = await db
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- db.transaction callback param typed any because db is `any` (neon-http has no transactions)
+  const payment = await db.transaction(async (tx: any) => {
+    const [existing] = await tx
       .select()
-      .from(membershipPlans)
-      .where(eq(membershipPlans.id, sub.planId))
-      .limit(1);
-    if (!plan) throw new Error(`Plan ${sub.planId} missing for subscription ${sub.id}`);
+      .from(payments)
+      .where(eq(payments.providerReference, reference))
+      .for("update");
 
-    // Paying while still active extends from the current end date instead of wasting days.
-    const start =
-      sub.status === "active" && sub.currentPeriodEnd && sub.currentPeriodEnd > now
-        ? sub.currentPeriodEnd
-        : now;
+    if (!existing) return null;
+    if (existing.status !== "pending") return existing; // already handled
+    if (result.status === "pending") return existing; // nothing final to record
 
-    await db
-      .update(subscriptions)
-      .set({
-        status: "active",
-        currentPeriodStart: start,
-        currentPeriodEnd: addDays(start, plan.intervalDays),
-        cancelAtPeriodEnd: false,
-        updatedAt: now,
-      })
-      .where(eq(subscriptions.id, sub.id));
+    let outcome: "succeeded" | "failed" = result.status;
 
-    // A plan change replaces the old subscription (no proration).
-    await db
-      .update(subscriptions)
-      .set({ status: "canceled", cancelAtPeriodEnd: false, updatedAt: now })
-      .where(
-        and(
-          eq(subscriptions.userId, sub.userId),
-          ne(subscriptions.id, sub.id),
-          inArray(subscriptions.status, ["active", "past_due"]),
-        ),
-      );
-  } else if (sub.status === "active") {
-    // A failed renewal payment on a live membership
-    await db
-      .update(subscriptions)
-      .set({ status: "past_due", updatedAt: now })
-      .where(eq(subscriptions.id, sub.id));
-  }
+    if (outcome === "succeeded") {
+      const underpaid =
+        result.amountMinor !== undefined && result.amountMinor < existing.amountMinor;
+      const wrongCurrency = result.currency !== undefined && result.currency !== existing.currency;
+      if (underpaid || wrongCurrency) {
+        logger.error("Payment amount or currency mismatch, marking as failed", {
+          reference,
+          expected: { amountMinor: existing.amountMinor, currency: existing.currency },
+          received: { amountMinor: result.amountMinor, currency: result.currency },
+        });
+        outcome = "failed";
+      }
+    }
+
+    const now = new Date();
+    const [updated] = await tx
+      .update(payments)
+      .set({ status: outcome, updatedAt: now })
+      .where(eq(payments.id, existing.id))
+      .returning();
+    changed = true;
+
+    const [sub] = await tx
+      .select()
+      .from(subscriptions)
+      .where(eq(subscriptions.id, existing.subscriptionId))
+      .for("update");
+    if (!sub) return updated ?? existing;
+
+    if (outcome === "succeeded") {
+      const [plan] = await tx
+        .select()
+        .from(membershipPlans)
+        .where(eq(membershipPlans.id, sub.planId));
+      if (!plan) throw new Error(`Plan ${sub.planId} missing for subscription ${sub.id}`);
+
+      // Paying while still active extends from the current end date instead of wasting days.
+      const start =
+        sub.status === "active" && sub.currentPeriodEnd && sub.currentPeriodEnd > now
+          ? sub.currentPeriodEnd
+          : now;
+
+      await tx
+        .update(subscriptions)
+        .set({
+          status: "active",
+          currentPeriodStart: start,
+          currentPeriodEnd: addDays(start, plan.intervalDays),
+          cancelAtPeriodEnd: false,
+          updatedAt: now,
+        })
+        .where(eq(subscriptions.id, sub.id));
+
+      // A plan change replaces the old subscription (no proration).
+      await tx
+        .update(subscriptions)
+        .set({ status: "canceled", cancelAtPeriodEnd: false, updatedAt: now })
+        .where(
+          and(
+            eq(subscriptions.userId, sub.userId),
+            ne(subscriptions.id, sub.id),
+            inArray(subscriptions.status, ["active", "past_due"]),
+          ),
+        );
+    } else if (sub.status === "active") {
+      // A failed renewal payment on a live membership
+      await tx
+        .update(subscriptions)
+        .set({ status: "past_due", updatedAt: now })
+        .where(eq(subscriptions.id, sub.id));
+    }
+
+    return updated ?? existing;
+  });
 
   // After the database work is committed: tell the member (does not block or fail the payment)
-  void notifyPaymentOutcome(updated);
+  if (payment && changed) void notifyPaymentOutcome(payment);
 
-  return updated;
+  return payment;
 }
 
 // ---------------------------------------------------------------------------

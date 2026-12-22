@@ -107,53 +107,55 @@ export const adminMembersRoutes = new Hono<AuthEnv>()
       throw new ForbiddenError("You cannot change your own role or status");
     }
 
-    // No transaction: neon-http (Workers) does not support db.transaction().
-    const [target] = await db.select().from(user).where(eq(user.id, id)).limit(1);
-    if (!target) throw new NotFoundError("Member not found");
+    const updated = await db.transaction(async (tx: any) => {
+      const [target] = await tx.select().from(user).where(eq(user.id, id)).limit(1);
+      if (!target) throw new NotFoundError("Member not found");
 
-    const changes: { status?: (typeof STATUSES)[number]; role?: (typeof ROLES)[number] } = {};
-    if (body.status && body.status !== target.status) changes.status = body.status;
-    if (body.role && body.role !== target.role) changes.role = body.role;
+      const changes: { status?: (typeof STATUSES)[number]; role?: (typeof ROLES)[number] } = {};
+      if (body.status && body.status !== target.status) changes.status = body.status;
+      if (body.role && body.role !== target.role) changes.role = body.role;
 
-    if (Object.keys(changes).length === 0) {
-      return c.json({ data: target });
-    }
+      if (Object.keys(changes).length === 0) return target;
 
-    const [updated] = await db
-      .update(user)
-      .set({ ...changes, updatedAt: new Date() })
-      .where(eq(user.id, id))
-      .returning();
-    if (!updated) throw new NotFoundError("Member not found");
+      const [row] = await tx
+        .update(user)
+        .set({ ...changes, updatedAt: new Date() })
+        .where(eq(user.id, id))
+        .returning();
+      if (!row) throw new NotFoundError("Member not found");
 
-    if (changes.status === "suspended") {
-      await db.delete(sessionTable).where(eq(sessionTable.userId, id));
-      await recordAudit(db, {
-        actorId: actor.id,
-        action: "member.suspend",
-        entity: "user",
-        entityId: id,
-        meta: { email: target.email },
-      });
-    }
-    if (changes.status === "active") {
-      await recordAudit(db, {
-        actorId: actor.id,
-        action: "member.reactivate",
-        entity: "user",
-        entityId: id,
-        meta: { email: target.email },
-      });
-    }
-    if (changes.role) {
-      await recordAudit(db, {
-        actorId: actor.id,
-        action: "member.role_change",
-        entity: "user",
-        entityId: id,
-        meta: { email: target.email, from: target.role, to: changes.role },
-      });
-    }
+      if (changes.status === "suspended") {
+        // Sign them out everywhere. They also cannot start a new session while suspended.
+        await tx.delete(sessionTable).where(eq(sessionTable.userId, id));
+        await recordAudit(tx, {
+          actorId: actor.id,
+          action: "member.suspend",
+          entity: "user",
+          entityId: id,
+          meta: { email: target.email },
+        });
+      }
+      if (changes.status === "active") {
+        await recordAudit(tx, {
+          actorId: actor.id,
+          action: "member.reactivate",
+          entity: "user",
+          entityId: id,
+          meta: { email: target.email },
+        });
+      }
+      if (changes.role) {
+        await recordAudit(tx, {
+          actorId: actor.id,
+          action: "member.role_change",
+          entity: "user",
+          entityId: id,
+          meta: { email: target.email, from: target.role, to: changes.role },
+        });
+      }
+      return row;
+    });
+
     return c.json({
       data: {
         id: updated.id,

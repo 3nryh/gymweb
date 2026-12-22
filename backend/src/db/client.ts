@@ -1,11 +1,15 @@
-/* eslint-disable @typescript-eslint/no-explicit-any -- db is conditionally pg Pool (tests) or neon-http (Workers); a union type breaks transaction callbacks */
-import { neon } from "@neondatabase/serverless";
-import { drizzle } from "drizzle-orm/neon-http";
+/* eslint-disable @typescript-eslint/no-explicit-any -- db is conditionally pg Pool (tests) or neon serverless Pool (Workers); a union type breaks transaction callbacks */
+import { Pool as NeonPool, neonConfig } from "@neondatabase/serverless";
+import { drizzle } from "drizzle-orm/neon-serverless";
 import { Pool } from "pg";
 import { drizzle as drizzlePg } from "drizzle-orm/node-postgres";
 import { env } from "../env";
 
-export const neonDb = drizzle(neon(env.DATABASE_URL));
+// WebSocket-backed Neon driver: supports db.transaction()/FOR UPDATE, unlike neon-http.
+// Works on Cloudflare Workers via outbound WebSockets.
+neonConfig.poolQueryViaFetch = false;
+const neonPool = new NeonPool({ connectionString: env.DATABASE_URL });
+export const neonDb = drizzle(neonPool);
 
 let pgPool: Pool | null = null;
 export const getPgPool = (): Pool => {
