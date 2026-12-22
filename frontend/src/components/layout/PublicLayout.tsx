@@ -32,14 +32,9 @@ export function PublicLayout() {
                 Open dashboard
               </Link>
             ) : (
-              <>
-                <Link to="/login" className={buttonStyles("ghost", "sm")}>
-                  Sign in
-                </Link>
-                <Link to="/register" className={buttonStyles("primary", "sm")}>
-                  Join now
-                </Link>
-              </>
+              <Link to="/login" className={buttonStyles("ghost", "sm")}>
+                Sign in
+              </Link>
             )}
             <button
               type="button"
@@ -66,9 +61,6 @@ export function PublicLayout() {
             </Link>
             <Link to="/login" className="block rounded-lg px-3 py-2 text-sm text-navy-900 hover:bg-white">
               Sign in
-            </Link>
-            <Link to="/register" className="block rounded-lg px-3 py-2 text-sm text-navy-900 hover:bg-white">
-              Join now
             </Link>
           </div>
         )}
