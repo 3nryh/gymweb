@@ -42,18 +42,18 @@ export function AppShell({ title, nav, children }: Props) {
         />
       )}
 
-        <aside
+      <aside
         className={cn(
           "fixed inset-y-0 left-0 z-40 w-64 shrink-0 bg-navy-900 text-white transition-transform print:hidden",
           "md:static md:translate-x-0",
           sidebarOpen ? "translate-x-0" : "-translate-x-full",
         )}
       >
-        <div className="px-5 py-5 flex items-center gap-2 text-lg font-bold tracking-tight">
+        <div className="px-5 py-5 flex items-center gap-2 text-lg font-bold tracking-tight border-b border-white/10 pb-6">
           <div className="h-8 w-8 rounded-full bg-gold-500 flex items-center justify-center text-navy-900 font-bold text-lg">HB</div>
           <span className="text-white">{APP_NAME}</span>
         </div>
-        <nav className="space-y-1 px-3">
+        <nav className="space-y-1 px-3 mb-6">
           {nav.map((item) => (
             <Link
               key={item.to}
@@ -67,6 +67,20 @@ export function AppShell({ title, nav, children }: Props) {
             </Link>
           ))}
         </nav>
+        {me && (
+          <div className="md:hidden px-3 pb-6 border-t border-white/10 mt-auto">
+            <div className="flex items-center gap-2 px-2 mb-3">
+              <span className="text-sm font-medium text-white">{me.name}</span>
+              <span className="text-xs text-gold-400">{me.email}</span>
+            </div>
+            <span className="inline-block px-2 py-0.5 rounded text-xs font-medium bg-white/10 text-gold-300 border border-gold-300/30">
+              {me.role}
+            </span>
+            <Button variant="secondary" size="sm" className="w-full mt-3 text-navy-900" onClick={onLogout}>
+              Sign out
+            </Button>
+          </div>
+        )}
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">
@@ -81,7 +95,7 @@ export function AppShell({ title, nav, children }: Props) {
           </button>
           <h1 className="flex-1 text-lg font-semibold text-navy-900">{title}</h1>
           {me && (
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-3 hidden sm:flex">
               <Link
                 to="/app/notifications"
                 className="relative rounded-lg p-2 text-lg text-navy-900 hover:bg-white"
@@ -115,5 +129,3 @@ export function AppShell({ title, nav, children }: Props) {
     </div>
   );
 }
-
-
