@@ -97,11 +97,6 @@ export function AdminMessages() {
                       Mark as read
                     </Button>
                   )}
-                  {m.status !== "resolved" && (
-                    <Button size="sm" loading={busyId === m.id} onClick={() => setMessageStatus(m.id, "resolved")}>
-                      Mark as resolved
-                    </Button>
-                  )}
                   {m.status !== "new" && (
                     <Button
                       size="sm"
