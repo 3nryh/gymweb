@@ -20,20 +20,39 @@ export function PublicLayout() {
             <span>{APP_NAME}</span>
           </Link>
 
-          <nav className="flex items-center gap-2 hidden md:flex">
+          {/* Desktop navigation: Plans, Contact, Sign in (no hamburger on desktop) */}
+          <nav className="hidden md:flex items-center gap-3">
+            <Link to="/plans" className={buttonStyles("ghost", "sm")}>
+              Plans
+            </Link>
+            <Link to="/contact" className={buttonStyles("ghost", "sm")}>
+              Contact
+            </Link>
+            {me ? (
+              <Link to={homeFor(me)} className={buttonStyles("primary", "sm")}>
+                Open dashboard
+              </Link>
+            ) : (
+              <Link to="/login" className={buttonStyles("primary", "sm")}>
+                Sign in
+              </Link>
+            )}
+          </nav>
+
+          {/* Mobile: Sign in (gold) + hamburger menu */}
+          <div className="flex items-center gap-2 md:hidden">
             <Link to="/login" className={buttonStyles("primary", "sm")}>
               Sign in
             </Link>
-          </nav>
-
-          <button
-            type="button"
-            onClick={() => setMenuOpen(!menuOpen)}
-            className="rounded-lg p-2 text-navy-900 hover:bg-white md:hidden"
-            aria-label="Open menu"
-          >
-            ☰
-          </button>
+            <button
+              type="button"
+              onClick={() => setMenuOpen(!menuOpen)}
+              className="rounded-lg p-2 text-navy-900 hover:bg-white"
+              aria-label="Open menu"
+            >
+              ☰
+            </button>
+          </div>
         </div>
 
         {/* Mobile hamburger dropdown */}
