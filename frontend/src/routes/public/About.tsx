@@ -6,18 +6,17 @@ export function About() {
   return (
     <div>
       {/* Hero - navy header with gold accent */}
-      <section className="relative overflow-hidden bg-navy-900 py-24 md:py-36 px-4">
+      <section className="relative overflow-hidden bg-navy-900 py-16 md:py-20 px-4">
         <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-          <div className="absolute -right-24 -top-24 h-[500px] w-[500px] rounded-full bg-gold-500/10 blur-[120px]" />
-          <div className="absolute -bottom-24 -left-24 h-[400px] w-[400px] rounded-full bg-white/5 blur-[100px]" />
+          <div className="absolute -right-16 -top-16 h-[400px] w-[400px] rounded-full bg-gold-500/10 blur-[80px]" />
+          <div className="absolute -bottom-16 -left-16 h-[300px] w-[300px] rounded-full bg-white/5 blur-[80px]" />
         </div>
 
         <div className="relative z-10 mx-auto max-w-4xl text-center">
-          <div className="h-8 w-8 rounded-full bg-gold-500 flex items-center justify-center text-navy-900 font-bold text-lg">HB</div>
-          <h1 className="mt-8 text-5xl font-extrabold tracking-tight text-white sm:text-7xl">
+          <h1 className="mt-4 text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
             About {APP_NAME}
           </h1>
-          <p className="mt-8 max-w-2xl mx-auto text-lg text-white/80 leading-relaxed">
+          <p className="mt-6 max-w-2xl mx-auto text-lg text-white/80 leading-relaxed">
             The story behind HBstudio - why we built it, what drives us, and what we set out to accomplish.
           </p>
         </div>
