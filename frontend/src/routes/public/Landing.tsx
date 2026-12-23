@@ -61,10 +61,10 @@ export function Landing() {
   }, []);
 
   const [currentSlide, setCurrentSlide] = useState(0);
-  const [itemsPerSlide, setItemsPerSlide] = useState(1);
+  const [itemsPerSlide, setItemsPerSlide] = useState(3);
 
   useEffect(() => {
-    const update = () => setItemsPerSlide(window.innerWidth < 640 ? 1 : window.innerWidth < 1024 ? 2 : 3);
+    const update = () => setItemsPerSlide(window.innerWidth < 640 ? 1 : 3);
     update();
     window.addEventListener("resize", update);
     return () => window.removeEventListener("resize", update);
@@ -233,7 +233,7 @@ export function Landing() {
         </div>
       </section>
 
-      {/* Gallery - real gym photos (slideshow) */}
+      {/* Gallery - real gym photos (linear carousel) */}
       <section className="py-24 px-4 bg-white">
         <div className="mx-auto max-w-6xl">
           <div className="text-center mb-16">
@@ -242,14 +242,35 @@ export function Landing() {
           </div>
 
           <div className="relative">
-            <div className="flex items-center justify-between">
-              <button
-                onClick={prevSlide}
-                disabled={galleryPhotos.length === 0}
-                className="rounded-lg p-3 bg-white border border-navy-900/10 text-navy-900 hover:bg-gold-500 hover:text-navy-900 transition-colors disabled:opacity-30 disabled:cursor-not-allowed md:hidden"
-              >
-                <span aria-hidden="true">‹</span>
-              </button>
+            {/* Image track - horizontal line */}
+            <div className="flex gap-4 overflow-x-auto pb-6 snap-x snap-mandatory scrollbar-hide -mx-4">
+              {visiblePhotos.map((photo) => (
+                <div
+                  key={photo.id}
+                  className="snap-start shrink-0 w-64 h-64 md:w-80 md:h-80 rounded-3xl overflow-hidden border border-gold-500/20 bg-white shadow-sm group hover:shadow-gold-500/20 transition-all duration-300 flex-shrink-0"
+                >
+                  <img
+                    src={photo.url}
+                    alt={photo.alt ?? photo.caption ?? "Gym photo"}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    loading="lazy"
+                  />
+                  {photo.caption && (
+                    <div className="absolute bottom-0 left-0 right-0 p-3 bg-gradient-to-t from-navy-900/90 to-transparent">
+                      <p className="text-sm font-medium text-white">{photo.caption}</p>
+                    </div>
+                  )}
+                </div>
+              ))}
+              {galleryPhotos.length === 0 && (
+                <div className="snap-start shrink-0 w-64 h-64 md:w-80 md:h-80 rounded-3xl border border-navy-900/20 bg-navy-900/5 flex items-center justify-center text-navy-900/50 flex-shrink-0">
+                  No photos yet
+                </div>
+              )}
+            </div>
+
+            {/* Controls below the images */}
+            <div className="flex flex-col items-center gap-4">
               <div className="flex gap-1" aria-label="Gallery slides">
                 {Array.from({ length: totalSlides }, (_, i) => (
                   <button
@@ -260,39 +281,22 @@ export function Landing() {
                   />
                 ))}
               </div>
-              <button
-                onClick={nextSlide}
-                disabled={galleryPhotos.length === 0}
-                className="rounded-lg p-3 bg-white border border-navy-900/10 text-navy-900 hover:bg-gold-500 hover:text-navy-900 transition-colors disabled:opacity-30 disabled:cursor-not-allowed md:hidden"
-              >
-                <span aria-hidden="true">›</span>
-              </button>
-            </div>
-
-            <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {visiblePhotos.map((photo) => (
-                <div
-                  key={photo.id}
-                  className="rounded-3xl overflow-hidden border border-gold-500/20 bg-white shadow-sm group hover:shadow-gold-500/20 transition-all duration-300"
+              <div className="flex gap-3">
+                <button
+                  onClick={prevSlide}
+                  disabled={galleryPhotos.length === 0}
+                  className="rounded-lg p-3 bg-white border border-navy-900/10 text-navy-900 hover:bg-gold-500 hover:text-navy-900 transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
                 >
-                  <img
-                    src={photo.url}
-                    alt={photo.alt ?? photo.caption ?? "Gym photo"}
-                    className="h-48 w-full object-cover group-hover:scale-105 transition-transform duration-300"
-                    loading="lazy"
-                  />
-                  {photo.caption && (
-                    <div className="p-4">
-                      <p className="text-sm font-medium text-navy-900">{photo.caption}</p>
-                    </div>
-                  )}
-                </div>
-              ))}
-              {galleryPhotos.length === 0 && (
-                <div className="col-span-full flex flex-col items-center justify-center py-16 text-navy-900/50">
-                  No gallery photos yet.
-                </div>
-              )}
+                  <span aria-hidden="true">‹ Prev</span>
+                </button>
+                <button
+                  onClick={nextSlide}
+                  disabled={galleryPhotos.length === 0}
+                  className="rounded-lg p-3 bg-white border border-navy-900/10 text-navy-900 hover:bg-gold-500 hover:text-navy-900 transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
+                >
+                  <span aria-hidden="true">Next ›</span>
+                </button>
+              </div>
             </div>
           </div>
         </div>

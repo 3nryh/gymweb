@@ -15,7 +15,11 @@ export function AdminGallery() {
   const [page, setPage] = useState(1);
   const [creating, setCreating] = useState(false);
   const [newUrl, setNewUrl] = useState("");
+  const [newAlt, setNewAlt] = useState("");
   const [newCaption, setNewCaption] = useState("");
+  const [newFile, setNewFile] = useState<File | null>(null);
+  const [filePreview, setFilePreview] = useState<string | null>(null);
+  const [fileInputKey, setFileInputKey] = useState(0);
   const [pendingDelete, setPendingDelete] = useState<string | null>(null);
 
   const photos = useAdminGallery({ page });
@@ -25,15 +29,41 @@ export function AdminGallery() {
   const rows = photos.data?.data ?? [];
   const meta = photos.data?.meta;
 
+  const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0] ?? null;
+    setNewFile(file);
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        setFilePreview(e.target?.result as string | null);
+      };
+      reader.readAsDataURL(file);
+    } else {
+      setFilePreview(null);
+    }
+  };
+
+  const resetFileInput = () => {
+    setNewFile(null);
+    setFilePreview(null);
+    setFileInputKey((k) => k + 1);
+  };
+
+  const effectiveUrl = newFile ? filePreview ?? newUrl : newUrl;
+
   async function onCreate() {
-    if (!newUrl.trim()) return;
+    const url = effectiveUrl?.trim();
+    if (!url) return;
     try {
       await create.mutateAsync({
-        url: newUrl.trim(),
+        url,
         caption: newCaption.trim() || null,
+        alt: newAlt.trim() || null,
       });
       setNewUrl("");
+      setNewAlt("");
       setNewCaption("");
+      resetFileInput();
       setCreating(false);
       toast.success("Photo added to gallery.");
     } catch (err) {
@@ -91,10 +121,16 @@ export function AdminGallery() {
       {creating && (
         <div className="grid gap-3 sm:grid-cols-4">
           <Input
-            label="Image URL"
+            label="Image URL (or upload a file below)"
             placeholder="https://images.unsplash.com/..."
             value={newUrl}
             onChange={(e) => setNewUrl(e.target.value)}
+          />
+          <Input
+            label="Alt text (optional)"
+            placeholder="Description of the image"
+            value={newAlt}
+            onChange={(e) => setNewAlt(e.target.value)}
           />
           <Input
             label="Caption (optional)"
@@ -102,7 +138,37 @@ export function AdminGallery() {
             value={newCaption}
             onChange={(e) => setNewCaption(e.target.value)}
           />
-          <Button size="sm" variant="primary" onClick={onCreate} loading={create.isPending} disabled={!newUrl.trim()}>
+          <label className="flex flex-col items-start gap-2">
+            <span className="text-sm font-medium text-navy-900">Upload from device</span>
+            <input
+              key={String(fileInputKey)}
+              type="file"
+              accept="image/*"
+              onChange={handleFileChange}
+              className="block w-full text-sm text-navy-900 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-gold-500 file:text-navy-900 hover:file:bg-gold-400"
+            />
+            {newFile && (
+              <div className="mt-2 flex items-center gap-3">
+                {filePreview && (
+                  <img src={filePreview} alt="Preview" className="w-16 h-16 rounded object-cover border border-gold-500/20" />
+                )}
+                <span className="text-sm text-navy-900/70 truncate max-w-xs" title={newFile.name}>
+                  {newFile.name}
+                </span>
+                <button
+                  type="button"
+                  onClick={resetFileInput}
+                  className="text-xs text-red-600 hover:text-red-500 underline"
+                >
+                  Remove file
+                </button>
+              </div>
+            )}
+          </label>
+          <p className="text-xs text-navy-900/50 col-span-4">
+            Uploaded images are stored as data URLs in the database. Use a URL for larger images.
+          </p>
+          <Button size="sm" variant="primary" onClick={onCreate} loading={create.isPending} disabled={!effectiveUrl?.trim()}>
             Add
           </Button>
           <Button size="sm" variant="secondary" onClick={() => setCreating(false)}>
