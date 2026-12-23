@@ -157,21 +157,15 @@ export function Landing() {
                 detail: "12-week volume trends",
               },
               {
-                title: "QR Check-in",
-                text: "Scan the front-desk QR code to check in when you arrive. Each check-in keeps your visit streak alive.",
-                number: "04",
-                detail: "Instant check-in",
-              },
-              {
                 title: "Membership Plans",
                 text: "Flexible plans that fit how often you train. Switch or renew anytime from your dashboard - no contracts.",
-                number: "05",
+                number: "04",
                 detail: "Cancel anytime",
               },
               {
                 title: "Expert Trainers",
                 text: "Certified trainers guide your form and programming so you train safely and get results faster.",
-                number: "06",
+                number: "05",
                 detail: "Form guidance included",
               },
             ].map((item) => (
@@ -193,19 +187,6 @@ export function Landing() {
                 </div>
               </div>
             ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Muscle map - explore muscle groups */}
-      <section className="py-24 px-4 bg-white">
-        <div className="mx-auto max-w-5xl">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold tracking-tight text-navy-900">Explore muscle groups</h2>
-            <p className="mt-6 text-navy-900/70 text-lg">Tap a muscle to see which exercises target it.</p>
-          </div>
-          <div className="mx-auto max-w-sm">
-            <MuscleMap selected={selectedMuscle} onSelect={setSelectedMuscle} showChips={true} />
           </div>
         </div>
       </section>
@@ -344,6 +325,19 @@ export function Landing() {
               <p className="mt-2 text-sm text-white/80">{s.label}</p>
             </div>
           ))}
+        </div>
+      </section>
+
+      {/* Muscle map - explore muscle groups */}
+      <section className="py-24 px-4 bg-white">
+        <div className="mx-auto max-w-5xl">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold tracking-tight text-navy-900">Explore muscle groups</h2>
+            <p className="mt-6 text-navy-900/70 text-lg">Tap a muscle to see which exercises target it.</p>
+          </div>
+          <div className="mx-auto max-w-sm">
+            <MuscleMap selected={selectedMuscle} onSelect={setSelectedMuscle} showChips={true} />
+          </div>
         </div>
       </section>
 

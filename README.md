@@ -1,7 +1,7 @@
 # Gym App
 
 A membership and class-booking web app for a single gym. Members pick a plan, pay, book classes (with a
-waitlist), check in with a QR code, log workouts and watch their progress. Admins manage members, classes,
+waitlist), log workouts and watch their progress. Admins manage members, classes,
 sessions, subscriptions and messages, and see revenue and attendance at a glance.
 
 ## What it does
@@ -12,8 +12,8 @@ log workouts, see personal records and progress charts, get notifications and em
 exercises with an interactive body map.
 
 **Admins:** overview with charts, members (suspend, roles), classes and sessions (create, repeat weekly,
-edit, cancel with notifications), subscriptions (extend, cancel), payments, contact messages, front-desk QR
-code, and an audit log of every admin change.
+edit, cancel with notifications), subscriptions (extend, cancel), payments, contact messages,
+and an audit log of every admin change.
 
 ## Tech stack
 
@@ -167,11 +167,12 @@ signature, login and role guards, and "one member cannot touch another's data".
 
 ## Development accounts
 
-Only the admin account is seeded, both locally and in production:
+Two admin accounts are seeded in production (override with `SEED_ADMIN_EMAIL`/`SEED_ADMIN_PASSWORD` and `SEED_MANAGER_EMAIL`/`SEED_MANAGER_PASSWORD`). A personal admin account is also seeded locally and in production (not published here):
 
 | Email | Password | Role |
 |---|---|---|
-| henrysmart7878@gmail.com | tolulope | admin |
+| admin@hbstudio.com | Admin12345! | admin |
+| manager@hbstudio.com | Manager12345! | admin |
 
 Register new member accounts through the site; they must verify their email before signing in.
 

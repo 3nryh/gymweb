@@ -1,6 +1,5 @@
 import { eq } from "drizzle-orm";
 import { auth } from "../lib/auth";
-import { env } from "../env";
 import { logger } from "../lib/logger";
 import { db } from "./client";
 import { user } from "./schema";
@@ -15,22 +14,20 @@ import { user } from "./schema";
 
 type SeedUser = { name: string; email: string; password: string; role: "admin" | "trainer" | "member" };
 
-const isProd = env.NODE_ENV === "production";
-const adminEmail = process.env.SEED_ADMIN_EMAIL ?? "henrysmart7878@gmail.com";
-const adminPassword = process.env.SEED_ADMIN_PASSWORD ?? "tolulope";
-
-if (isProd && (!process.env.SEED_ADMIN_EMAIL || !process.env.SEED_ADMIN_PASSWORD)) {
-  throw new Error("Set SEED_ADMIN_EMAIL and SEED_ADMIN_PASSWORD to seed users in production.");
-}
-
 const seedUsers: SeedUser[] = [
   {
     name: "HBstudio Admin",
-    email: adminEmail.toLowerCase(),
-    password: adminPassword,
+    email: process.env.SEED_ADMIN_EMAIL ?? "henrysmart7878@gmail.com",
+    password: process.env.SEED_ADMIN_PASSWORD ?? "tolulope",
     role: "admin",
   },
-  // No demo trainer/member users in production or development - only the single admin.
+  {
+    name: "HBstudio Manager",
+    email: process.env.SEED_MANAGER_EMAIL ?? "admin@hbstudio.com",
+    password: process.env.SEED_MANAGER_PASSWORD ?? "Admin12345!",
+    role: "admin",
+  },
+  // No demo trainer/member users in production or development - only admins.
 ];
 
 async function main() {
@@ -48,7 +45,7 @@ async function main() {
       .set({ role: u.role, emailVerified: true, updatedAt: new Date() })
       .where(eq(user.email, u.email));
 
-    logger.info(`Created admin: ${adminEmail}`);
+    logger.info(`Created admin: ${u.email}`);
   }
 }
 
