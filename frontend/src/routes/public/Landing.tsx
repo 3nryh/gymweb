@@ -74,7 +74,7 @@ export function Landing() {
 {/* Hero — treadmill image over navy with gold accents */}
       <section className="relative overflow-hidden bg-navy-900 py-24 md:py-36 px-4">
         <img
-          src="https://images.unsplash.com/photo-1723117418183-2422c62a5a75?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+          src="https://images.unsplash.com/photo-1786204413545-cc7f6d87a112?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
           alt=""
           aria-hidden="true"
           className="absolute inset-0 h-full w-full object-cover"
@@ -125,46 +125,46 @@ export function Landing() {
               {
                 title: "Class Booking",
                 text: "Browse the live schedule, filter by muscle or trainer, and reserve your spot in seconds. Join the waitlist when a class fills up.",
-                icon: "📅",
+                number: "01",
                 detail: "Book up to 14 days ahead",
               },
               {
                 title: "Workout Tracking",
                 text: "Log every set, rep, and weight. Watch your strength curve climb over time with weekly volume and personal records.",
-                icon: "📈",
+                number: "02",
                 detail: "Unlimited exercise logs",
               },
               {
                 title: "Progress Charts",
                 text: "Visual weekly volume, exercise progress, and personal records at a glance. See what's working and what's not.",
-                icon: "🏆",
+                number: "03",
                 detail: "12-week volume trends",
               },
               {
                 title: "QR Check-in",
                 text: "Scan the front-desk QR code to check in when you arrive. Each check-in keeps your visit streak alive.",
-                icon: "📱",
+                number: "04",
                 detail: "Instant check-in",
               },
               {
                 title: "Membership Plans",
                 text: "Flexible plans that fit how often you train. Switch or renew anytime from your dashboard — no contracts.",
-                icon: "💳",
+                number: "05",
                 detail: "Cancel anytime",
               },
               {
                 title: "Expert Trainers",
                 text: "Certified trainers guide your form and programming so you train safely and get results faster.",
-                icon: "👨‍🏫",
+                number: "06",
                 detail: "Form guidance included",
               },
-            ].map((item) => (
+            ].map((item, i) => (
               <div
                 key={item.title}
                 className="group relative rounded-3xl border border-gold-500/20 bg-white/5 p-8 hover:border-gold-500/50 hover:bg-white/10 transition-all duration-300"
               >
-                <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-gold-500/10 text-gold-400 group-hover:bg-gold-500 group-hover:text-navy-900 transition-colors mb-6">
-                  {item.icon}
+                <div className="flex h-12 w-12 items-center justify-center rounded-full bg-gold-500 text-navy-900 text-sm font-bold mb-6 group-hover:bg-gold-400 transition-colors">
+                  {item.number}
                 </div>
                 <h3 className="text-xl font-bold text-white mb-3 group-hover:text-gold-400 transition-colors">
                   {item.title}
@@ -179,11 +179,6 @@ export function Landing() {
                 </div>
               </div>
             ))}
-          </div>
-          <div className="mt-20 flex justify-center">
-            <Link to="/classes" className={buttonStyles("primary", "md")}>
-              Browse all classes
-            </Link>
           </div>
         </div>
       </section>

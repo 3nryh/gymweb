@@ -20,8 +20,11 @@ export function PublicLayout() {
             <span>{APP_NAME}</span>
           </Link>
 
-          {/* Desktop navigation: About, Plans, Contact, Sign in (no hamburger on desktop) */}
-          <nav className="hidden md:flex items-center gap-3">
+          {/* Desktop navigation: Home, About, Plans, Contact, Sign in */}
+          <nav className="hidden md:flex items-center gap-6">
+            <Link to="/" className={buttonStyles("ghostLight", "sm")}>
+              Home
+            </Link>
             <Link to="/about" className={buttonStyles("ghostLight", "sm")}>
               About us
             </Link>
@@ -60,27 +63,29 @@ export function PublicLayout() {
 
         {/* Mobile hamburger dropdown */}
         {menuOpen && (
-          <div className="absolute top-full left-0 right-0 z-50 md:hidden border-b border-gold-500 bg-navy-900 px-4 py-3 space-y-2 shadow-lg">
-            <Link to="/" className="block rounded-lg px-3 py-2 text-sm text-white hover:bg-white/10">
-              Home
-            </Link>
-            <Link to="/about" className="block rounded-lg px-3 py-2 text-sm text-white hover:bg-white/10">
-              About us
-            </Link>
-            <Link to="/plans" className="block rounded-lg px-3 py-2 text-sm text-white hover:bg-white/10">
-              Plans
-            </Link>
-            <Link to="/contact" className="block rounded-lg px-3 py-2 text-sm text-white hover:bg-white/10">
-              Contact
-            </Link>
-            <Link to="/login" className="block rounded-lg px-3 py-2 text-sm text-white hover:bg-white/10">
-              Sign in
-            </Link>
-            {me && (
-              <Link to={homeFor(me)} className="block rounded-lg px-3 py-2 text-sm text-gold-300 hover:bg-white/10 bg-gold-500/20">
-                Open dashboard
+          <div className="absolute top-full left-0 right-0 z-50 md:hidden border-b border-gold-500 bg-navy-900 px-4 py-4 space-y-3 shadow-xl">
+            <div className="space-y-2">
+              <Link to="/" className={buttonStyles("ghostLight", "sm")}>
+                Home
               </Link>
-            )}
+              <Link to="/about" className={buttonStyles("ghostLight", "sm")}>
+                About us
+              </Link>
+              <Link to="/plans" className={buttonStyles("ghostLight", "sm")}>
+                Plans
+              </Link>
+              <Link to="/contact" className={buttonStyles("ghostLight", "sm")}>
+                Contact
+              </Link>
+              <Link to="/login" className={buttonStyles("ghostLight", "sm")}>
+                Sign in
+              </Link>
+              {me && (
+                <Link to={homeFor(me)} className={buttonStyles("primary", "sm")}>
+                  Open dashboard
+                </Link>
+              )}
+            </div>
           </div>
         )}
       </header>
