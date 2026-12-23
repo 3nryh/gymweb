@@ -15,8 +15,6 @@ export function AdminGallery() {
   const [page, setPage] = useState(1);
   const [creating, setCreating] = useState(false);
   const [newUrl, setNewUrl] = useState("");
-  const [newAlt, setNewAlt] = useState("");
-  const [newCaption, setNewCaption] = useState("");
   const [newFile, setNewFile] = useState<File | null>(null);
   const [filePreview, setFilePreview] = useState<string | null>(null);
   const [fileInputKey, setFileInputKey] = useState(0);
@@ -73,12 +71,8 @@ export function AdminGallery() {
     try {
       await create.mutateAsync({
         url,
-        caption: newCaption.trim() || null,
-        alt: newAlt.trim() || null,
       });
       setNewUrl("");
-      setNewAlt("");
-      setNewCaption("");
       resetFileInput();
       setCreating(false);
       toast.success("Photo added to gallery.");
@@ -141,18 +135,6 @@ export function AdminGallery() {
             placeholder="https://images.unsplash.com/..."
             value={newUrl}
             onChange={(e) => setNewUrl(e.target.value)}
-          />
-          <Input
-            label="Alt text (optional)"
-            placeholder="Description of the image"
-            value={newAlt}
-            onChange={(e) => setNewAlt(e.target.value)}
-          />
-          <Input
-            label="Caption (optional)"
-            placeholder="Photo caption"
-            value={newCaption}
-            onChange={(e) => setNewCaption(e.target.value)}
           />
           <label className="flex flex-col items-start gap-2">
             <span className="text-sm font-medium text-navy-900">Upload from device</span>
