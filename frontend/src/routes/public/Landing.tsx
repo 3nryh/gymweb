@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { buttonStyles } from "../../components/ui/Button";
 import { MuscleMap } from "../../components/visuals/MuscleMap";
 import { API_URL } from "../../lib/config";
@@ -52,29 +52,25 @@ export function Landing() {
   const [openFaq, setOpenFaq] = useState<Set<number>>(new Set());
   const [selectedMuscle, setSelectedMuscle] = useState<string | null>(null);
   const [galleryPhotos, setGalleryPhotos] = useState<Array<{ id: string; url: string; caption?: string | null; alt?: string | null }>>([]);
+  const [galleryLoading, setGalleryLoading] = useState(true);
+  const galleryRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    setGalleryLoading(true);
     fetch(`${API_URL}/v1/gallery`)
       .then((r) => r.json())
       .then((data) => setGalleryPhotos(data.data ?? []))
-      .catch(() => {});
+      .catch(() => {})
+      .finally(() => setGalleryLoading(false));
   }, []);
 
-  const [currentSlide, setCurrentSlide] = useState(0);
-  const [itemsPerSlide, setItemsPerSlide] = useState(3);
-
-  useEffect(() => {
-    const update = () => setItemsPerSlide(window.innerWidth < 640 ? 1 : 4);
-    update();
-    window.addEventListener("resize", update);
-    return () => window.removeEventListener("resize", update);
-  }, []);
-
-  const totalSlides = Math.max(1, Math.ceil(galleryPhotos.length / itemsPerSlide));
-  const visiblePhotos = galleryPhotos.slice(currentSlide * itemsPerSlide, (currentSlide + 1) * itemsPerSlide);
-
-  const nextSlide = () => setCurrentSlide((s) => (s + 1) % totalSlides);
-  const prevSlide = () => setCurrentSlide((s) => (s - 1 + totalSlides) % totalSlides);
+  const scrollGallery = (direction: -1 | 1) => {
+    const el = galleryRef.current;
+    if (!el) return;
+    const isMobile = window.innerWidth < 640;
+    const step = isMobile ? el.clientWidth : el.clientWidth / 4;
+    el.scrollBy({ left: direction * step, behavior: "smooth" });
+  };
 
   const toggleFaq = (i: number) => {
     setOpenFaq((prev) => {
@@ -214,7 +210,7 @@ export function Landing() {
         </div>
       </section>
 
-      {/* Gallery - real gym photos (linear carousel) */}
+      {/* Gallery - real gym photos (scrollable slider) */}
       <section className="py-24 px-4 bg-white">
         <div className="mx-auto max-w-6xl">
           <div className="text-center mb-16">
@@ -223,62 +219,62 @@ export function Landing() {
           </div>
 
           <div className="relative">
-            {/* Image track - horizontal line */}
-            <div className="flex gap-4 overflow-x-auto pb-6 snap-x snap-mandatory scrollbar-hide -mx-4">
-              {visiblePhotos.map((photo) => (
+            {galleryLoading ? (
+              <div className="flex items-center justify-center py-16 text-navy-900/50">
+                <span className="animate-pulse">Loading gallery...</span>
+              </div>
+            ) : galleryPhotos.length === 0 ? (
+              <div className="flex items-center justify-center py-16 text-navy-900/50">
+                No gallery photos yet.
+              </div>
+            ) : (
+              <>
+                {/* Scrollable image track */}
                 <div
-                  key={photo.id}
-                  className="snap-start shrink-0 w-64 h-64 md:w-80 md:h-80 rounded-3xl overflow-hidden border border-gold-500/20 bg-white shadow-sm group hover:shadow-gold-500/20 transition-all duration-300 flex-shrink-0"
+                  ref={galleryRef}
+                  className="flex gap-4 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-4 -mx-2 px-2 scrollbar-hide"
                 >
-                  <img
-                    src={photo.url}
-                    alt={photo.alt ?? photo.caption ?? "Gym photo"}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    loading="lazy"
-                  />
-                  {photo.caption && (
-                    <div className="absolute bottom-0 left-0 right-0 p-3 bg-gradient-to-t from-navy-900/90 to-transparent">
-                      <p className="text-sm font-medium text-white">{photo.caption}</p>
+                  {galleryPhotos.map((photo) => (
+                    <div
+                      key={photo.id}
+                      className="snap-start shrink-0 w-full sm:w-1/2 lg:w-1/4 px-1"
+                    >
+                      <div className="rounded-3xl overflow-hidden border border-gold-500/20 bg-white shadow-sm group hover:shadow-gold-500/20 transition-all duration-300">
+                        <div className="relative">
+                          <img
+                            src={photo.url}
+                            alt={photo.alt ?? photo.caption ?? "Gym photo"}
+                            className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-500"
+                            loading="lazy"
+                          />
+                          {photo.caption && (
+                            <div className="absolute bottom-0 left-0 right-0 p-3 bg-gradient-to-t from-navy-900/90 to-transparent">
+                              <p className="text-sm font-medium text-white">{photo.caption}</p>
+                            </div>
+                          )}
+                        </div>
+                      </div>
                     </div>
-                  )}
+                  ))}
                 </div>
-              ))}
-              {galleryPhotos.length === 0 && (
-                <div className="snap-start shrink-0 w-64 h-64 md:w-80 md:h-80 rounded-3xl border border-navy-900/20 bg-navy-900/5 flex items-center justify-center text-navy-900/50 flex-shrink-0">
-                  No photos yet
-                </div>
-              )}
-            </div>
 
-            {/* Controls below the images */}
-            <div className="flex flex-col items-center gap-4">
-              <div className="flex gap-1" aria-label="Gallery slides">
-                {Array.from({ length: totalSlides }, (_, i) => (
+                {/* Controls below the images */}
+                <div className="mt-6 flex justify-center gap-3">
                   <button
-                    key={i}
-                    onClick={() => setCurrentSlide(i)}
-                    className={`h-2 w-2 rounded-full transition-colors ${i === currentSlide ? "bg-gold-500" : "bg-navy-900/20"}`}
-                    aria-current={i === currentSlide}
-                  />
-                ))}
-              </div>
-              <div className="flex gap-3">
-                <button
-                  onClick={prevSlide}
-                  disabled={galleryPhotos.length === 0}
-                  className="rounded-lg p-3 bg-white border border-navy-900/10 text-navy-900 hover:bg-gold-500 hover:text-navy-900 transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
-                >
-                  <span aria-hidden="true">‹ Prev</span>
-                </button>
-                <button
-                  onClick={nextSlide}
-                  disabled={galleryPhotos.length === 0}
-                  className="rounded-lg p-3 bg-white border border-navy-900/10 text-navy-900 hover:bg-gold-500 hover:text-navy-900 transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
-                >
-                  <span aria-hidden="true">Next ›</span>
-                </button>
-              </div>
-            </div>
+                    onClick={() => scrollGallery(-1)}
+                    className="rounded-lg px-4 py-2 bg-white border border-navy-900/10 text-navy-900 hover:bg-gold-500 hover:text-navy-900 transition-colors"
+                  >
+                    <span aria-hidden="true">‹ Prev</span>
+                  </button>
+                  <button
+                    onClick={() => scrollGallery(1)}
+                    className="rounded-lg px-4 py-2 bg-white border border-navy-900/10 text-navy-900 hover:bg-gold-500 hover:text-navy-900 transition-colors"
+                  >
+                    <span aria-hidden="true">Next ›</span>
+                  </button>
+                </div>
+              </>
+            )}
           </div>
         </div>
       </section>
