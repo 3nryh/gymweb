@@ -60,6 +60,22 @@ export function Landing() {
       .catch(() => {});
   }, []);
 
+  const [currentSlide, setCurrentSlide] = useState(0);
+  const [itemsPerSlide, setItemsPerSlide] = useState(1);
+
+  useEffect(() => {
+    const update = () => setItemsPerSlide(window.innerWidth < 640 ? 1 : window.innerWidth < 1024 ? 2 : 3);
+    update();
+    window.addEventListener("resize", update);
+    return () => window.removeEventListener("resize", update);
+  }, []);
+
+  const totalSlides = Math.max(1, Math.ceil(galleryPhotos.length / itemsPerSlide));
+  const visiblePhotos = galleryPhotos.slice(currentSlide * itemsPerSlide, (currentSlide + 1) * itemsPerSlide);
+
+  const nextSlide = () => setCurrentSlide((s) => (s + 1) % totalSlides);
+  const prevSlide = () => setCurrentSlide((s) => (s - 1 + totalSlides) % totalSlides);
+
   const toggleFaq = (i: number) => {
     setOpenFaq((prev) => {
       const next = new Set(prev);
@@ -217,32 +233,67 @@ export function Landing() {
         </div>
       </section>
 
-      {/* Gallery - real gym photos */}
+      {/* Gallery - real gym photos (slideshow) */}
       <section className="py-24 px-4 bg-white">
         <div className="mx-auto max-w-6xl">
           <div className="text-center mb-16">
             <h2 className="text-4xl font-bold tracking-tight text-navy-900">Inside HBstudio</h2>
             <p className="mt-6 text-navy-900/70 text-lg">Real spaces, real equipment, real results.</p>
           </div>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" id="gallery-grid">
-            {galleryPhotos.map((photo) => (
-              <div
-                key={photo.id}
-                className="rounded-3xl overflow-hidden border border-gold-500/20 bg-white shadow-sm group hover:shadow-gold-500/20 transition-all duration-300"
+
+          <div className="relative">
+            <div className="flex items-center justify-between">
+              <button
+                onClick={prevSlide}
+                disabled={galleryPhotos.length === 0}
+                className="rounded-lg p-3 bg-white border border-navy-900/10 text-navy-900 hover:bg-gold-500 hover:text-navy-900 transition-colors disabled:opacity-30 disabled:cursor-not-allowed md:hidden"
               >
-                <img
-                  src={photo.url}
-                  alt={photo.alt ?? photo.caption ?? "Gym photo"}
-                  className="h-48 w-full object-cover group-hover:scale-105 transition-transform duration-300"
-                  loading="lazy"
-                />
-                {photo.caption && (
-                  <div className="p-4">
-                    <p className="text-sm font-medium text-navy-900">{photo.caption}</p>
-                  </div>
-                )}
+                <span aria-hidden="true">‹</span>
+              </button>
+              <div className="flex gap-1" aria-label="Gallery slides">
+                {Array.from({ length: totalSlides }, (_, i) => (
+                  <button
+                    key={i}
+                    onClick={() => setCurrentSlide(i)}
+                    className={`h-2 w-2 rounded-full transition-colors ${i === currentSlide ? "bg-gold-500" : "bg-navy-900/20"}`}
+                    aria-current={i === currentSlide}
+                  />
+                ))}
               </div>
-            ))}
+              <button
+                onClick={nextSlide}
+                disabled={galleryPhotos.length === 0}
+                className="rounded-lg p-3 bg-white border border-navy-900/10 text-navy-900 hover:bg-gold-500 hover:text-navy-900 transition-colors disabled:opacity-30 disabled:cursor-not-allowed md:hidden"
+              >
+                <span aria-hidden="true">›</span>
+              </button>
+            </div>
+
+            <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {visiblePhotos.map((photo) => (
+                <div
+                  key={photo.id}
+                  className="rounded-3xl overflow-hidden border border-gold-500/20 bg-white shadow-sm group hover:shadow-gold-500/20 transition-all duration-300"
+                >
+                  <img
+                    src={photo.url}
+                    alt={photo.alt ?? photo.caption ?? "Gym photo"}
+                    className="h-48 w-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    loading="lazy"
+                  />
+                  {photo.caption && (
+                    <div className="p-4">
+                      <p className="text-sm font-medium text-navy-900">{photo.caption}</p>
+                    </div>
+                  )}
+                </div>
+              ))}
+              {galleryPhotos.length === 0 && (
+                <div className="col-span-full flex flex-col items-center justify-center py-16 text-navy-900/50">
+                  No gallery photos yet.
+                </div>
+              )}
+            </div>
           </div>
         </div>
       </section>
