@@ -75,12 +75,12 @@ export function Landing() {
 {/* Hero — treadmill image over navy with gold accents */}
       <section className="relative overflow-hidden bg-navy-900 py-24 md:py-36 px-4">
         <img
-          src="https://images.unsplash.com/photo-1778828494354-9b717d36dc99?auto=format&fit=crop&w=1600&q=80"
+          src="https://plus.unsplash.com/premium_photo-1671631630555-1cb3ffa7dfe6?auto=format&fit=crop&w=1600&q=80"
           alt=""
           aria-hidden="true"
-          className="absolute inset-0 h-full w-full object-cover opacity-50"
+          className="absolute inset-0 h-full w-full object-cover"
         />
-        <div className="absolute inset-0 bg-navy-900/60" aria-hidden="true" />
+        <div className="absolute inset-0 bg-navy-900/50" aria-hidden="true" />
         <div className="pointer-events-none absolute inset-0" aria-hidden="true">
           <div className="absolute -right-24 -top-24 h-[500px] w-[500px] rounded-full bg-gold-500/10 blur-[120px]" />
           <div className="absolute -bottom-24 -left-24 h-[400px] w-[400px] rounded-full bg-white/5 blur-[100px]" />
@@ -137,6 +137,29 @@ export function Landing() {
         </div>
       </section>
 
+      {/* How it works — light background */}
+      <section className="py-24 px-4 bg-white">
+        <div className="mx-auto max-w-6xl">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold tracking-tight text-navy-900">How it works</h2>
+            <p className="mt-6 text-navy-900/70 text-lg">Get started in three simple steps.</p>
+          </div>
+          <div className="grid gap-8 sm:grid-cols-3">
+            {[
+              { step: "01", title: "Create your account", text: "Sign up and verify your email in a minute." },
+              { step: "02", title: "Pick a plan", text: "Choose the membership that fits how often you train." },
+              { step: "03", title: "Book & train", text: "Reserve classes, log workouts and track your progress." },
+            ].map((s) => (
+              <div key={s.step} className="rounded-3xl border border-gold-500/20 bg-white p-8 text-center shadow-sm">
+                <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-gold-500 text-navy-900 font-bold">{s.step}</div>
+                <h3 className="mt-6 text-xl font-bold text-navy-900">{s.title}</h3>
+                <p className="mt-3 text-navy-900/70">{s.text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Social proof / testimonials — navy background */}
       <section className="py-24 px-4 bg-navy-900 text-white">
         <div className="mx-auto max-w-5xl">
@@ -165,6 +188,23 @@ export function Landing() {
         </div>
       </section>
 
+      {/* Stats band — navy background */}
+      <section className="py-16 px-4 bg-navy-900 text-white">
+        <div className="mx-auto max-w-6xl grid gap-8 sm:grid-cols-2 lg:grid-cols-4 text-center">
+          {[
+            { value: "500+", label: "Active members" },
+            { value: "50+", label: "Classes per week" },
+            { value: "20+", label: "Certified trainers" },
+            { value: "4.9", label: "Member rating" },
+          ].map((s) => (
+            <div key={s.label}>
+              <p className="text-4xl font-extrabold text-gold-400">{s.value}</p>
+              <p className="mt-2 text-sm text-white/80">{s.label}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
       {/* FAQ */}
       <section className="py-24 px-4 bg-white">
         <div className="mx-auto max-w-4xl">
@@ -190,6 +230,22 @@ export function Landing() {
                 )}
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA banner — gold on navy */}
+      <section className="py-20 px-4 bg-navy-900 text-white">
+        <div className="mx-auto max-w-4xl rounded-3xl border border-gold-500/30 bg-white/5 p-12 text-center">
+          <h2 className="text-4xl font-bold tracking-tight text-white">Ready to start training?</h2>
+          <p className="mt-4 text-gold-300 text-lg">Create your account and book your first class today.</p>
+          <div className="mt-8 flex flex-wrap justify-center gap-4">
+            <Link to="/register" className={buttonStyles("primary", "lg")}>
+              Start training — Create account
+            </Link>
+            <Link to="/plans" className={buttonStyles("secondary", "lg")}>
+              View membership plans
+            </Link>
           </div>
         </div>
       </section>

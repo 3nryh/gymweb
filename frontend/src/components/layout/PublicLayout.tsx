@@ -12,7 +12,7 @@ export function PublicLayout() {
 
   return (
     <div className="flex min-h-screen flex-col">
-      <header className="border-b border-gold-500 bg-navy-900 print:hidden">
+      <header className="relative z-50 border-b border-gold-500 bg-navy-900 print:hidden">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
           {/* Brand: logo (HB in circle) + name */}
           <Link to="/" className="flex items-center gap-2 text-lg font-bold tracking-tight text-white">
@@ -57,7 +57,7 @@ export function PublicLayout() {
 
         {/* Mobile hamburger dropdown */}
         {menuOpen && (
-          <div className="md:hidden border-b border-gold-500 bg-navy-900 px-4 py-3 space-y-2">
+          <div className="absolute top-full left-0 right-0 z-50 md:hidden border-b border-gold-500 bg-navy-900 px-4 py-3 space-y-2 shadow-lg">
             <Link to="/" className="block rounded-lg px-3 py-2 text-sm text-white hover:bg-white/10">
               Home
             </Link>
