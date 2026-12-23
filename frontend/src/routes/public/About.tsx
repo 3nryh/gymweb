@@ -5,7 +5,7 @@ import { APP_NAME } from "../../lib/config";
 export function About() {
   return (
     <div>
-      {/* Hero — navy header with gold accent */}
+      {/* Hero - navy header with gold accent */}
       <section className="relative overflow-hidden bg-navy-900 py-24 md:py-36 px-4">
         <div className="pointer-events-none absolute inset-0" aria-hidden="true">
           <div className="absolute -right-24 -top-24 h-[500px] w-[500px] rounded-full bg-gold-500/10 blur-[120px]" />
@@ -18,7 +18,7 @@ export function About() {
             About {APP_NAME}
           </h1>
           <p className="mt-8 max-w-2xl mx-auto text-lg text-white/80 leading-relaxed">
-            The story behind HBstudio — why we built it, what drives us, and what we set out to accomplish.
+            The story behind HBstudio - why we built it, what drives us, and what we set out to accomplish.
           </p>
         </div>
       </section>
@@ -43,19 +43,19 @@ export function About() {
               I started HBstudio because I wanted a place where showing up matters more than being
               perfect. A gym where your first class counts as much as your hundredth. Where booking
               a session takes thirty seconds, not thirty minutes. Where your progress is tracked
-              automatically, and a missed week doesn't lock you out — it just means you're welcome
+              automatically, and a missed week doesn't lock you out - it just means you're welcome
               back whenever you're ready.
             </p>
             <p>
               Our drive is straightforward: remove every friction point between you and a workout.
               No contracts. No hidden fees. No complicated cancellation. Just classes, check-ins,
-              progress tracking, and trainers who actually care about your form — not your follower
+              progress tracking, and trainers who actually care about your form - not your follower
               count.
             </p>
             <p>
               What we set out to accomplish is equally simple. We want every member to leave feeling
               better than when they arrived. We want your streak to mean something. We want HBstudio
-              to be the gym you actually stick with — not the one you sign up for in January and
+              to be the gym you actually stick with - not the one you sign up for in January and
               forget by February.
             </p>
           </div>
@@ -72,7 +72,7 @@ export function About() {
               </div>
               <h2 className="text-4xl font-bold tracking-tight mb-6">A gym that fits your life</h2>
               <p className="text-white/70 text-lg leading-relaxed mb-6">
-                We envision a world where staying fit doesn't require sacrifice — where your
+                We envision a world where staying fit doesn't require sacrifice - where your
                 membership works around your schedule, your budget, and your energy level, not
                 against it.
               </p>
@@ -120,7 +120,7 @@ export function About() {
             {[
               {
                 title: "Book in seconds",
-                text: "Live class schedule, instant booking, and waitlist — all from your phone.",
+                text: "Live class schedule, instant booking, and waitlist - all from your phone.",
               },
               {
                 title: "Track every rep",
@@ -140,7 +140,7 @@ export function About() {
               },
               {
                 title: "Built to last",
-                text: "A gym you actually stick with — not one you quit by February.",
+                text: "A gym you actually stick with - not one you quit by February.",
               },
             ].map((m) => (
               <div key={m.title} className="rounded-3xl border border-gold-500/20 bg-white p-8 hover:border-gold-500/50 transition-colors">

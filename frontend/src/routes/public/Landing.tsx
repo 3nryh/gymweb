@@ -71,7 +71,7 @@ export function Landing() {
 
   return (
     <div>
-{/* Hero — treadmill image over navy with gold accents */}
+{/* Hero - treadmill image over navy with gold accents */}
       <section className="relative overflow-hidden bg-navy-900 py-24 md:py-36 px-4">
         <img
           src="https://images.unsplash.com/photo-1786204413545-cc7f6d87a112?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
@@ -95,7 +95,7 @@ export function Landing() {
           </p>
           <div className="mt-12 flex flex-wrap justify-center gap-4">
             <Link to="/register" className={buttonStyles("primary", "lg")}>
-              Start training — Create account
+              Start training - Create account
             </Link>
             <Link to="/plans" className={buttonStyles("secondary", "lg")}>
               View membership plans
@@ -104,7 +104,7 @@ export function Landing() {
         </div>
       </section>
 
-      {/* What we offer — professional feature grid */}
+      {/* What we offer - professional feature grid */}
       <section className="py-28 px-4 bg-navy-900 text-white">
         <div className="mx-auto max-w-6xl">
           <div className="text-center mb-20">
@@ -117,7 +117,7 @@ export function Landing() {
             </h2>
             <p className="mt-8 text-xl text-white/70 max-w-2xl mx-auto leading-relaxed">
               From your first class to your next personal record, HBstudio gives you the tools, schedule,
-              and support to stay consistent — no guesswork, no hidden fees.
+              and support to stay consistent - no guesswork, no hidden fees.
             </p>
           </div>
           <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
@@ -148,7 +148,7 @@ export function Landing() {
               },
               {
                 title: "Membership Plans",
-                text: "Flexible plans that fit how often you train. Switch or renew anytime from your dashboard — no contracts.",
+                text: "Flexible plans that fit how often you train. Switch or renew anytime from your dashboard - no contracts.",
                 number: "05",
                 detail: "Cancel anytime",
               },
@@ -174,8 +174,6 @@ export function Landing() {
                 </p>
                 <div className="flex items-center gap-1 text-xs font-medium text-gold-400">
                   <span className="text-gold-300">{item.detail}</span>
-                  <span className="w-px h-3 bg-gold-500/30 mx-1" />
-                  <span className="text-white/50">tap to explore</span>
                 </div>
               </div>
             ))}
@@ -183,7 +181,7 @@ export function Landing() {
         </div>
       </section>
 
-      {/* Muscle map — explore muscle groups */}
+      {/* Muscle map - explore muscle groups */}
       <section className="py-24 px-4 bg-white">
         <div className="mx-auto max-w-5xl">
           <div className="text-center mb-16">
@@ -196,7 +194,7 @@ export function Landing() {
         </div>
       </section>
 
-      {/* How it works — light background */}
+      {/* How it works - light background */}
       <section className="py-24 px-4 bg-white">
         <div className="mx-auto max-w-6xl">
           <div className="text-center mb-16">
@@ -219,7 +217,7 @@ export function Landing() {
         </div>
       </section>
 
-      {/* Gallery — real gym photos */}
+      {/* Gallery - real gym photos */}
       <section className="py-24 px-4 bg-white">
         <div className="mx-auto max-w-6xl">
           <div className="text-center mb-16">
@@ -249,7 +247,7 @@ export function Landing() {
         </div>
       </section>
 
-      {/* Social proof / testimonials — navy background */}
+      {/* Social proof / testimonials - navy background */}
       <section className="py-24 px-4 bg-navy-900 text-white">
         <div className="mx-auto max-w-5xl">
           <div className="text-center mb-16">
@@ -277,7 +275,7 @@ export function Landing() {
         </div>
       </section>
 
-      {/* Stats band — navy background */}
+      {/* Stats band - navy background */}
       <section className="py-16 px-4 bg-navy-900 text-white">
         <div className="mx-auto max-w-6xl grid gap-8 sm:grid-cols-2 lg:grid-cols-4 text-center">
           {[
@@ -323,7 +321,7 @@ export function Landing() {
         </div>
       </section>
 
-      {/* CTA + footer merged — navy */}
+      {/* CTA + footer merged - navy */}
       <footer className="py-20 px-4 border-t border-gold-500 bg-navy-900 text-white">
         <div className="mx-auto max-w-6xl">
           <div className="grid gap-12 lg:grid-cols-3 lg:gap-16">
@@ -338,19 +336,19 @@ export function Landing() {
             </div>
             <div className="space-y-4">
               <h3 className="text-sm font-bold uppercase tracking-wider text-gold-400">Quick links</h3>
-              <nav className="space-y-3">
-                <Link to="/" className="text-sm text-white/80 hover:text-gold-400 transition-colors">Home</Link>
-                <Link to="/classes" className="text-sm text-white/80 hover:text-gold-400 transition-colors">Classes</Link>
-                <Link to="/plans" className="text-sm text-white/80 hover:text-gold-400 transition-colors">Membership plans</Link>
-                <Link to="/contact" className="text-sm text-white/80 hover:text-gold-400 transition-colors">Contact</Link>
-                <Link to="/login" className="text-sm text-white/80 hover:text-gold-400 transition-colors">Sign in</Link>
+              <nav className="flex flex-col gap-3">
+                <Link to="/" className="w-fit text-sm text-white/80 hover:text-gold-400 transition-colors">Home</Link>
+                <Link to="/classes" className="w-fit text-sm text-white/80 hover:text-gold-400 transition-colors">Classes</Link>
+                <Link to="/plans" className="w-fit text-sm text-white/80 hover:text-gold-400 transition-colors">Membership plans</Link>
+                <Link to="/contact" className="w-fit text-sm text-white/80 hover:text-gold-400 transition-colors">Contact</Link>
+                <Link to="/login" className="w-fit text-sm text-white/80 hover:text-gold-400 transition-colors">Sign in</Link>
               </nav>
             </div>
             <div className="space-y-4">
               <h3 className="text-sm font-bold uppercase tracking-wider text-gold-400">Get started</h3>
               <div className="mt-4 flex flex-col gap-3">
                 <Link to="/register" className={buttonStyles("primary", "md")}>
-                  Create account — Start training
+                  Create account - Start training
                 </Link>
                 <Link to="/plans" className={buttonStyles("secondary", "md")}>
                   View membership plans

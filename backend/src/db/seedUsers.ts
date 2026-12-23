@@ -30,7 +30,7 @@ const seedUsers: SeedUser[] = [
     password: adminPassword,
     role: "admin",
   },
-  // No demo trainer/member users in production or development — only the single admin.
+  // No demo trainer/member users in production or development - only the single admin.
 ];
 
 async function main() {

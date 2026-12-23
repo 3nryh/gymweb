@@ -106,7 +106,7 @@ export function Guide() {
           void navigate({ to: "/app" });
         }}
       >
-        Done — go to dashboard
+        Done - go to dashboard
       </Button>
     </div>
   );

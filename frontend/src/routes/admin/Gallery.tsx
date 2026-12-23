@@ -151,7 +151,7 @@ export function AdminGallery() {
                     </p>
                   </Td>
                   <Td>
-                    <p className="text-sm text-navy-900">{p.caption ?? "—"}</p>
+                    <p className="text-sm text-navy-900">{p.caption ?? "-"}</p>
                   </Td>
                   <Td className="text-xs text-navy-900 whitespace-nowrap">{new Date(p.createdAt).toLocaleDateString()}</Td>
                   <Td className="text-right">

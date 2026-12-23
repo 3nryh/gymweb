@@ -27,7 +27,7 @@ export function ClassDetail() {
   if (detail.isError || !detail.data) {
     return (
       <EmptyState
-        icon="🔍"
+        icon="ðŸ”"
         title="Class not found"
         description="It may have been removed."
         action={
@@ -66,7 +66,7 @@ export function ClassDetail() {
         <div className="space-y-3 lg:col-span-2">
           <h3 className="text-base font-semibold text-navy-900">Upcoming sessions</h3>
           {c.sessions.length === 0 ? (
-            <EmptyState icon="🗓️" title="No upcoming sessions" description="Check back soon." />
+            <EmptyState icon="ðŸ-“ï¸" title="No upcoming sessions" description="Check back soon." />
           ) : (
             <ul className="space-y-3">
               {c.sessions.map((s: any) => (

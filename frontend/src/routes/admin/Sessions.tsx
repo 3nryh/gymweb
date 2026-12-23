@@ -73,13 +73,13 @@ export function AdminSessions() {
         </div>
       ) : sessions.isError ? (
         <EmptyState
-          icon="⚠️"
+          icon="âš ï¸"
           title="Could not load sessions"
           action={<Button onClick={() => sessions.refetch()}>Try again</Button>}
         />
       ) : rows.length === 0 ? (
         <EmptyState
-          icon="🗓️"
+          icon="ðŸ-“ï¸"
           title="No sessions in this period"
           description="Add sessions so members can book."
         />

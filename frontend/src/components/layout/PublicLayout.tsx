@@ -6,6 +6,36 @@ import { homeFor } from "../../lib/session";
 import { buttonStyles } from "../ui/Button";
 import { PageTransition } from "../visuals/animations/PageTransition";
 
+function MobileLink({
+  to,
+  label,
+  primary,
+  onSelect,
+}: {
+  to: string;
+  label: string;
+  primary?: boolean;
+  onSelect: () => void;
+}) {
+  return (
+    <a
+      href={to}
+      onClick={(event) => {
+        event.preventDefault();
+        onSelect();
+        window.location.assign(to);
+      }}
+      className={
+        primary
+          ? "block w-full rounded-lg bg-gold-500 px-4 py-3 text-left text-sm font-bold text-navy-900 transition-colors hover:bg-gold-400"
+          : "block w-full rounded-lg px-4 py-3 text-left text-sm font-medium text-white/90 transition-colors hover:bg-white/10 hover:text-white"
+      }
+    >
+      {label}
+    </a>
+  );
+}
+
 export function PublicLayout() {
   const { data: me } = useMe();
   const [menuOpen, setMenuOpen] = useState(false);
@@ -52,40 +82,34 @@ export function PublicLayout() {
             </Link>
             <button
               type="button"
-              onClick={() => setMenuOpen(!menuOpen)}
+              onClick={() => setMenuOpen((open) => !open)}
               className="rounded-lg p-2 text-white hover:bg-white/10"
-              aria-label="Open menu"
+              aria-label={menuOpen ? "Close menu" : "Open menu"}
+              aria-expanded={menuOpen}
             >
-              ☰
+              {menuOpen ? "✕" : "☰"}
             </button>
           </div>
         </div>
 
-        {/* Mobile hamburger dropdown */}
+        {/* Mobile hamburger dropdown: vertical list, full reload on select */}
         {menuOpen && (
-          <div className="absolute top-full left-0 right-0 z-50 md:hidden border-b border-gold-500 bg-navy-900 px-4 py-4 space-y-3 shadow-xl">
-            <div className="space-y-2">
-              <Link to="/" className={buttonStyles("ghostLight", "sm")}>
-                Home
-              </Link>
-              <Link to="/about" className={buttonStyles("ghostLight", "sm")}>
-                About us
-              </Link>
-              <Link to="/plans" className={buttonStyles("ghostLight", "sm")}>
-                Plans
-              </Link>
-              <Link to="/contact" className={buttonStyles("ghostLight", "sm")}>
-                Contact
-              </Link>
-              <Link to="/login" className={buttonStyles("ghostLight", "sm")}>
-                Sign in
-              </Link>
+          <div className="absolute top-full left-0 right-0 z-50 md:hidden border-b border-gold-500 bg-navy-900 px-4 py-4 shadow-xl">
+            <nav className="flex flex-col gap-2" aria-label="Mobile">
+              <MobileLink to="/" label="Home" onSelect={() => setMenuOpen(false)} />
+              <MobileLink to="/about" label="About us" onSelect={() => setMenuOpen(false)} />
+              <MobileLink to="/plans" label="Plans" onSelect={() => setMenuOpen(false)} />
+              <MobileLink to="/contact" label="Contact" onSelect={() => setMenuOpen(false)} />
+              <MobileLink to="/login" label="Sign in" onSelect={() => setMenuOpen(false)} />
               {me && (
-                <Link to={homeFor(me)} className={buttonStyles("primary", "sm")}>
-                  Open dashboard
-                </Link>
+                <MobileLink
+                  to={homeFor(me)}
+                  label="Open dashboard"
+                  primary
+                  onSelect={() => setMenuOpen(false)}
+                />
               )}
-            </div>
+            </nav>
           </div>
         )}
       </header>

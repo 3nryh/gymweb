@@ -62,7 +62,7 @@ export function PlansView() {
   if (plans.isError || !plans.data) {
     return (
       <EmptyState
-        icon="⚠️"
+        icon="âš ï¸"
         title="Could not load plans"
         description="The server may be waking up. Give it a moment and try again."
         action={<Button onClick={() => plans.refetch()}>Try again</Button>}
@@ -71,7 +71,7 @@ export function PlansView() {
   }
 
   if (plans.data.length === 0) {
-    return <EmptyState icon="🗓️" title="No plans available yet" />;
+    return <EmptyState icon="ðŸ-“ï¸" title="No plans available yet" />;
   }
 
   return (
@@ -106,12 +106,12 @@ export function PlansView() {
 
               <ul className="mt-4 space-y-1.5 text-sm text-navy-900">
                 <li>
-                  ✓{" "}
+                  âœ“{" "}
                   {plan.classLimitPerMonth === null
                     ? "Unlimited classes"
                     : `${plan.classLimitPerMonth} classes per month`}
                 </li>
-                <li>✓ Full gym floor access</li>
+                <li>âœ“ Full gym floor access</li>
               </ul>
 
               <div className="mt-6 flex-1" />
