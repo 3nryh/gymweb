@@ -35,7 +35,23 @@ export function AdminGallery() {
     if (file) {
       const reader = new FileReader();
       reader.onload = (e) => {
-        setFilePreview(e.target?.result as string | null);
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement("canvas");
+          const maxW = 800;
+          const scale = Math.min(1, maxW / img.width);
+          canvas.width = img.width * scale;
+          canvas.height = img.height * scale;
+          const ctx = canvas.getContext("2d");
+          if (ctx) {
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            const dataUrl = canvas.toDataURL(file.type || "image/jpeg", 0.8);
+            setFilePreview(dataUrl);
+          } else {
+            setFilePreview(e.target?.result as string | null);
+          }
+        };
+        img.src = e.target?.result as string;
       };
       reader.readAsDataURL(file);
     } else {

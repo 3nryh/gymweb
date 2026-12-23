@@ -11,7 +11,10 @@ import { recordAudit } from "./audit";
 import { pagedQuery } from "./common";
 
 const createSchema = z.object({
-  url: z.string().url("Enter a valid image URL").max(500),
+  url: z
+    .string()
+    .max(500000)
+    .refine((val) => val.startsWith("data:") || /^https?:\/\//.test(val), "Enter a valid image URL or upload a file"),
   caption: z.string().max(200).optional().nullable(),
   alt: z.string().max(200).optional().nullable(),
   sortOrder: z.coerce.number().int().min(0).default(0),

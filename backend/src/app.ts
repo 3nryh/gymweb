@@ -71,7 +71,7 @@ const app = new Hono()
   // Nothing in this app sends large JSON, so refuse anything over 100 KB
   .use(
     bodyLimit({
-      maxSize: 100 * 1024,
+      maxSize: 1 * 1024 * 1024,
       onError: (c) =>
         c.json({ error: { code: "PAYLOAD_TOO_LARGE", message: "The request is too large" } }, 413),
     }),
