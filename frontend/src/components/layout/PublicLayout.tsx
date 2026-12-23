@@ -85,7 +85,7 @@ export function PublicLayout() {
         </PageTransition>
       </main>
 
-      <footer className="border-t border-gold-500 bg-white py-6 text-center text-sm text-navy-900 print:hidden">
+      <footer className="border-t border-gold-500 bg-navy-900 py-6 text-center text-sm text-white print:hidden">
         &copy; {new Date().getFullYear()} {APP_NAME}
       </footer>
     </div>

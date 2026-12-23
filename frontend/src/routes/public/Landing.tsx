@@ -253,26 +253,26 @@ export function Landing() {
       </section>
 
       {/* Footer */}
-      <footer className="py-16 px-4 border-t border-gold-500 bg-white">
+      <footer className="py-16 px-4 border-t border-gold-500 bg-navy-900 text-white">
         <div className="mx-auto max-w-6xl">
           <div className="flex flex-col md:flex-row justify-between items-center gap-8">
             <div className="flex items-center gap-3">
               <div className="h-8 w-8 rounded-full bg-gold-500 flex items-center justify-center text-navy-900 font-bold text-lg">HB</div>
-              <span className="font-bold text-navy-900 text-xl">HBstudio</span>
+              <span className="font-bold text-white text-xl">HBstudio</span>
             </div>
-            <nav className="flex gap-8 text-sm text-navy-900">
+            <nav className="flex gap-8 text-sm text-white">
               <Link to="/" className="hover:text-gold-500 transition-colors">Home</Link>
               <Link to="/plans" className="hover:text-gold-500 transition-colors">Plans</Link>
               <Link to="/contact" className="hover:text-gold-500 transition-colors">Contact</Link>
               <Link to="/login" className="hover:text-gold-500 transition-colors">Sign in</Link>
             </nav>
-            <div className="flex gap-6 text-gold-600 text-sm">
+            <div className="flex gap-6 text-gold-400 text-sm">
               <a href="#" className="hover:text-gold-800 transition-colors" aria-label="Instagram">📷</a>
               <a href="#" className="hover:text-gold-800 transition-colors" aria-label="Twitter">𝕏</a>
               <a href="#" className="hover:text-gold-800 transition-colors" aria-label="WhatsApp">💬</a>
             </div>
           </div>
-          <p className="mt-12 text-center text-xs text-navy-900/60">
+          <p className="mt-12 text-center text-xs text-white/60">
             &copy; {new Date().getFullYear()} HBstudio. Built for consistent training.
           </p>
         </div>
