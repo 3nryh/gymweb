@@ -12,20 +12,20 @@ export function PublicLayout() {
 
   return (
     <div className="flex min-h-screen flex-col">
-      <header className="border-b border-gold-500 bg-white print:hidden">
+      <header className="border-b border-gold-500 bg-navy-900 print:hidden">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
           {/* Brand: logo (HB in circle) + name */}
-          <Link to="/" className="flex items-center gap-2 text-lg font-bold tracking-tight text-navy-900">
+          <Link to="/" className="flex items-center gap-2 text-lg font-bold tracking-tight text-white">
             <div className="h-8 w-8 rounded-full bg-gold-500 flex items-center justify-center text-navy-900 font-bold text-lg">HB</div>
             <span>{APP_NAME}</span>
           </Link>
 
           {/* Desktop navigation: Plans, Contact, Sign in (no hamburger on desktop) */}
           <nav className="hidden md:flex items-center gap-3">
-            <Link to="/plans" className={buttonStyles("ghost", "sm")}>
+            <Link to="/plans" className={buttonStyles("ghostLight", "sm")}>
               Plans
             </Link>
-            <Link to="/contact" className={buttonStyles("ghost", "sm")}>
+            <Link to="/contact" className={buttonStyles("ghostLight", "sm")}>
               Contact
             </Link>
             {me ? (
@@ -47,7 +47,7 @@ export function PublicLayout() {
             <button
               type="button"
               onClick={() => setMenuOpen(!menuOpen)}
-              className="rounded-lg p-2 text-navy-900 hover:bg-white"
+              className="rounded-lg p-2 text-white hover:bg-white/10"
               aria-label="Open menu"
             >
               ☰
@@ -57,21 +57,21 @@ export function PublicLayout() {
 
         {/* Mobile hamburger dropdown */}
         {menuOpen && (
-          <div className="md:hidden border-b border-gold-500 bg-white px-4 py-3 space-y-2">
-            <Link to="/" className="block rounded-lg px-3 py-2 text-sm text-navy-900 hover:bg-white">
+          <div className="md:hidden border-b border-gold-500 bg-navy-900 px-4 py-3 space-y-2">
+            <Link to="/" className="block rounded-lg px-3 py-2 text-sm text-white hover:bg-white/10">
               Home
             </Link>
-            <Link to="/plans" className="block rounded-lg px-3 py-2 text-sm text-navy-900 hover:bg-white">
+            <Link to="/plans" className="block rounded-lg px-3 py-2 text-sm text-white hover:bg-white/10">
               Plans
             </Link>
-            <Link to="/contact" className="block rounded-lg px-3 py-2 text-sm text-navy-900 hover:bg-white">
+            <Link to="/contact" className="block rounded-lg px-3 py-2 text-sm text-white hover:bg-white/10">
               Contact
             </Link>
-            <Link to="/login" className="block rounded-lg px-3 py-2 text-sm text-navy-900 hover:bg-white">
+            <Link to="/login" className="block rounded-lg px-3 py-2 text-sm text-white hover:bg-white/10">
               Sign in
             </Link>
             {me && (
-              <Link to={homeFor(me)} className="block rounded-lg px-3 py-2 text-sm text-navy-900 hover:bg-white bg-white/30">
+              <Link to={homeFor(me)} className="block rounded-lg px-3 py-2 text-sm text-gold-300 hover:bg-white/10 bg-gold-500/20">
                 Open dashboard
               </Link>
             )}

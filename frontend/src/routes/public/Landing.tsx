@@ -75,20 +75,27 @@ export function Landing() {
 
   return (
     <div>
-      {/* Hero — dark navy background with gold accent */}
-      <section className="relative overflow-hidden py-24 md:py-36 px-4">
-        <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
+{/* Hero — treadmill image over navy with gold accents */}
+      <section className="relative overflow-hidden bg-navy-900 py-24 md:py-36 px-4">
+        <img
+          src="https://plus.unsplash.com/premium_photo-1661301057249-bd008eebd06a?auto=format&fit=crop&w=1600&q=80"
+          alt=""
+          aria-hidden="true"
+          className="absolute inset-0 h-full w-full object-cover opacity-50"
+        />
+        <div className="absolute inset-0 bg-navy-900/60" aria-hidden="true" />
+        <div className="pointer-events-none absolute inset-0" aria-hidden="true">
           <div className="absolute -right-24 -top-24 h-[500px] w-[500px] rounded-full bg-gold-500/10 blur-[120px]" />
-          <div className="absolute -bottom-24 -left-24 h-[400px] w-[400px] rounded-full bg-navy-900/5 blur-[100px]" />
+          <div className="absolute -bottom-24 -left-24 h-[400px] w-[400px] rounded-full bg-white/5 blur-[100px]" />
         </div>
 
         <div className="relative z-10 mx-auto max-w-5xl text-center">
           <div className="h-8 w-8 rounded-full bg-gold-500 flex items-center justify-center text-navy-900 font-bold text-lg">HB</div>
-          <h1 className="mt-8 text-5xl font-extrabold tracking-tight text-navy-900 sm:text-7xl md:text-8xl">
+          <h1 className="mt-8 text-5xl font-extrabold tracking-tight text-white sm:text-7xl md:text-8xl">
             Build strength.<br />
-<span className="text-gold-500">Track every rep.</span>
+            <span className="text-gold-400">Track every rep.</span>
           </h1>
-          <p className="mt-8 max-w-2xl mx-auto text-lg text-navy-900/90 leading-relaxed">
+          <p className="mt-8 max-w-2xl mx-auto text-lg text-white/80 leading-relaxed">
             Your membership, class bookings and workout history in one place. Built for the way you actually train.
           </p>
           <div className="mt-12 flex flex-wrap justify-center gap-4">
