@@ -64,7 +64,7 @@ export function Landing() {
   const [itemsPerSlide, setItemsPerSlide] = useState(3);
 
   useEffect(() => {
-    const update = () => setItemsPerSlide(window.innerWidth < 640 ? 1 : 3);
+    const update = () => setItemsPerSlide(window.innerWidth < 640 ? 1 : 4);
     update();
     window.addEventListener("resize", update);
     return () => window.removeEventListener("resize", update);
