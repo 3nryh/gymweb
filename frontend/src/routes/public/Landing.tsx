@@ -389,8 +389,8 @@ export function Landing() {
               <h3 className="text-sm font-bold uppercase tracking-wider text-gold-400">Quick links</h3>
               <nav className="flex flex-col gap-3">
                 <Link to="/" className="w-fit text-sm text-white/80 hover:text-gold-400 transition-colors">Home</Link>
-                <Link to="/classes" className="w-fit text-sm text-white/80 hover:text-gold-400 transition-colors">Classes</Link>
-                <Link to="/plans" className="w-fit text-sm text-white/80 hover:text-gold-400 transition-colors">Membership plans</Link>
+                <Link to="/about" className="w-fit text-sm text-white/80 hover:text-gold-400 transition-colors">About us</Link>
+                <Link to="/plans" className="w-fit text-sm text-white/80 hover:text-gold-400 transition-colors">Plans</Link>
                 <Link to="/contact" className="w-fit text-sm text-white/80 hover:text-gold-400 transition-colors">Contact</Link>
                 <Link to="/login" className="w-fit text-sm text-white/80 hover:text-gold-400 transition-colors">Sign in</Link>
               </nav>
