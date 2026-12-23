@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-explicit-any -- db is `any` in client.ts */
 import { count, desc, eq } from "drizzle-orm";
 import { Hono } from "hono";
 import { z } from "zod";

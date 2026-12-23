@@ -158,7 +158,7 @@ export function Landing() {
                 number: "06",
                 detail: "Form guidance included",
               },
-            ].map((item, i) => (
+            ].map((item) => (
               <div
                 key={item.title}
                 className="group relative rounded-3xl border border-gold-500/20 bg-white/5 p-8 hover:border-gold-500/50 hover:bg-white/10 transition-all duration-300"
