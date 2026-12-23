@@ -19,6 +19,7 @@ import { homeFor, meQuery, type Me } from "./lib/session";
 import { queryClient } from "./lib/queryClient";
 import { AdminClasses } from "./routes/admin/Classes";
 import { FrontDesk } from "./routes/admin/FrontDesk";
+import { AdminGallery } from "./routes/admin/Gallery";
 import { AdminMessages } from "./routes/admin/Messages";
 import { Members } from "./routes/admin/Members";
 import { Overview } from "./routes/admin/Overview";
@@ -38,6 +39,7 @@ import { Profile } from "./routes/member/Profile";
 import { Progress } from "./routes/member/Progress";
 import { Workouts } from "./routes/member/Workouts";
 import { Contact } from "./routes/public/Contact";
+import { About } from "./routes/public/About";
 import { ForgotPassword } from "./routes/public/ForgotPassword";
 import { Landing } from "./routes/public/Landing";
 import { Login } from "./routes/public/Login";
@@ -90,6 +92,12 @@ const landingRoute = createRoute({
   getParentRoute: () => publicLayout,
   path: "/",
   component: Landing,
+});
+
+const aboutRoute = createRoute({
+  getParentRoute: () => publicLayout,
+  path: "/about",
+  component: About,
 });
 
 const publicPlansRoute = createRoute({
@@ -292,9 +300,16 @@ const adminFrontDeskRoute = createRoute({
   component: FrontDesk,
 });
 
+const adminGalleryRoute = createRoute({
+  getParentRoute: () => adminRoute,
+  path: "/gallery",
+  component: AdminGallery,
+});
+
 const routeTree = rootRoute.addChildren([
   publicLayout.addChildren([
     landingRoute,
+    aboutRoute,
     publicPlansRoute,
     contactRoute,
     loginRoute,
@@ -328,6 +343,7 @@ const routeTree = rootRoute.addChildren([
     adminPaymentsRoute,
     adminMessagesRoute,
     adminFrontDeskRoute,
+    adminGalleryRoute,
   ]),
 ]);
 

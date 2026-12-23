@@ -1,17 +1,8 @@
 import { Link } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { buttonStyles } from "../../components/ui/Button";
-import { Card } from "../../components/ui/Card";
 import { MuscleMap } from "../../components/visuals/MuscleMap";
-
-const WHAT_WE_OFFER = [
-  { title: "Class Booking", text: "Browse the live schedule and book your spot in seconds. Join the waitlist when a class is full.", icon: "📅" },
-  { title: "Workout Tracking", text: "Log every set, rep and weight. Watch your strength curve climb over time.", icon: "📈" },
-  { title: "Progress Charts", text: "Visual weekly volume, personal records and exercise progress at a glance.", icon: "🏆" },
-  { title: "QR Check-in", text: "Scan the front-desk QR code to check in and keep your streak going.", icon: "📱" },
-  { title: "Membership Plans", text: "Flexible plans that fit how often you train. Switch or renew anytime.", icon: "💳" },
-  { title: "Expert Trainers", text: "Certified trainers guide your form and programming so you train safely.", icon: "👨‍🏫" },
-];
+import { API_URL } from "../../lib/config";
 
 const FAQS = [
   {
@@ -60,6 +51,14 @@ const TESTIMONIALS = [
 export function Landing() {
   const [openFaq, setOpenFaq] = useState<Set<number>>(new Set());
   const [selectedMuscle, setSelectedMuscle] = useState<string | null>(null);
+  const [galleryPhotos, setGalleryPhotos] = useState<Array<{ id: string; url: string; caption?: string | null; alt?: string | null }>>([]);
+
+  useEffect(() => {
+    fetch(`${API_URL}/v1/gallery`)
+      .then((r) => r.json())
+      .then((data) => setGalleryPhotos(data.data ?? []))
+      .catch(() => {});
+  }, []);
 
   const toggleFaq = (i: number) => {
     setOpenFaq((prev) => {
@@ -75,7 +74,7 @@ export function Landing() {
 {/* Hero — treadmill image over navy with gold accents */}
       <section className="relative overflow-hidden bg-navy-900 py-24 md:py-36 px-4">
         <img
-          src="https://plus.unsplash.com/premium_photo-1671631630555-1cb3ffa7dfe6?auto=format&fit=crop&w=1600&q=80"
+          src="https://images.unsplash.com/photo-1723117418183-2422c62a5a75?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
           alt=""
           aria-hidden="true"
           className="absolute inset-0 h-full w-full object-cover"
@@ -105,21 +104,86 @@ export function Landing() {
         </div>
       </section>
 
-      {/* What we offer — light background with navy cards */}
-      <section className="py-24 px-4 bg-white">
+      {/* What we offer — professional feature grid */}
+      <section className="py-28 px-4 bg-navy-900 text-white">
         <div className="mx-auto max-w-6xl">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold tracking-tight text-navy-900">Everything you need to train</h2>
-            <p className="mt-6 text-navy-900/70 text-lg">From booking your first class to hitting a personal record.</p>
+          <div className="text-center mb-20">
+            <div className="inline-flex items-center gap-2 rounded-full bg-gold-500/10 px-6 py-2 mb-6 border border-gold-500/20 text-gold-300 text-sm font-medium uppercase tracking-wider">
+              <span className="text-gold-400">★</span> Our services
+            </div>
+            <h2 className="text-5xl font-extrabold tracking-tight sm:text-6xl">
+              Everything you need to<br />
+              <span className="text-gold-400">train like a pro</span>
+            </h2>
+            <p className="mt-8 text-xl text-white/70 max-w-2xl mx-auto leading-relaxed">
+              From your first class to your next personal record, HBstudio gives you the tools, schedule,
+              and support to stay consistent — no guesswork, no hidden fees.
+            </p>
           </div>
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {WHAT_WE_OFFER.map((item) => (
-              <div key={item.title} className={buttonStyles("secondary", "md")}>
-                <Card title={item.title} description={item.text}>
-                  <div className="text-3xl text-center">{item.icon}</div>
-                </Card>
+          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+            {[
+              {
+                title: "Class Booking",
+                text: "Browse the live schedule, filter by muscle or trainer, and reserve your spot in seconds. Join the waitlist when a class fills up.",
+                icon: "📅",
+                detail: "Book up to 14 days ahead",
+              },
+              {
+                title: "Workout Tracking",
+                text: "Log every set, rep, and weight. Watch your strength curve climb over time with weekly volume and personal records.",
+                icon: "📈",
+                detail: "Unlimited exercise logs",
+              },
+              {
+                title: "Progress Charts",
+                text: "Visual weekly volume, exercise progress, and personal records at a glance. See what's working and what's not.",
+                icon: "🏆",
+                detail: "12-week volume trends",
+              },
+              {
+                title: "QR Check-in",
+                text: "Scan the front-desk QR code to check in when you arrive. Each check-in keeps your visit streak alive.",
+                icon: "📱",
+                detail: "Instant check-in",
+              },
+              {
+                title: "Membership Plans",
+                text: "Flexible plans that fit how often you train. Switch or renew anytime from your dashboard — no contracts.",
+                icon: "💳",
+                detail: "Cancel anytime",
+              },
+              {
+                title: "Expert Trainers",
+                text: "Certified trainers guide your form and programming so you train safely and get results faster.",
+                icon: "👨‍🏫",
+                detail: "Form guidance included",
+              },
+            ].map((item) => (
+              <div
+                key={item.title}
+                className="group relative rounded-3xl border border-gold-500/20 bg-white/5 p-8 hover:border-gold-500/50 hover:bg-white/10 transition-all duration-300"
+              >
+                <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-gold-500/10 text-gold-400 group-hover:bg-gold-500 group-hover:text-navy-900 transition-colors mb-6">
+                  {item.icon}
+                </div>
+                <h3 className="text-xl font-bold text-white mb-3 group-hover:text-gold-400 transition-colors">
+                  {item.title}
+                </h3>
+                <p className="text-white/60 text-sm leading-relaxed mb-4">
+                  {item.text}
+                </p>
+                <div className="flex items-center gap-1 text-xs font-medium text-gold-400">
+                  <span className="text-gold-300">{item.detail}</span>
+                  <span className="w-px h-3 bg-gold-500/30 mx-1" />
+                  <span className="text-white/50">tap to explore</span>
+                </div>
               </div>
             ))}
+          </div>
+          <div className="mt-20 flex justify-center">
+            <Link to="/classes" className={buttonStyles("primary", "md")}>
+              Browse all classes
+            </Link>
           </div>
         </div>
       </section>
@@ -154,6 +218,36 @@ export function Landing() {
                 <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-gold-500 text-navy-900 font-bold">{s.step}</div>
                 <h3 className="mt-6 text-xl font-bold text-navy-900">{s.title}</h3>
                 <p className="mt-3 text-navy-900/70">{s.text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Gallery — real gym photos */}
+      <section className="py-24 px-4 bg-white">
+        <div className="mx-auto max-w-6xl">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold tracking-tight text-navy-900">Inside HBstudio</h2>
+            <p className="mt-6 text-navy-900/70 text-lg">Real spaces, real equipment, real results.</p>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" id="gallery-grid">
+            {galleryPhotos.map((photo) => (
+              <div
+                key={photo.id}
+                className="rounded-3xl overflow-hidden border border-gold-500/20 bg-white shadow-sm group hover:shadow-gold-500/20 transition-all duration-300"
+              >
+                <img
+                  src={photo.url}
+                  alt={photo.alt ?? photo.caption ?? "Gym photo"}
+                  className="h-48 w-full object-cover group-hover:scale-105 transition-transform duration-300"
+                  loading="lazy"
+                />
+                {photo.caption && (
+                  <div className="p-4">
+                    <p className="text-sm font-medium text-navy-900">{photo.caption}</p>
+                  </div>
+                )}
               </div>
             ))}
           </div>
@@ -234,45 +328,41 @@ export function Landing() {
         </div>
       </section>
 
-      {/* CTA banner — gold on navy */}
-      <section className="py-20 px-4 bg-navy-900 text-white">
-        <div className="mx-auto max-w-4xl rounded-3xl border border-gold-500/30 bg-white/5 p-12 text-center">
-          <h2 className="text-4xl font-bold tracking-tight text-white">Ready to start training?</h2>
-          <p className="mt-4 text-gold-300 text-lg">Create your account and book your first class today.</p>
-          <div className="mt-8 flex flex-wrap justify-center gap-4">
-            <Link to="/register" className={buttonStyles("primary", "lg")}>
-              Start training — Create account
-            </Link>
-            <Link to="/plans" className={buttonStyles("secondary", "lg")}>
-              View membership plans
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* Footer */}
-      <footer className="py-16 px-4 border-t border-gold-500 bg-navy-900 text-white">
+      {/* CTA + footer merged — navy */}
+      <footer className="py-20 px-4 border-t border-gold-500 bg-navy-900 text-white">
         <div className="mx-auto max-w-6xl">
-          <div className="flex flex-col md:flex-row justify-between items-center gap-8">
-            <div className="flex items-center gap-3">
-              <div className="h-8 w-8 rounded-full bg-gold-500 flex items-center justify-center text-navy-900 font-bold text-lg">HB</div>
-              <span className="font-bold text-white text-xl">HBstudio</span>
+          <div className="grid gap-12 lg:grid-cols-3 lg:gap-16">
+            <div className="space-y-6">
+              <div className="flex items-center gap-3">
+                <div className="h-8 w-8 rounded-full bg-gold-500 flex items-center justify-center text-navy-900 font-bold text-lg">HB</div>
+                <span className="font-bold text-white text-xl">HBstudio</span>
+              </div>
+              <p className="text-white/60 text-sm leading-relaxed">
+                Your membership, class bookings and workout history in one place. Built for the way you actually train.
+              </p>
             </div>
-            <nav className="flex gap-8 text-sm text-white">
-              <Link to="/" className="hover:text-gold-500 transition-colors">Home</Link>
-              <Link to="/plans" className="hover:text-gold-500 transition-colors">Plans</Link>
-              <Link to="/contact" className="hover:text-gold-500 transition-colors">Contact</Link>
-              <Link to="/login" className="hover:text-gold-500 transition-colors">Sign in</Link>
-            </nav>
-            <div className="flex gap-6 text-gold-400 text-sm">
-              <a href="#" className="hover:text-gold-800 transition-colors" aria-label="Instagram">📷</a>
-              <a href="#" className="hover:text-gold-800 transition-colors" aria-label="Twitter">𝕏</a>
-              <a href="#" className="hover:text-gold-800 transition-colors" aria-label="WhatsApp">💬</a>
+            <div className="space-y-4">
+              <h3 className="text-sm font-bold uppercase tracking-wider text-gold-400">Quick links</h3>
+              <nav className="space-y-3">
+                <Link to="/" className="text-sm text-white/80 hover:text-gold-400 transition-colors">Home</Link>
+                <Link to="/classes" className="text-sm text-white/80 hover:text-gold-400 transition-colors">Classes</Link>
+                <Link to="/plans" className="text-sm text-white/80 hover:text-gold-400 transition-colors">Membership plans</Link>
+                <Link to="/contact" className="text-sm text-white/80 hover:text-gold-400 transition-colors">Contact</Link>
+                <Link to="/login" className="text-sm text-white/80 hover:text-gold-400 transition-colors">Sign in</Link>
+              </nav>
+            </div>
+            <div className="space-y-4">
+              <h3 className="text-sm font-bold uppercase tracking-wider text-gold-400">Get started</h3>
+              <div className="mt-4 flex flex-col gap-3">
+                <Link to="/register" className={buttonStyles("primary", "md")}>
+                  Create account — Start training
+                </Link>
+                <Link to="/plans" className={buttonStyles("secondary", "md")}>
+                  View membership plans
+                </Link>
+              </div>
             </div>
           </div>
-          <p className="mt-12 text-center text-xs text-white/60">
-            &copy; {new Date().getFullYear()} HBstudio. Built for consistent training.
-          </p>
         </div>
       </footer>
     </div>

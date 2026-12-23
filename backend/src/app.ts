@@ -12,6 +12,7 @@ import { requestLogger } from "./middleware/requestLogger";
 import { runAllJobs } from "./jobs/runner";
 import { safeEqual } from "./lib/safeEqual";
 import { adminRoutes } from "./modules/admin/routes";
+import { galleryRoutes } from "./modules/gallery";
 import { bookingsRoutes } from "./modules/bookings/routes";
 import { classesRoutes, sessionsRoutes } from "./modules/classes/routes";
 import { checkinsRoutes } from "./modules/checkins/routes";
@@ -135,7 +136,8 @@ const app = new Hono()
   .route("/v1/checkins", checkinsRoutes)
   .route("/v1/exercises", exercisesRoutes)
   .route("/v1/workouts", workoutsRoutes)
-  .route("/v1/admin", adminRoutes);
+  .route("/v1/admin", adminRoutes)
+  .route("/v1/gallery", galleryRoutes);
 
 app.onError(errorHandler);
 app.notFound(notFoundHandler);

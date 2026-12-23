@@ -9,6 +9,7 @@ const nav: NavItem[] = [
   { to: "/admin/subscriptions", label: "Subscriptions" },
   { to: "/admin/payments", label: "Payments" },
   { to: "/admin/messages", label: "Messages" },
+  { to: "/admin/gallery", label: "Gallery" },
   { to: "/admin/front-desk", label: "Front desk" },
   { to: "/app", label: "Member view" },
 ];

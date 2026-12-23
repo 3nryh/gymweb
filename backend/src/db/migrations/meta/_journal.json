@@ -1,5 +1,5 @@
 {
-  "version": "7",
+  "version": 7,
   "dialect": "postgresql",
   "entries": [
     {
@@ -14,6 +14,13 @@
       "version": 7,
       "when": 1797950334999,
       "tag": "0002_add-deleted-at",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": 7,
+      "when": 1797950334999,
+      "tag": "0003_add-gallery-photos",
       "breakpoints": true
     }
   ]

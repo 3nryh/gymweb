@@ -1,5 +1,6 @@
 import {
   index,
+  integer,
   jsonb,
   pgEnum,
   pgTable,
@@ -50,5 +51,15 @@ export const auditLogs = pgTable("audit_logs", {
   entity: text("entity").notNull(),
   entityId: text("entity_id"),
   meta: jsonb("meta"),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
+/** Public landing-page gallery photos. Admins add/remove them; anyone can list them. */
+export const galleryPhotos = pgTable("gallery_photos", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  url: text("url").notNull(),
+  caption: text("caption"),
+  alt: text("alt"),
+  sortOrder: integer("sort_order").notNull().default(0),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 });

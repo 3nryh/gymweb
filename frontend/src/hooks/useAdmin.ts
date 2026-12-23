@@ -14,6 +14,7 @@ export type AdminClass = InferResponseType<typeof api.v1.admin.classes.$get, 200
 export type AdminSession = InferResponseType<typeof api.v1.admin.sessions.$get, 200>["data"][number];
 export type AdminAudit = InferResponseType<typeof api.v1.admin.audit.$get, 200>["data"][number];
 export type AdminTrainer = InferResponseType<typeof api.v1.admin.trainers.$get, 200>["data"][number];
+export type AdminGalleryPhoto = InferResponseType<typeof api.v1.admin.gallery.$get, 200>["data"][number];
 
 const PAGE_SIZE = 20;
 
@@ -126,6 +127,44 @@ export function useAdminTrainers() {
   return useQuery({
     queryKey: ["admin", "trainers"],
     queryFn: async () => unwrap<AdminTrainer[]>(await api.v1.admin.trainers.$get()),
+  });
+}
+
+export function useAdminGallery(p: { page?: number }) {
+  return useQuery({
+    queryKey: ["admin", "gallery", p.page ?? 1],
+    placeholderData: keepPreviousData,
+    queryFn: async () =>
+      unwrapPage<AdminGalleryPhoto>(
+        await api.v1.admin.gallery.$get({ query: { page: String(p.page ?? 1), pageSize: "20" } }),
+      ),
+  });
+}
+
+export function useCreateGalleryPhoto() {
+  const refresh = useRefreshAdmin();
+  return useMutation({
+    mutationFn: async (input: { url: string; caption?: string | null; alt?: string | null; sortOrder?: number }) =>
+      unwrap<unknown>(
+        await api.v1.admin.gallery.$post({
+          json: {
+            url: input.url,
+            caption: input.caption ?? null,
+            alt: input.alt ?? null,
+            sortOrder: input.sortOrder ?? 0,
+          },
+        }),
+      ),
+    onSuccess: refresh,
+  });
+}
+
+export function useDeleteGalleryPhoto() {
+  const refresh = useRefreshAdmin();
+  return useMutation({
+    mutationFn: async (id: string) =>
+      unwrap<unknown>(await api.v1.admin.gallery[":id"].$delete({ param: { id } })),
+    onSuccess: refresh,
   });
 }
 

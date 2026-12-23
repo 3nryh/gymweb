@@ -20,8 +20,11 @@ export function PublicLayout() {
             <span>{APP_NAME}</span>
           </Link>
 
-          {/* Desktop navigation: Plans, Contact, Sign in (no hamburger on desktop) */}
+          {/* Desktop navigation: About, Plans, Contact, Sign in (no hamburger on desktop) */}
           <nav className="hidden md:flex items-center gap-3">
+            <Link to="/about" className={buttonStyles("ghostLight", "sm")}>
+              About us
+            </Link>
             <Link to="/plans" className={buttonStyles("ghostLight", "sm")}>
               Plans
             </Link>
@@ -60,6 +63,9 @@ export function PublicLayout() {
           <div className="absolute top-full left-0 right-0 z-50 md:hidden border-b border-gold-500 bg-navy-900 px-4 py-3 space-y-2 shadow-lg">
             <Link to="/" className="block rounded-lg px-3 py-2 text-sm text-white hover:bg-white/10">
               Home
+            </Link>
+            <Link to="/about" className="block rounded-lg px-3 py-2 text-sm text-white hover:bg-white/10">
+              About us
             </Link>
             <Link to="/plans" className="block rounded-lg px-3 py-2 text-sm text-white hover:bg-white/10">
               Plans
