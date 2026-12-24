@@ -70,28 +70,9 @@ export function AppShell({ title, nav, children }: Props) {
         </nav>
         {me && (
           <div className="md:hidden px-3 pb-6 border-t border-white/10 mt-auto">
-            <div className="flex items-center gap-2 px-2 mb-3">
-              <span className="text-sm font-medium text-white">{me.name}</span>
-              <span className="text-xs text-gold-400">{me.email}</span>
-              <Link
-                to="/app/notifications"
-                className="ml-auto relative rounded-lg p-1 text-lg text-white hover:bg-white/10"
-                aria-label={unread > 0 ? `${unread} unread notifications` : "Notifications"}
-                onClick={() => setSidebar(false)}
-              >
-                <span aria-hidden="true" className="text-navy-900">
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5">
-                    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
-                    <path d="M13.73 21a2 2 0 0 1-3.46 0" />
-                  </svg>
-                </span>
-                {unread > 0 && (
-                  <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-gold-500 px-0.5 text-[10px] font-bold text-navy-900">
-                    {unread > 9 ? "9+" : unread}
-                  </span>
-                )}
-              </Link>
-            </div>
+            <span className="block px-2 text-sm font-medium text-white mb-3">
+              {me.name}
+            </span>
             <Button variant="secondary" size="sm" className="w-full mt-3 text-navy-900" onClick={onLogout}>
               Sign out
             </Button>
@@ -112,18 +93,14 @@ export function AppShell({ title, nav, children }: Props) {
             </button>
             <h1 className="text-lg font-semibold text-navy-900">{title}</h1>
           </div>
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2">
             {me && (
-              <div className="hidden sm:flex flex-col text-right">
-                <p className="text-sm font-medium text-navy-900">{me.name}</p>
-                <p className="text-xs text-navy-900">{me.email}</p>
-              </div>
-            )}
-            <Button variant="secondary" size="sm" className="hidden sm:block" onClick={onLogout}>
-              Sign out
-            </Button>
-            {me && (
-              <div className="relative rounded-lg p-2 text-lg text-navy-900 hover:bg-white sm:flex">
+              <>
+                <div className="hidden sm:flex flex-col text-right">
+                  <p className="text-sm font-medium text-navy-900">{me.name}</p>
+                  <p className="text-xs text-navy-900">{me.email}</p>
+                </div>
+                <div className="relative rounded-lg p-2 text-lg text-navy-900 hover:bg-white">
                 <Link
                   to="/app/notifications"
                   className="block"
@@ -142,28 +119,11 @@ export function AppShell({ title, nav, children }: Props) {
                   )}
                 </Link>
               </div>
+            </>
             )}
-            {me && (
-              <div className="relative rounded-lg p-2 text-lg text-navy-900 hover:bg-white sm:hidden">
-                <Link
-                  to="/app/notifications"
-                  className="block"
-                  aria-label={unread > 0 ? `${unread} unread notifications` : "Notifications"}
-                >
-                  <span aria-hidden="true" className="text-navy-900">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5">
-                      <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
-                      <path d="M13.73 21a2 2 0 0 1-3.46 0" />
-                    </svg>
-                  </span>
-                  {unread > 0 && (
-                    <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-gold-500 px-0.5 text-[10px] font-bold text-navy-900">
-                      {unread > 9 ? "9+" : unread}
-                    </span>
-                  )}
-                </Link>
-              </div>
-            )}
+            <Button variant="secondary" size="sm" onClick={onLogout}>
+              Sign out
+            </Button>
           </div>
         </header>
 
