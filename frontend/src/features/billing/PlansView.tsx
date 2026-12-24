@@ -62,7 +62,7 @@ export function PlansView() {
   if (plans.isError || !plans.data) {
     return (
       <EmptyState
-        icon="âš ï¸"
+        icon=""
         title="Could not load plans"
         description="The server may be waking up. Give it a moment and try again."
         action={<Button onClick={() => plans.refetch()}>Try again</Button>}
@@ -71,7 +71,7 @@ export function PlansView() {
   }
 
   if (plans.data.length === 0) {
-    return <EmptyState icon="ðŸ-“ï¸" title="No plans available yet" />;
+    return <EmptyState icon="" title="No plans available yet" />;
   }
 
   return (

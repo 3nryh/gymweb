@@ -60,7 +60,7 @@ export function ScheduleView({ filters }: { filters: ClassFilters }) {
   if (sessions.isError) {
     return (
       <EmptyState
-        icon="âš ï¸"
+        icon=""
         title="Could not load the schedule"
         description="The server may be waking up. Give it a moment and try again."
         action={<Button onClick={() => sessions.refetch()}>Try again</Button>}
@@ -100,7 +100,7 @@ export function ScheduleView({ filters }: { filters: ClassFilters }) {
 
       {todays.length === 0 ? (
         <EmptyState
-          icon="ðŸ-“ï¸"
+          icon=""
           title="No classes on this day"
           description={
             filters.muscle || filters.difficulty || filters.trainerId

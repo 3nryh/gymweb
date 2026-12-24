@@ -48,7 +48,7 @@ export function Progress() {
     }
     if (metric === "volume") {
       return {
-        title: "Training volume (sets Ã- reps Ã- kg)",
+        title: "Training volume (sets × reps × kg)",
         unit: "kg",
         data: points.map((p) => ({ label: formatDayKey(p.date), value: p.volumeKg })),
       };
@@ -84,7 +84,7 @@ export function Progress() {
         />
       </div>
 
-      <Card title="Weekly training volume" description="Total sets Ã- reps Ã- kg per week, last 12 weeks">
+      <Card title="Weekly training volume" description="Total sets × reps × kg per week, last 12 weeks">
         {summary.isLoading ? (
           <div className="flex justify-center py-10 text-navy-900">
             <Spinner />
@@ -97,7 +97,7 @@ export function Progress() {
             data={s.weeklyVolume.map((w) => ({ label: formatDayKey(w.weekStart), value: w.volumeKg }))}
           />
         ) : (
-          <EmptyState icon="ðŸ“Š" title="No training volume yet" description="Log some weighted sets to see your weekly volume." />
+          <EmptyState icon="" title="No training volume yet" description="Log some weighted sets to see your weekly volume." />
         )}
       </Card>
 
@@ -107,7 +107,7 @@ export function Progress() {
             <Spinner />
           </div>
         ) : !records.data || records.data.length === 0 ? (
-          <EmptyState icon="ðŸ“ˆ" title="Nothing to chart yet" description="Log a few workouts and your progress shows up here." />
+          <EmptyState icon="" title="Nothing to chart yet" description="Log a few workouts and your progress shows up here." />
         ) : (
           <div className="space-y-4">
             <div className="grid gap-3 sm:grid-cols-2">
@@ -146,7 +146,7 @@ export function Progress() {
                 )}
               </div>
             ) : (
-              <EmptyState icon="ðŸ“ˆ" title="No data for this exercise in the last year" />
+              <EmptyState icon="" title="No data for this exercise in the last year" />
             )}
           </div>
         )}

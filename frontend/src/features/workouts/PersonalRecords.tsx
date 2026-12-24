@@ -20,7 +20,7 @@ export function PersonalRecords() {
   if (records.isError || !records.data) {
     return (
       <EmptyState
-        icon="âš ï¸"
+        icon=""
         title="Could not load your records"
         action={<Button onClick={() => records.refetch()}>Try again</Button>}
       />
@@ -30,7 +30,7 @@ export function PersonalRecords() {
   if (records.data.length === 0) {
     return (
       <EmptyState
-        icon="ðŸ†"
+        icon=""
         title="No records yet"
         description="Log a workout and your best lifts show up here."
         action={
@@ -48,14 +48,14 @@ export function PersonalRecords() {
         <li key={r.exerciseId} className="rounded-xl border border-gold-500 bg-white p-4 shadow-sm">
           <div className="flex items-start justify-between gap-2">
             <p className="font-semibold text-navy-900">{r.exerciseName}</p>
-            <span aria-hidden="true">ðŸ†</span>
+            
           </div>
 
           {r.usesWeight ? (
             <>
               <p className="mt-2 text-2xl font-extrabold tracking-tight text-navy-900">
                 {formatKg(r.bestWeightKg)}
-                <span className="ml-1 text-base font-medium text-navy-900">Ã- {r.bestWeightReps}</span>
+                <span className="ml-1 text-base font-medium text-navy-900">× {r.bestWeightReps}</span>
               </p>
               <p className="text-xs text-navy-900">Heaviest set, {formatDayKey(r.bestWeightOn)}</p>
               <p className="mt-2 text-sm text-navy-900">

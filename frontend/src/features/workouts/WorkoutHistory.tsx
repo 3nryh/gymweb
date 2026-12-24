@@ -38,7 +38,7 @@ export function WorkoutHistory() {
   if (history.isError || !history.data) {
     return (
       <EmptyState
-        icon="âš ï¸"
+        icon=""
         title="Could not load your workouts"
         action={<Button onClick={() => history.refetch()}>Try again</Button>}
       />
@@ -50,7 +50,7 @@ export function WorkoutHistory() {
   if (rows.length === 0) {
     return (
       <EmptyState
-        icon="ðŸ‹ï¸"
+        icon=""
         title="No workouts logged yet"
         description="Log your first exercise with the form and it will show up here."
       />
@@ -65,7 +65,7 @@ export function WorkoutHistory() {
             <div>
               <p className="font-medium text-navy-900">{w.exerciseName}</p>
               <p className="text-navy-900">
-                {w.sets} Ã- {w.reps}
+                {w.sets} × {w.reps}
                 {w.weightKg > 0 ? ` @ ${formatKg(w.weightKg)}` : " (bodyweight)"}
               </p>
             </div>
@@ -92,7 +92,7 @@ export function WorkoutHistory() {
       >
         {toDelete && (
           <p>
-            {toDelete.exerciseName}, {toDelete.sets} Ã- {toDelete.reps} on {formatDayKey(toDelete.loggedOn)}.
+            {toDelete.exerciseName}, {toDelete.sets} × {toDelete.reps} on {formatDayKey(toDelete.loggedOn)}.
             Your records and charts update.
           </p>
         )}
