@@ -45,10 +45,12 @@ export function Workouts() {
           {tab === "history" ? (
             <WorkoutHistory />
           ) : (
-            <div className="space-y-4 md:grid md:grid-cols-[15rem_1fr] md:gap-5">
+            <div className="space-y-4 md:grid md:grid-cols-[15rem_1fr] md:gap-5 md:items-start">
+            <div className="self-start">
               <Card title="Find by muscle" description="Tap the body to filter">
                 <MuscleMap selected={muscle || null} onSelect={(id) => setMuscle(id ?? "")} showChips={false} />
               </Card>
+            </div>
               <ExerciseLibrary
                 muscle={muscle}
                 onMuscleChange={setMuscle}
