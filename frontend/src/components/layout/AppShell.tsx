@@ -7,7 +7,6 @@ import { APP_NAME } from "../../lib/config";
 import { logout } from "../../lib/session";
 import { useUi } from "../../store/ui";
 import { PageTransition } from "../visuals/animations/PageTransition";
-import { Badge } from "../ui/Badge";
 import { Button } from "../ui/Button";
 
 export type NavItem = { to: string; label: string; exact?: boolean };
@@ -109,9 +108,6 @@ export function AppShell({ title, nav, children }: Props) {
                 <p className="text-sm font-medium text-navy-900">{me.name}</p>
                 <p className="text-xs text-navy-900">{me.email}</p>
               </div>
-              <span className="hidden sm:inline-flex">
-                <Badge tone={me.role === "admin" ? "info" : "neutral"}>{me.role}</Badge>
-              </span>
               <Button variant="secondary" size="sm" onClick={onLogout}>
                 Sign out
               </Button>
