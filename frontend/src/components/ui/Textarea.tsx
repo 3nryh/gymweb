@@ -22,7 +22,7 @@ export function Textarea({ label, error, hint, id, className, ...rest }: Props) 
         rows={4}
         className={cn(
           "block w-full rounded-lg border bg-white px-3 py-2 text-sm text-navy-900 shadow-sm placeholder:text-navy-900 focus:outline-2 focus:outline-offset-0",
-          error ? "border-gold-600 focus:outline-gold-600" : "border-gold-500 focus:outline-gold-500",
+          error ? "border-navy-900 focus:outline-gold-600" : "border-navy-900 focus:outline-navy-900",
           className,
         )}
         {...rest}

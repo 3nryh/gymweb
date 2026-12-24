@@ -3,8 +3,8 @@ import { cn } from "../../lib/cn";
 
 export function Table({ children }: { children: ReactNode }) {
   return (
-    <div className="overflow-x-auto rounded-xl border border-gold-500 bg-white border-gold-500 bg-navy-900">
-      <table className="min-w-full divide-y divide-gold-500 text-sm divide-gold-500">{children}</table>
+    <div className="overflow-x-auto rounded-xl border border-navy-900 bg-white border-navy-900 bg-navy-900">
+      <table className="min-w-full divide-y divide-navy-900 text-sm divide-navy-900">{children}</table>
     </div>
   );
 }
@@ -14,7 +14,7 @@ export function THead({ children }: { children: ReactNode }) {
 }
 
 export function TBody({ children }: { children: ReactNode }) {
-  return <tbody className="divide-y divide-gold-500 divide-gold-500">{children}</tbody>;
+  return <tbody className="divide-y divide-navy-900 divide-navy-900">{children}</tbody>;
 }
 
 export function Tr({ children }: { children: ReactNode }) {

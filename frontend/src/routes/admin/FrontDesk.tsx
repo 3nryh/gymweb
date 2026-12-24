@@ -42,7 +42,7 @@ export function FrontDesk() {
       <div className="grid gap-6 lg:grid-cols-3">
         <Card title="Today's check-in code" description={`Valid for ${formatDayKey(day)} only. It changes every day.`} className="lg:col-span-2">
           <div className="flex flex-col items-center gap-4 py-4">
-            <div className="rounded-2xl border border-gold-500 bg-white p-4">
+            <div className="rounded-2xl border border-navy-900 bg-white p-4">
               <QRCodeSVG value={url} size={260} level="M" />
             </div>
             <p className="text-center text-sm text-navy-900">

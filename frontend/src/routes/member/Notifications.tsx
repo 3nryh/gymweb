@@ -89,7 +89,7 @@ export function Notifications() {
         />
       ) : (
         <>
-          <ul className="divide-y divide-gold-500 overflow-hidden rounded-xl border border-gold-500 bg-white shadow-sm">
+          <ul className="divide-y divide-navy-900 overflow-hidden rounded-xl border border-navy-900 bg-white shadow-sm">
             {rows.map((n) => (
               <li key={n.id}>
                 <button

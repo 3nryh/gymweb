@@ -2,9 +2,9 @@ import { cn } from "../../lib/cn";
 import { useUi, type ToastKind } from "../../store/ui";
 
 const styles: Record<ToastKind, string> = {
-  success: "border-gold-500 bg-white text-navy-900 border-gold-500 bg-navy-900/30 text-navy-900",
-  error: "border-gold-500 bg-white text-navy-900 border-gold-500 bg-navy-900/30 text-navy-900",
-  info: "border-gold-500 bg-white text-navy-900 border-gold-500 bg-navy-900 text-white",
+  success: "border-navy-900 bg-white text-navy-900 border-navy-900 bg-navy-900/30 text-navy-900",
+  error: "border-navy-900 bg-white text-navy-900 border-navy-900 bg-navy-900/30 text-navy-900",
+  info: "border-navy-900 bg-white text-navy-900 border-navy-900 bg-navy-900 text-white",
 };
 
 export function Toaster() {

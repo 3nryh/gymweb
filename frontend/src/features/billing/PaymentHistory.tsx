@@ -100,7 +100,7 @@ export function PaymentHistory({ pageSize = 10, compact = false }: Props) {
 
   if (showCompact) {
     return (
-      <ul className="divide-y divide-gold-500">
+      <ul className="divide-y divide-navy-900">
         {rows.map((p) => (
           <li key={p.id} className="flex flex-col gap-2 py-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex-1 min-w-0">

@@ -32,7 +32,7 @@ export function Modal({ open, onClose, title, children, footer, size = "md" }: P
       <div className="absolute inset-0 bg-navy-900/50" onClick={onClose} />
       <div
         className={cn(
-          "relative max-h-[90vh] w-full overflow-y-auto rounded-xl bg-white p-6 shadow-xl border-gold-500 bg-navy-900",
+          "relative max-h-[90vh] w-full overflow-y-auto rounded-xl bg-white p-6 shadow-xl border-navy-900 bg-navy-900",
           size === "lg" ? "max-w-2xl" : "max-w-md",
         )}
       >

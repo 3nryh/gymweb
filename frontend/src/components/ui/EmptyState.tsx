@@ -9,7 +9,7 @@ type Props = {
 
 export function EmptyState({ icon = "📭", title, description, action }: Props) {
   return (
-    <div className="flex flex-col items-center rounded-xl border border-dashed border-gold-500 bg-white px-6 py-10 text-center border-gold-500 bg-navy-900">
+    <div className="flex flex-col items-center rounded-xl border border-dashed border-navy-900 bg-white px-6 py-10 text-center border-navy-900 bg-navy-900">
       <div className="text-4xl" aria-hidden="true">
         {icon}
       </div>

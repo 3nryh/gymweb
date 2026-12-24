@@ -92,7 +92,7 @@ export function Dashboard() {
               }
             />
           ) : (
-            <ul className="divide-y divide-gold-500">
+            <ul className="divide-y divide-navy-900">
               {upcoming.slice(0, 3).map((b: any) => (
                 <li key={b.id} className="flex items-center justify-between gap-3 py-2.5 text-sm">
                   <div>

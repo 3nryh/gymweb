@@ -71,7 +71,7 @@ export function Login() {
     >
       <form onSubmit={onSubmit} className="space-y-4" noValidate>
         {needsVerification && (
-          <div className="rounded-lg border border-gold-500 bg-white p-3 text-sm text-navy-900">
+          <div className="rounded-lg border border-navy-900 bg-white p-3 text-sm text-navy-900">
             Please verify your email first. We have just sent you a new verification link.
           </div>
         )}

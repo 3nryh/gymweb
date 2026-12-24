@@ -59,7 +59,7 @@ export function WorkoutHistory() {
 
   return (
     <div className="space-y-3">
-      <ul className="divide-y divide-gold-500 rounded-xl border border-gold-500 bg-white">
+      <ul className="divide-y divide-navy-900 rounded-xl border border-navy-900 bg-white">
         {rows.map((w) => (
           <li key={w.id} className="flex items-center justify-between gap-3 px-4 py-3 text-sm">
             <div>

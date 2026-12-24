@@ -17,7 +17,7 @@ export function Workouts() {
   const tabClass = (active: boolean) =>
     cn(
       "flex-1 rounded-lg px-4 py-2.5 text-sm font-semibold transition",
-      active ? "bg-navy-900 text-white" : "bg-white text-navy-900 ring-1 ring-inset ring-gold-500 hover:bg-white",
+      active ? "bg-navy-900 text-white" : "bg-white text-navy-900 ring-1 ring-inset ring-navy-900 hover:bg-white",
     );
 
   return (

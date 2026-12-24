@@ -10,7 +10,7 @@ type Props = {
 export function AuthCard({ title, subtitle, children, footer }: Props) {
   return (
     <div className="mx-auto flex min-h-[70vh] max-w-md items-center px-3 sm:px-4 py-8 sm:py-10">
-      <div className="w-full rounded-2xl border border-gold-500 bg-white p-4 sm:p-6 shadow-sm">
+      <div className="w-full rounded-2xl border border-navy-900 bg-white p-4 sm:p-6 shadow-sm">
         <h1 className="text-2xl font-bold tracking-tight text-navy-900">{title}</h1>
         {subtitle && <p className="mt-1 text-sm text-navy-900">{subtitle}</p>}
         <div className="mt-6">{children}</div>

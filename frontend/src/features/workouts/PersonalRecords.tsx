@@ -45,7 +45,7 @@ export function PersonalRecords() {
   return (
     <ul className="grid gap-3 sm:grid-cols-2">
       {records.data.map((r) => (
-        <li key={r.exerciseId} className="rounded-xl border border-gold-500 bg-white p-4 shadow-sm">
+        <li key={r.exerciseId} className="rounded-xl border border-navy-900 bg-white p-4 shadow-sm">
           <div className="flex items-start justify-between gap-2">
             <p className="font-semibold text-navy-900">{r.exerciseName}</p>
             

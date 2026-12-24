@@ -66,7 +66,7 @@ export function About() {
         <div className="mx-auto max-w-4xl">
           <div className="grid gap-8 lg:grid-cols-2 lg:gap-16 items-start">
             <div>
-              <div className="inline-flex items-center gap-2 rounded-full bg-gold-500/10 px-6 py-2 mb-6 border border-gold-500/20 text-gold-300 text-sm font-medium uppercase tracking-wider">
+              <div className="inline-flex items-center gap-2 rounded-full bg-gold-500/10 px-6 py-2 mb-6 border border-navy-900/20 text-gold-300 text-sm font-medium uppercase tracking-wider">
                 Our vision
               </div>
               <h2 className="text-4xl font-bold tracking-tight mb-6">A gym that fits your life</h2>
@@ -82,19 +82,19 @@ export function About() {
               </p>
             </div>
             <div className="space-y-6">
-              <div className="rounded-3xl border border-gold-500/20 bg-white/5 p-8">
+              <div className="rounded-3xl border border-navy-900/20 bg-white/5 p-8">
                 <h3 className="text-xl font-bold text-white mb-3">Consistency over intensity</h3>
                 <p className="text-white/60 leading-relaxed">
                   Show up once, then show up again. Your streak is your scoreboard.
                 </p>
               </div>
-              <div className="rounded-3xl border border-gold-500/20 bg-white/5 p-8">
+              <div className="rounded-3xl border border-navy-900/20 bg-white/5 p-8">
                 <h3 className="text-xl font-bold text-white mb-3">Transparent everything</h3>
                 <p className="text-white/60 leading-relaxed">
                   Clear pricing, no contracts, no surprise fees. You always know what you're paying for.
                 </p>
               </div>
-              <div className="rounded-3xl border border-gold-500/20 bg-white/5 p-8">
+              <div className="rounded-3xl border border-navy-900/20 bg-white/5 p-8">
                 <h3 className="text-xl font-bold text-white mb-3">Real people, real results</h3>
                 <p className="text-white/60 leading-relaxed">
                   Trainers who correct your form, members who cheer you on, and progress you can see.
@@ -142,7 +142,7 @@ export function About() {
                 text: "A gym you actually stick with - not one you quit by February.",
               },
             ].map((m) => (
-              <div key={m.title} className="rounded-3xl border border-gold-500/20 bg-white p-8 hover:border-gold-500/50 transition-colors">
+              <div key={m.title} className="rounded-3xl border border-navy-900/20 bg-white p-8 hover:border-navy-900/50 transition-colors">
                 <h3 className="text-xl font-bold text-navy-900 mb-3">{m.title}</h3>
                 <p className="text-navy-900/70 leading-relaxed">{m.text}</p>
               </div>
@@ -153,7 +153,7 @@ export function About() {
 
       {/* CTA */}
       <section className="py-24 px-4 bg-navy-900 text-white">
-        <div className="mx-auto max-w-4xl rounded-3xl border border-gold-500/30 bg-white/5 p-16 md:p-24 text-center">
+        <div className="mx-auto max-w-4xl rounded-3xl border border-navy-900/30 bg-white/5 p-16 md:p-24 text-center">
           <h2 className="text-4xl font-bold tracking-tight text-white mb-6">Ready to start?</h2>
           <p className="mt-4 text-gold-300 text-lg mb-10 leading-relaxed">
             Join HBstudio and train on your terms. No contracts, no hidden fees.

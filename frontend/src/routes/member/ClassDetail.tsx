@@ -72,7 +72,7 @@ export function ClassDetail() {
               {c.sessions.map((s: any) => (
                 <li
                   key={s.id}
-                  className="flex flex-col gap-3 rounded-xl border border-gold-500 bg-white p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between"
+                  className="flex flex-col gap-3 rounded-xl border border-navy-900 bg-white p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between"
                 >
                   <div>
                     <p className="font-semibold text-navy-900">{formatWeekdayDateTime(s.startsAt)}</p>

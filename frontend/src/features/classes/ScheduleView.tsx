@@ -83,8 +83,8 @@ export function ScheduleView({ filters }: { filters: ClassFilters }) {
               className={cn(
                 "flex w-16 shrink-0 flex-col items-center rounded-xl border px-2 py-2 text-center transition",
                 isSelected
-                  ? "border-gold-500 bg-gold-500 text-navy-900"
-                  : "border-gold-500 bg-white text-navy-900 hover:border-gold-500",
+                  ? "border-navy-900 bg-gold-500 text-navy-900"
+                  : "border-navy-900 bg-white text-navy-900 hover:border-navy-900",
                 count === 0 && !isSelected && "opacity-60",
               )}
             >
@@ -113,7 +113,7 @@ export function ScheduleView({ filters }: { filters: ClassFilters }) {
           {todays.map((s) => (
             <li
               key={s.id}
-              className="flex flex-col gap-3 rounded-xl border border-gold-500 bg-white p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between"
+              className="flex flex-col gap-3 rounded-xl border border-navy-900 bg-white p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between"
             >
               <div className="flex items-start gap-4">
                 <div className="w-20 shrink-0 text-sm">

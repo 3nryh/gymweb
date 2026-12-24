@@ -5,7 +5,7 @@ import { MUSCLE_GROUPS } from "../../lib/muscles";
 type Props = { value: Filters; onChange: (next: Filters) => void };
 
 const selectClass =
-  "block w-full rounded-lg border border-gold-500 bg-white px-3 py-2 text-sm text-navy-900 shadow-sm focus:outline-2 focus:outline-gold-500";
+  "block w-full rounded-lg border border-navy-900 bg-white px-3 py-2 text-sm text-navy-900 shadow-sm focus:outline-2 focus:outline-navy-900";
 
 export function ClassFilters({ value, onChange }: Props) {
   const trainers = useTrainers();

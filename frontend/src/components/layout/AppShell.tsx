@@ -81,7 +81,7 @@ export function AppShell({ title, nav, children }: Props) {
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="flex items-center gap-3 border-b border-gold-500 bg-white px-4 py-3 print:hidden">
+        <header className="flex items-center gap-3 border-b border-navy-900 bg-white px-4 py-3 print:hidden">
           <button
             type="button"
             onClick={toggleSidebar}

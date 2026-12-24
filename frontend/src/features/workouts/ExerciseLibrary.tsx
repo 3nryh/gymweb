@@ -72,7 +72,7 @@ export function ExerciseLibrary({ onPick, muscle, onMuscleChange }: Props) {
           {exercises.data.map((ex) => {
             const open = openId === ex.id;
             return (
-              <li key={ex.id} className="rounded-xl border border-gold-500 bg-white p-4 shadow-sm">
+              <li key={ex.id} className="rounded-xl border border-navy-900 bg-white p-4 shadow-sm">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
                     <p className="font-semibold text-navy-900">{ex.name}</p>

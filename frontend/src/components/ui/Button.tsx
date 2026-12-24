@@ -8,9 +8,9 @@ export type ButtonSize = "sm" | "md" | "lg";
 const variants: Record<ButtonVariant, string> = {
   primary: "bg-navy-900 text-white hover:bg-navy-900/90 focus-visible:outline-navy-900",
   secondary:
-    "bg-white text-navy-900 ring-1 ring-inset ring-gold-500 hover:bg-white focus-visible:outline-gold-600",
-  ghost: "text-navy-900 hover:bg-white focus-visible:outline-gold-500",
-  ghostLight: "text-white hover:bg-white/10 focus-visible:outline-gold-500",
+    "bg-white text-navy-900 ring-1 ring-inset ring-navy-900 hover:bg-white focus-visible:outline-gold-600",
+  ghost: "text-navy-900 hover:bg-white focus-visible:outline-navy-900",
+  ghostLight: "text-white hover:bg-white/10 focus-visible:outline-navy-900",
   danger: "bg-navy-900 text-white hover:bg-navy-900/90 focus-visible:outline-navy-900",
   navy: "bg-navy-900 text-white hover:bg-navy-900/90 focus-visible:outline-navy-900",
 };

@@ -46,12 +46,12 @@ export function CheckIn() {
       {code && (
         <div>
           {checkIn.isPending && (
-            <div className="flex items-center gap-3 rounded-xl border border-gold-500 bg-white p-4 text-navy-900">
+            <div className="flex items-center gap-3 rounded-xl border border-navy-900 bg-white p-4 text-navy-900">
               <Spinner /> Checking you in...
             </div>
           )}
           {checkIn.isSuccess && (
-            <div className="rounded-xl border border-gold-500 bg-white p-4 text-navy-900">
+            <div className="rounded-xl border border-navy-900 bg-white p-4 text-navy-900">
               <p className="font-semibold">
                 {checkIn.data.alreadyCheckedIn ? "You were already checked in today." : "You are checked in!"}
               </p>
@@ -59,7 +59,7 @@ export function CheckIn() {
             </div>
           )}
           {checkIn.isError && (
-            <div className="rounded-xl border border-gold-500 bg-white p-4 text-navy-900">
+            <div className="rounded-xl border border-navy-900 bg-white p-4 text-navy-900">
               <p className="font-semibold">Could not check you in</p>
               <p className="text-sm">{errorMessage(checkIn.error)}</p>
             </div>
@@ -95,7 +95,7 @@ export function CheckIn() {
           <p className="text-sm text-navy-900">No visits yet. Check in on your next trip to the gym.</p>
         ) : (
           <div className="space-y-3">
-            <ul className="divide-y divide-gold-500">
+            <ul className="divide-y divide-navy-900">
               {rows.map((v) => (
                 <li key={v.id} className="flex items-center justify-between gap-3 py-2.5 text-sm">
                   <span className="font-medium text-navy-900">{formatWeekdayDateTime(v.checkedInAt)}</span>

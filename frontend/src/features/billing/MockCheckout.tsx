@@ -73,7 +73,7 @@ export function MockCheckout() {
 
   return (
     <div className="mx-auto max-w-md space-y-4">
-      <div className="rounded-lg border border-gold-500 bg-white px-4 py-3 text-sm text-navy-900">
+      <div className="rounded-lg border border-navy-900 bg-white px-4 py-3 text-sm text-navy-900">
         <strong>Test checkout.</strong> This is a simulated payment page. No real money moves.
       </div>
 

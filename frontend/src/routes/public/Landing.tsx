@@ -120,7 +120,7 @@ export function Landing() {
       <section className="py-28 px-4 bg-navy-900 text-white">
         <div className="mx-auto max-w-6xl">
           <div className="text-center mb-20">
-            <div className="inline-flex items-center gap-2 rounded-full bg-gold-500/10 px-6 py-2 mb-6 border border-gold-500/20 text-gold-300 text-sm font-medium uppercase tracking-wider">
+            <div className="inline-flex items-center gap-2 rounded-full bg-gold-500/10 px-6 py-2 mb-6 border border-navy-900/20 text-gold-300 text-sm font-medium uppercase tracking-wider">
               <span className="text-gold-400">★</span> Our services
             </div>
             <h2 className="text-5xl font-extrabold tracking-tight sm:text-6xl">
@@ -167,7 +167,7 @@ export function Landing() {
             ].map((item) => (
               <div
                 key={item.title}
-                className="group relative rounded-3xl border border-gold-500/20 bg-white/5 p-8 hover:border-gold-500/50 hover:bg-white/10 transition-all duration-300"
+                className="group relative rounded-3xl border border-navy-900/20 bg-white/5 p-8 hover:border-navy-900/50 hover:bg-white/10 transition-all duration-300"
               >
                 <div className="flex h-12 w-12 items-center justify-center rounded-full bg-gold-500 text-navy-900 text-sm font-bold mb-6 group-hover:bg-gold-400 transition-colors">
                   {item.number}
@@ -200,7 +200,7 @@ export function Landing() {
               { step: "02", title: "Pick a plan", text: "Choose the membership that fits how often you train." },
               { step: "03", title: "Book & train", text: "Reserve classes, log workouts and track your progress." },
             ].map((s) => (
-              <div key={s.step} className="rounded-3xl border border-gold-500/20 bg-white p-8 text-center shadow-sm">
+              <div key={s.step} className="rounded-3xl border border-navy-900/20 bg-white p-8 text-center shadow-sm">
                 <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-gold-500 text-navy-900 font-bold">{s.step}</div>
                 <h3 className="mt-6 text-xl font-bold text-navy-900">{s.title}</h3>
                 <p className="mt-3 text-navy-900/70">{s.text}</p>
@@ -239,7 +239,7 @@ export function Landing() {
                       key={photo.id}
                       className="snap-start shrink-0 w-full sm:w-1/2 lg:w-1/4 px-1"
                     >
-                      <div className="rounded-3xl overflow-hidden border border-gold-500/20 bg-white shadow-sm group hover:shadow-gold-500/20 transition-all duration-300">
+                      <div className="rounded-3xl overflow-hidden border border-navy-900/20 bg-white shadow-sm group hover:shadow-gold-500/20 transition-all duration-300">
                         <div className="relative">
                           <img
                             src={photo.url}
@@ -288,7 +288,7 @@ export function Landing() {
           </div>
           <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
             {TESTIMONIALS.map((t) => (
-              <div key={t.name} className="rounded-3xl border border-gold-500/30 bg-white/5 p-8">
+              <div key={t.name} className="rounded-3xl border border-navy-900/30 bg-white/5 p-8">
                 <div className="flex gap-1 text-gold-500 mb-6">
                   {[1, 2, 3, 4, 5].map((star) => (
                     <span key={star} className="text-sm">
@@ -346,7 +346,7 @@ export function Landing() {
           </div>
           <div className="space-y-4">
             {FAQS.map((faq, i) => (
-              <div key={i} className={openFaq.has(i) ? "border-gold-500/30" : "border-gold-500/20 rounded-xl border bg-white p-6 shadow-sm"}>
+              <div key={i} className={openFaq.has(i) ? "border-navy-900/30" : "border-navy-900/20 rounded-xl border bg-white p-6 shadow-sm"}>
                 <button
                   onClick={() => toggleFaq(i)}
                   className="flex w-full items-center justify-between text-left"
@@ -356,7 +356,7 @@ export function Landing() {
                   <span className="text-gold-600">{openFaq.has(i) ? "−" : "+"}</span>
                 </button>
                 {openFaq.has(i) && (
-                  <div className="mt-6 pt-6 border-t border-gold-500/30 text-navy-900/80 text-sm leading-relaxed">
+                  <div className="mt-6 pt-6 border-t border-navy-900/30 text-navy-900/80 text-sm leading-relaxed">
                     {faq.a}
                   </div>
                 )}
@@ -367,7 +367,7 @@ export function Landing() {
       </section>
 
       {/* CTA + footer merged - navy */}
-      <footer className="py-20 px-4 border-t border-gold-500 bg-navy-900 text-white">
+      <footer className="py-20 px-4 border-t border-navy-900 bg-navy-900 text-white">
         <div className="mx-auto max-w-6xl">
           <div className="grid gap-12 lg:grid-cols-3 lg:gap-16">
             <div className="space-y-6">

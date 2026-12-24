@@ -42,7 +42,7 @@ export function PublicLayout() {
 
   return (
     <div className="flex min-h-screen flex-col">
-      <header className="relative z-50 border-b border-gold-500 bg-navy-900 print:hidden">
+      <header className="relative z-50 border-b border-navy-900 bg-navy-900 print:hidden">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
           {/* Brand: logo (HB in circle) + name */}
           <Link to="/" className="flex items-center gap-2 text-lg font-bold tracking-tight text-white">
@@ -94,7 +94,7 @@ export function PublicLayout() {
 
         {/* Mobile hamburger dropdown: vertical list, full reload on select */}
         {menuOpen && (
-          <div className="absolute top-full left-0 right-0 z-50 md:hidden border-b border-gold-500 bg-navy-900 px-4 py-4 shadow-xl">
+          <div className="absolute top-full left-0 right-0 z-50 md:hidden border-b border-navy-900 bg-navy-900 px-4 py-4 shadow-xl">
             <nav className="flex flex-col gap-2" aria-label="Mobile">
               <MobileLink to="/" label="Home" onSelect={() => setMenuOpen(false)} />
               <MobileLink to="/about" label="About us" onSelect={() => setMenuOpen(false)} />
@@ -120,7 +120,7 @@ export function PublicLayout() {
         </PageTransition>
       </main>
 
-      <footer className="border-t border-gold-500 bg-navy-900 py-6 text-center text-sm text-white print:hidden">
+      <footer className="border-t border-navy-900 bg-navy-900 py-6 text-center text-sm text-white print:hidden">
         &copy; {new Date().getFullYear()} {APP_NAME}
       </footer>
     </div>

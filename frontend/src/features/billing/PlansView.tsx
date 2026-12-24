@@ -86,7 +86,7 @@ export function PlansView() {
               key={plan.id}
               className={cn(
                 "flex flex-col rounded-2xl border bg-white p-6 shadow-sm",
-                popular ? "border-gold-500 ring-1 ring-gold-500" : "border-gold-500",
+                popular ? "border-navy-900 ring-1 ring-navy-900" : "border-navy-900",
               )}
             >
               <div className="flex items-center justify-between">

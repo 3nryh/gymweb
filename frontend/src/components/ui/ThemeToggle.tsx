@@ -28,7 +28,7 @@ export function ThemeToggle() {
   const setTheme = useUi((s) => s.setTheme);
 
   return (
-    <div className="flex items-center gap-1 rounded-lg border border-gold-500 bg-white p-0.5 border-gold-500 bg-navy-900">
+    <div className="flex items-center gap-1 rounded-lg border border-navy-900 bg-white p-0.5 border-navy-900 bg-navy-900">
       {MODES.map(({ mode, label, icon }) => (
         <button
           key={mode}

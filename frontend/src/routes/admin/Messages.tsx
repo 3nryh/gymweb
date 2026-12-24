@@ -69,7 +69,7 @@ export function AdminMessages() {
         <>
           <ul className="space-y-3">
             {rows.map((m) => (
-              <li key={m.id} className="rounded-xl border border-gold-500 bg-white p-4 shadow-sm">
+              <li key={m.id} className="rounded-xl border border-navy-900 bg-white p-4 shadow-sm">
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <div>
                     <p className="font-semibold text-navy-900">{m.name}</p>

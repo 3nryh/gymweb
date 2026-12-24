@@ -131,7 +131,7 @@ export function Members() {
                     <Td>
                       <select
                         aria-label={`Role for ${m.name}`}
-                        className="rounded-lg border border-gold-500 bg-white px-2 py-1 text-sm disabled:opacity-50"
+                        className="rounded-lg border border-navy-900 bg-white px-2 py-1 text-sm disabled:opacity-50"
                         value={m.role}
                         disabled={isMe}
                         onChange={(e) =>

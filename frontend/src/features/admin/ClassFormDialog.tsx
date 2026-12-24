@@ -137,7 +137,7 @@ export function ClassFormDialog({ editing, onClose }: Props) {
                   type="checkbox"
                   checked={muscles.includes(m.id)}
                   onChange={() => toggleMuscle(m.id)}
-                  className="h-4 w-4 rounded border-gold-500"
+                  className="h-4 w-4 rounded border-navy-900"
                 />
                 {m.label}
               </label>
@@ -151,7 +151,7 @@ export function ClassFormDialog({ editing, onClose }: Props) {
               type="checkbox"
               checked={active}
               onChange={(e) => setActive(e.target.checked)}
-              className="h-4 w-4 rounded border-gold-500"
+              className="h-4 w-4 rounded border-navy-900"
             />
             Show this class to members
           </label>

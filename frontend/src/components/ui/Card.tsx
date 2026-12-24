@@ -11,7 +11,7 @@ type Props = {
 
 export function Card({ title, description, actions, className, children }: Props) {
   return (
-    <section className={cn("rounded-xl border border-gold-500 bg-white p-5 shadow-sm", className)}>
+    <section className={cn("rounded-xl border border-navy-900 bg-white p-5 shadow-sm", className)}>
       {(title || actions) && (
         <header className="mb-4 flex items-start justify-between gap-4">
           <div>

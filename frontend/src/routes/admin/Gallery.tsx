@@ -148,7 +148,7 @@ export function AdminGallery() {
             {newFile && (
               <div className="mt-2 flex items-center gap-3">
                 {filePreview && (
-                  <img src={filePreview} alt="Preview" className="w-16 h-16 rounded object-cover border border-gold-500/20" />
+                  <img src={filePreview} alt="Preview" className="w-16 h-16 rounded object-cover border border-navy-900/20" />
                 )}
                 <span className="text-sm text-navy-900/70 truncate max-w-xs" title={newFile.name}>
                   {newFile.name}
@@ -206,7 +206,7 @@ export function AdminGallery() {
                     <img
                       src={p.url}
                       alt={p.alt ?? p.caption ?? ""}
-                      className="h-16 w-full object-cover rounded-lg border border-gold-500/20"
+                      className="h-16 w-full object-cover rounded-lg border border-navy-900/20"
                     />
                   </Td>
                   <Td>

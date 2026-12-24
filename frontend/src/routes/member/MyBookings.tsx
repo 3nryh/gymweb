@@ -71,7 +71,7 @@ export function MyBookings() {
             {upcoming.map((b: any) => (
               <li
                 key={b.id}
-                className="flex flex-col gap-3 rounded-xl border border-gold-500 bg-white p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between"
+                className="flex flex-col gap-3 rounded-xl border border-navy-900 bg-white p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between"
               >
                 <div>
                   <Link
@@ -119,7 +119,7 @@ export function MyBookings() {
             {waitlist.map((w) => (
               <li
                 key={w.sessionId}
-                className="flex flex-col gap-3 rounded-xl border border-gold-500 bg-white p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between"
+                className="flex flex-col gap-3 rounded-xl border border-navy-900 bg-white p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between"
               >
                 <div>
                   <p className="font-semibold text-navy-900">{w.className}</p>
@@ -150,7 +150,7 @@ export function MyBookings() {
         {past.length === 0 ? (
           <p className="text-sm text-navy-900">Nothing here yet.</p>
         ) : (
-          <ul className="divide-y divide-gold-500">
+          <ul className="divide-y divide-navy-900">
             {past.map((b: any) => (
               <li key={b.id} className="flex items-center justify-between gap-3 py-2.5 text-sm">
                 <div>
