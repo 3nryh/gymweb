@@ -69,13 +69,10 @@ export function AppShell({ title, nav, children }: Props) {
         </nav>
         {me && (
           <div className="md:hidden px-3 pb-6 border-t border-white/10 mt-auto">
-            <div className="flex items-center gap-2 px-2 mb-3">
+            <div className="flex flex-col gap-1 px-2 mb-3">
               <span className="text-sm font-medium text-white">{me.name}</span>
               <span className="text-xs text-gold-400">{me.email}</span>
             </div>
-            <span className="inline-block px-2 py-0.5 rounded text-xs font-medium bg-white/10 text-gold-300 border border-gold-300/30">
-              {me.role}
-            </span>
             <Button variant="secondary" size="sm" className="w-full mt-3 text-navy-900" onClick={onLogout}>
               Sign out
             </Button>
