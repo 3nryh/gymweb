@@ -83,7 +83,7 @@ export function Notifications() {
         />
       ) : rows.length === 0 ? (
         <EmptyState
-          icon="🔔"
+          icon=""
           title={onlyUnread ? "Nothing unread" : "No notifications yet"}
           description="Receipts, reminders and class updates will show up here."
         />
