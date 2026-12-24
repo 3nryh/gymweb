@@ -100,44 +100,71 @@ export function AppShell({ title, nav, children }: Props) {
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="flex items-center gap-3 border-b border-navy-900 bg-white px-4 py-3 print:hidden">
-          <button
-            type="button"
-            onClick={toggleSidebar}
-            className="rounded-lg p-2 text-navy-900 hover:bg-white md:hidden"
-            aria-label="Open menu"
-          >
-            ☰
-          </button>
-          <h1 className="flex-1 text-lg font-semibold text-navy-900">{title}</h1>
-          {me && (
-            <div className="flex items-center gap-3 hidden sm:flex">
-              <Link
-                to="/app/notifications"
-                className="relative rounded-lg p-2 text-lg text-navy-900 hover:bg-white"
-                aria-label={unread > 0 ? `${unread} unread notifications` : "Notifications"}
-              >
-                <span aria-hidden="true" className="text-navy-900">
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5">
-                    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
-                    <path d="M13.73 21a2 2 0 0 1-3.46 0" />
-                  </svg>
-                </span>
-                {unread > 0 && (
-                  <span className="absolute -right-0.5 -top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-gold-500 px-1 text-xs font-bold text-navy-900">
-                    {unread > 9 ? "9+" : unread}
-                  </span>
-                )}
-              </Link>
-              <div className="hidden text-right sm:block">
+        <header className="flex items-center justify-between gap-3 border-b border-navy-900 bg-white px-4 py-3 print:hidden">
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={toggleSidebar}
+              className="rounded-lg p-2 text-navy-900 hover:bg-white md:hidden"
+              aria-label="Open menu"
+            >
+              ☰
+            </button>
+            <h1 className="text-lg font-semibold text-navy-900">{title}</h1>
+          </div>
+          <div className="flex items-center gap-3">
+            {me && (
+              <div className="hidden sm:flex flex-col text-right">
                 <p className="text-sm font-medium text-navy-900">{me.name}</p>
                 <p className="text-xs text-navy-900">{me.email}</p>
               </div>
-              <Button variant="secondary" size="sm" onClick={onLogout}>
-                Sign out
-              </Button>
-            </div>
-          )}
+            )}
+            <Button variant="secondary" size="sm" className="hidden sm:block" onClick={onLogout}>
+              Sign out
+            </Button>
+            {me && (
+              <div className="relative rounded-lg p-2 text-lg text-navy-900 hover:bg-white sm:flex">
+                <Link
+                  to="/app/notifications"
+                  className="block"
+                  aria-label={unread > 0 ? `${unread} unread notifications` : "Notifications"}
+                >
+                  <span aria-hidden="true" className="text-navy-900">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5">
+                      <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                      <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+                    </svg>
+                  </span>
+                  {unread > 0 && (
+                    <span className="absolute -right-0.5 -top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-gold-500 px-1 text-xs font-bold text-navy-900">
+                      {unread > 9 ? "9+" : unread}
+                    </span>
+                  )}
+                </Link>
+              </div>
+            )}
+            {me && (
+              <div className="relative rounded-lg p-2 text-lg text-navy-900 hover:bg-white sm:hidden">
+                <Link
+                  to="/app/notifications"
+                  className="block"
+                  aria-label={unread > 0 ? `${unread} unread notifications` : "Notifications"}
+                >
+                  <span aria-hidden="true" className="text-navy-900">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5">
+                      <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                      <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+                    </svg>
+                  </span>
+                  {unread > 0 && (
+                    <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-gold-500 px-0.5 text-[10px] font-bold text-navy-900">
+                      {unread > 9 ? "9+" : unread}
+                    </span>
+                  )}
+                </Link>
+              </div>
+            )}
+          </div>
         </header>
 
         <main className="flex-1 p-4 md:p-6">

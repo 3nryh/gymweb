@@ -40,7 +40,7 @@ export function Overview() {
         <h2 className="text-2xl font-bold tracking-tight text-navy-900">Overview</h2>
       </div>
 
-      {/* Mobile: 3 per line (row 1), 2 per line (row 2), revenue full width (row 3).
+      {/* Mobile: 3 per line (row 1), revenue full width (row 2).
           Desktop: relaxed grid. */}
       <div className="grid gap-4 grid-cols-3 sm:grid-cols-4 lg:grid-cols-6">
         <StatCard label="Members" value={String(totals.members)} />
@@ -52,11 +52,13 @@ export function Overview() {
         />
         <StatCard label="Upcoming bookings" value={String(totals.upcomingBookings)} />
         <StatCard label="Unread messages" value={String(totals.newMessages)} />
-        <StatCard
-          label="Revenue, last 30 days"
-          value={formatMoney(totals.revenue30dMinor)}
-          hint="Successful payments only"
-        />
+        <div className="col-span-full sm:col-span-1">
+          <StatCard
+            label="Revenue, last 30 days"
+            value={formatMoney(totals.revenue30dMinor)}
+            hint="Successful payments only"
+          />
+        </div>
       </div>
 
       <div className="grid gap-4 lg:grid-cols-2">
