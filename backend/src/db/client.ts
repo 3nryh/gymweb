@@ -6,8 +6,9 @@ import { drizzle as drizzlePg } from "drizzle-orm/node-postgres";
 import { env } from "../env";
 
 // WebSocket-backed Neon driver: supports db.transaction()/FOR UPDATE, unlike neon-http.
-// Works on Cloudflare Workers via outbound WebSockets.
-neonConfig.poolQueryViaFetch = false;
+// poolQueryViaFetch=true makes the pool use HTTP fetch instead of caching WebSockets,
+// which is required on Cloudflare Workers (I/O can't cross request boundaries).
+neonConfig.poolQueryViaFetch = true;
 const neonPool = new NeonPool({ connectionString: env.DATABASE_URL });
 export const neonDb = drizzle(neonPool);
 
