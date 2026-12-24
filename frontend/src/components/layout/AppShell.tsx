@@ -48,9 +48,29 @@ export function AppShell({ title, nav, children }: Props) {
           sidebarOpen ? "translate-x-0" : "-translate-x-full",
         )}
       >
-        <div className="px-5 py-5 flex items-center gap-2 text-lg font-bold tracking-tight border-b border-white/10 pb-6">
-          <div className="h-8 w-8 rounded-full bg-gold-500 flex items-center justify-center text-navy-900 font-bold text-lg">HB</div>
-          <span className="text-white">{APP_NAME}</span>
+        <div className="px-5 py-5 flex items-center justify-between gap-2 text-lg font-bold tracking-tight border-b border-white/10 pb-6">
+          <div className="flex items-center gap-2">
+            <div className="h-8 w-8 rounded-full bg-gold-500 flex items-center justify-center text-navy-900 font-bold text-lg">HB</div>
+            <span className="text-white">{APP_NAME}</span>
+          </div>
+          <Link
+            to="/app/notifications"
+            className="relative rounded-lg p-2 text-lg text-white hover:bg-white/10 block"
+            aria-label={unread > 0 ? `${unread} unread notifications` : "Notifications"}
+            onClick={() => setSidebar(false)}
+          >
+            <span aria-hidden="true" className="text-navy-900">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+              </svg>
+            </span>
+            {unread > 0 && (
+              <span className="absolute -right-0.5 -top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-gold-500 px-1 text-xs font-bold text-navy-900">
+                {unread > 9 ? "9+" : unread}
+              </span>
+            )}
+          </Link>
         </div>
         <nav className="space-y-1 px-3 mb-6">
           {nav.map((item) => (
@@ -68,25 +88,6 @@ export function AppShell({ title, nav, children }: Props) {
         </nav>
         {me && (
           <div className="md:hidden px-3 pb-6 border-t border-white/10 mt-auto">
-            <Link
-              to="/app/notifications"
-              className="flex items-center gap-2 px-2 py-2 rounded-lg text-sm font-medium text-white hover:bg-white/10 block"
-              onClick={() => setSidebar(false)}
-              aria-label={unread > 0 ? `${unread} unread notifications` : "Notifications"}
-            >
-              <span className="text-navy-900">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5">
-                  <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
-                  <path d="M13.73 21a2 2 0 0 1-3.46 0" />
-                </svg>
-              </span>
-              Notifications
-              {unread > 0 && (
-                <span className="ml-auto inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-gold-500 px-1 text-xs font-bold text-navy-900">
-                  {unread > 9 ? "9+" : unread}
-                </span>
-              )}
-            </Link>
             <div className="flex flex-col gap-1 px-2 mb-3">
               <span className="text-sm font-medium text-white">{me.name}</span>
               <span className="text-xs text-gold-400">{me.email}</span>
