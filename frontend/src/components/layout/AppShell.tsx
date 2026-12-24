@@ -73,6 +73,9 @@ export function AppShell({ title, nav, children }: Props) {
             <span className="block px-2 text-sm font-medium text-white mb-3">
               {me.name}
             </span>
+            <span className="px-2 text-xs text-gold-400 mb-3">
+              {me.email}
+            </span>
             <Button variant="secondary" size="sm" className="w-full mt-3 text-navy-900" onClick={onLogout}>
               Sign out
             </Button>

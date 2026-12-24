@@ -63,17 +63,6 @@ pnpm dev             # API on http://localhost:3000
 pnpm dev:frontend    # site on http://localhost:5173
 ```
 
-Development accounts created by `db:seed:users` (never use these in production):
-
-| Email | Password | Role |
-|---|---|---|
-| admin@gym.test | Admin12345! | admin |
-| trainer@gym.test | Trainer12345! | trainer |
-| member@gym.test | Member12345! | member |
-
-Verification and reset emails go to a free Ethereal test inbox. The backend console prints an
-"Email preview" link for each one.
-
 ## Environment variables
 
 **Backend (`backend/.env`)**
