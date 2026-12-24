@@ -11,7 +11,11 @@ function corsHeaders(origin: string | null): Record<string, string> {
 }
 
 export default {
-  fetch: async (request: Request, env: any, ctx: any) => {
+  fetch: async (
+    request: Request,
+    env: any, // eslint-disable-line @typescript-eslint/no-explicit-any -- Cloudflare Worker env binding
+    ctx: any, // eslint-disable-line @typescript-eslint/no-explicit-any -- Cloudflare Worker context
+  ) => {
     const origin = request.headers.get("Origin");
 
     // CORS preflight: answer immediately so preflight requests never reach auth middleware.
@@ -55,9 +59,9 @@ export default {
   },
 
   scheduled: async (
-    _event: any,
-    _env: any,
-    ctx: any,
+    _event: any, // eslint-disable-line @typescript-eslint/no-explicit-any -- Cloudflare Cron event
+    _env: any, // eslint-disable-line @typescript-eslint/no-explicit-any -- Cloudflare Worker env binding
+    ctx: any, // eslint-disable-line @typescript-eslint/no-explicit-any -- Cloudflare Worker context
   ) => {
     ctx.waitUntil(runAllJobs());
   },
