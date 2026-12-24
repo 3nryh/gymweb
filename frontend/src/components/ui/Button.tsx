@@ -2,7 +2,7 @@ import type { ButtonHTMLAttributes } from "react";
 import { cn } from "../../lib/cn";
 import { Spinner } from "./Spinner";
 
-export type ButtonVariant = "primary" | "secondary" | "ghost" | "ghostLight" | "danger";
+export type ButtonVariant = "primary" | "secondary" | "ghost" | "ghostLight" | "danger" | "navy";
 export type ButtonSize = "sm" | "md" | "lg";
 
 const variants: Record<ButtonVariant, string> = {
@@ -12,6 +12,7 @@ const variants: Record<ButtonVariant, string> = {
   ghost: "text-navy-900 hover:bg-white focus-visible:outline-gold-500",
   ghostLight: "text-white hover:bg-white/10 focus-visible:outline-gold-500",
   danger: "bg-navy-900 text-white hover:bg-navy-900/90 focus-visible:outline-navy-900",
+  navy: "bg-navy-900 text-white hover:bg-navy-900/90 focus-visible:outline-navy-900",
 };
 
 const sizes: Record<ButtonSize, string> = {

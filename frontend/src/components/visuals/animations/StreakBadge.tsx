@@ -10,14 +10,16 @@ export function StreakBadge({ days, className }: Props) {
 
   return (
     <span className={cn("inline-flex items-center gap-2", className)}>
-      <motion.span
-        aria-hidden="true"
-        className="inline-block origin-bottom text-3xl"
-        animate={alive && !reduce ? { scale: [1, 1.14, 1], rotate: [0, -6, 6, 0] } : undefined}
-        transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
-      >
-        {alive ? "🔥" : "💤"}
-      </motion.span>
+      {alive && (
+        <motion.span
+          aria-hidden="true"
+          className="inline-block origin-bottom text-3xl"
+          animate={!reduce ? { scale: [1, 1.14, 1], rotate: [0, -6, 6, 0] } : undefined}
+          transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
+        >
+          🔥
+        </motion.span>
+      )}
       <span>
         <span className="text-3xl font-extrabold tracking-tight text-navy-900">{days}</span>
         <span className="ml-1 text-sm font-medium text-navy-900">day streak</span>

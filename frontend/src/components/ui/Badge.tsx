@@ -5,8 +5,8 @@ export type BadgeTone = "neutral" | "success" | "warning" | "danger" | "info";
 
 const tones: Record<BadgeTone, string> = {
   neutral: "bg-white text-navy-900 border border-gold-500",
-  success: "bg-gold-500 text-white",
-  warning: "bg-gold-500 text-white",
+  success: "bg-gold-500 text-navy-900",
+  warning: "bg-gold-500 text-navy-900",
   danger: "bg-navy-900 text-white",
   info: "bg-navy-900 text-white",
 };

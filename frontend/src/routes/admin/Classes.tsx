@@ -36,7 +36,7 @@ export function AdminClasses() {
         />
       ) : classes.data.length === 0 ? (
         <EmptyState
-          icon="🏋️"
+          icon=""
           title="No classes yet"
           action={<Button onClick={() => setDialog({ editing: null })}>Create the first class</Button>}
         />

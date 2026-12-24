@@ -21,7 +21,7 @@ export function UserAvatar({
     : "?";
 
   return (
-    <span className={cn("flex items-center justify-center rounded-full bg-gold-500 text-white text-xs font-semibold", className)}>
+    <span className={cn("flex items-center justify-center rounded-full bg-gold-500 text-navy-900 text-xs font-semibold", className)}>
       {initials}
     </span>
   );

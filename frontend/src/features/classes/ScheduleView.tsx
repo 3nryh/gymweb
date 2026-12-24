@@ -83,7 +83,7 @@ export function ScheduleView({ filters }: { filters: ClassFilters }) {
               className={cn(
                 "flex w-16 shrink-0 flex-col items-center rounded-xl border px-2 py-2 text-center transition",
                 isSelected
-                  ? "border-gold-500 bg-gold-500 text-white"
+                  ? "border-gold-500 bg-gold-500 text-navy-900"
                   : "border-gold-500 bg-white text-navy-900 hover:border-gold-500",
                 count === 0 && !isSelected && "opacity-60",
               )}

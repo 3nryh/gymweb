@@ -103,7 +103,7 @@ export function AppShell({ title, nav, children }: Props) {
               >
                 <span aria-hidden="true">🔔</span>
                 {unread > 0 && (
-                  <span className="absolute -right-0.5 -top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-gold-500 px-1 text-xs font-bold text-white">
+                  <span className="absolute -right-0.5 -top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-gold-500 px-1 text-xs font-bold text-navy-900">
                     {unread > 9 ? "9+" : unread}
                   </span>
                 )}

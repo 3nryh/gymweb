@@ -46,7 +46,7 @@ export function Dashboard() {
           Welcome, {me.name.split(" ")[0]}
         </h2>
         <Badge tone={me.emailVerified ? "success" : "warning"}>
-          {me.emailVerified ? "Email verified" : "Email not verified"}
+          {me.emailVerified ? "Verified" : "Email not verified"}
         </Badge>
       </div>
 
@@ -83,7 +83,7 @@ export function Dashboard() {
             </div>
           ) : upcoming.length === 0 ? (
             <EmptyState
-              icon="🏋️"
+              icon=""
               title="No classes booked"
               action={
                 <Link to="/app/classes" className={buttonStyles("primary", "sm")}>

@@ -276,7 +276,7 @@ export function MuscleMap({ selected = null, onSelect, highlight = [], showChips
               className={cn(
                 "rounded-full px-2.5 py-1 text-xs font-medium transition",
                 selected === m.id
-                  ? "bg-gold-500 text-white"
+                  ? "bg-gold-500 text-navy-900"
                   : "bg-white text-navy-900 hover:bg-white",
               )}
             >

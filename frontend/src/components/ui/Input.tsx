@@ -26,7 +26,7 @@ export function Input({ label, error, hint, id, className, ...rest }: Props) {
           "placeholder:text-navy-900 focus:outline-2 focus:outline-offset-0",
           error
             ? "border-gold-600 focus:outline-gold-600"
-            : "border-gold-500 focus:outline-gold-500",
+            : "border-navy-900 focus:outline-navy-900",
           className,
         )}
         {...rest}

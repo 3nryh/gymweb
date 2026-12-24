@@ -57,7 +57,7 @@ export function MyBookings() {
         <h3 className="text-base font-semibold text-navy-900">Upcoming</h3>
         {upcoming.length === 0 ? (
           <EmptyState
-            icon="🏋️"
+            icon=""
             title="No upcoming classes"
             description="Book a class to see it here."
             action={
