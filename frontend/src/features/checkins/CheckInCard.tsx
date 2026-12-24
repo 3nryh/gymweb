@@ -70,7 +70,7 @@ export function CheckInCard() {
 
       <div className="mt-5 flex flex-wrap items-center gap-3">
         <Button loading={checkIn.isPending} disabled={s.checkedInToday} onClick={onCheckIn}>
-          {s.checkedInToday ? "Checked in ✓" : "Check in now"}
+          {s.checkedInToday ? "Checked in" : "Check in now"}
         </Button>
         <Link to="/app/check-in" className="text-sm font-medium text-gold-500 hover:underline">
           History

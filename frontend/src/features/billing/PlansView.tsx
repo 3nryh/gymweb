@@ -106,12 +106,11 @@ export function PlansView() {
 
               <ul className="mt-4 space-y-1.5 text-sm text-navy-900">
                 <li>
-                  âœ“{" "}
                   {plan.classLimitPerMonth === null
                     ? "Unlimited classes"
                     : `${plan.classLimitPerMonth} classes per month`}
                 </li>
-                <li>âœ“ Full gym floor access</li>
+                <li>Full gym floor access</li>
               </ul>
 
               <div className="mt-6 flex-1" />

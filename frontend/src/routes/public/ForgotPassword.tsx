@@ -74,7 +74,7 @@ export function ForgotPassword() {
           onChange={(e) => setEmail(e.target.value)}
           error={errors.email}
         />
-        <Button type="submit" variant="navy" loading={loading} className="w-full">
+        <Button type="submit" loading={loading} className="w-full">
           Send reset link
         </Button>
       </form>

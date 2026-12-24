@@ -96,7 +96,7 @@ export function Login() {
             Forgot password?
           </Link>
         </div>
-        <Button type="submit" variant="navy" loading={loading} className="w-full">
+        <Button type="submit" loading={loading} className="w-full">
           Sign in
         </Button>
       </form>

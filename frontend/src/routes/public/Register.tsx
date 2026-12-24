@@ -116,7 +116,7 @@ export function Register() {
           onChange={(e) => setValues((v) => ({ ...v, confirm: e.target.value }))}
           error={errors.confirm}
         />
-        <Button type="submit" variant="navy" loading={loading} className="w-full">
+        <Button type="submit" loading={loading} className="w-full">
           Create account
         </Button>
       </form>
