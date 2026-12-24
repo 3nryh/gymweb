@@ -2,17 +2,16 @@ import type { ButtonHTMLAttributes } from "react";
 import { cn } from "../../lib/cn";
 import { Spinner } from "./Spinner";
 
-export type ButtonVariant = "primary" | "secondary" | "ghost" | "ghostLight" | "danger" | "navy";
+export type ButtonVariant = "primary" | "secondary" | "ghost" | "ghostLight" | "danger";
 export type ButtonSize = "sm" | "md" | "lg";
 
 const variants: Record<ButtonVariant, string> = {
-  primary: "bg-navy-900 text-white hover:bg-navy-900/90 focus-visible:outline-navy-900",
+  primary: "bg-gold-500 text-navy-900 hover:bg-gold-600 focus-visible:outline-gold-500",
   secondary:
-    "bg-white text-navy-900 ring-1 ring-inset ring-navy-900 hover:bg-white focus-visible:outline-gold-600",
-  ghost: "text-navy-900 hover:bg-white focus-visible:outline-navy-900",
-  ghostLight: "text-white hover:bg-white/10 focus-visible:outline-navy-900",
+    "bg-white text-navy-900 ring-1 ring-inset ring-gold-500 hover:bg-gold-500 hover:text-navy-900 focus-visible:outline-gold-600",
+  ghost: "text-navy-900 hover:bg-gold-500 hover:text-navy-900 focus-visible:outline-gold-500",
+  ghostLight: "text-white hover:bg-gold-500 hover:text-navy-900 focus-visible:outline-gold-500",
   danger: "bg-navy-900 text-white hover:bg-navy-900/90 focus-visible:outline-navy-900",
-  navy: "bg-navy-900 text-white hover:bg-navy-900/90 focus-visible:outline-navy-900",
 };
 
 const sizes: Record<ButtonSize, string> = {
